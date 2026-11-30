@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <title>Contact — FreeToolBox</title>
-    <meta name="description" content="Contact the FreeToolBox Team by email at soultech.aggency@gmail.com. Questions, bugs, and ideas for new free tools." />
+    <meta name="description" content="Contact the FreeToolBox Team by email. Questions, bugs, and ideas for new free tools." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="FreeToolBox" />
     <meta name="theme-color" content="#ff4b1f" />
@@ -17,12 +17,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FreeToolBox" />
     <meta property="og:title" content="Contact — FreeToolBox" />
-    <meta property="og:description" content="Contact the FreeToolBox Team by email at soultech.aggency@gmail.com. Questions, bugs, and ideas for new free tools." />
+    <meta property="og:description" content="Contact the FreeToolBox Team by email. Questions, bugs, and ideas for new free tools." />
 <meta property="og:image" content="https://freetoolbox.tech/assets/logo.png" />
     <meta property="og:url" content="https://freetoolbox.tech/contact/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Contact — FreeToolBox" />
-    <meta name="twitter:description" content="Contact the FreeToolBox Team by email at soultech.aggency@gmail.com. Questions, bugs, and ideas for new free tools." />
+    <meta name="twitter:description" content="Contact the FreeToolBox Team by email. Questions, bugs, and ideas for new free tools." />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -417,7 +417,7 @@
         <div class="card">
           <h2>Email us</h2>
           <p>The fastest way to reach us is email:</p>
-          <p><a class="btn btn-accent" href="mailto:soultech.aggency@gmail.com">soultech.aggency@gmail.com</a></p>
+          <p><a class="btn btn-accent js-email" href="#">Email the FreeToolBox Team</a></p>
           <p>We reply from the same address, usually within a few days.</p>
         </div>
         <div class="card">
@@ -456,5 +456,8 @@
         </div>
       </footer>
     </main>
-  </body>
+  <script>
+(function(){var u='soultech'+'.aggency',d='gmail'+'.com',a=u+'@'+d;document.querySelectorAll('.js-email').forEach(function(el){el.href='mailto:'+a;el.textContent=a;});})();
+</script>
+</body>
 </html>
