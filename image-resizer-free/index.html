@@ -15,7 +15,7 @@
     <meta property="og:url" content="https://freetoolbox.tech/image-resizer-free/" />
     <meta property="og:image" content="https://freetoolbox.tech/assets/blog-product.jpg" />
     <meta property="article:published_time" content="2026-11-22" />
-    <meta property="article:modified_time" content="2026-11-22" />
+    <meta property="article:modified_time" content="2026-11-30" />
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -25,7 +25,7 @@
   "url": "https://freetoolbox.tech/image-resizer-free/",
   "image": "https://freetoolbox.tech/assets/blog-product.jpg",
   "datePublished": "2026-11-22",
-  "dateModified": "2026-11-22",
+  "dateModified": "2026-11-30",
   "author": {
     "@type": "Organization",
     "name": "FreeToolBox",
@@ -558,6 +558,122 @@
         .spinner, .progress-fill.indeterminate { animation: none; }
         html { scroll-behavior: auto; }
       }
+    
+      /* --- Try the image resizer (embedded tool, 2026-11-30) --- */
+.rs-tool {
+  --accent-hover: var(--accent-deep);
+  --accent-ink: var(--accent-deep);
+  --bg-raise: var(--surface);
+  --border: var(--line);
+  --border-strong: var(--line);
+  --checker: var(--checker-b);
+  --green: var(--ok);
+  --green-soft: #e8f6ec;
+  --radius-sm: 10px;
+  --shadow-lg: 0 2px 4px rgba(28,23,16,.05),0 24px 48px -16px rgba(232,93,12,.18);
+  --text: var(--ink);
+  --text-2: var(--ink-soft);
+}
+@media (prefers-color-scheme: dark) {
+.rs-tool {
+  --green-soft: #12291a;
+  --shadow-lg: 0 2px 4px rgba(0,0,0,.4),0 24px 48px -16px rgba(0,0,0,.6);
+}
+}
+.rs-head { margin: 4px 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+.rs-intro { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.rs-tool button, .rs-tool [role="button"], .rs-tool select, .rs-tool summary, .rs-tool input:not([type="checkbox"],[type="radio"]) {min-height:2.25rem}
+.rs-tool :focus-visible {outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.rs-tool .rs-mono {font-family:"JetBrains Mono",ui-monospace,monospace}
+.rs-tool {margin:28px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden
+  scroll-margin-top: 18px;}
+.rs-tool .rs-dropzone {padding:56px 28px;text-align:center;cursor:pointer;transition:background .15s}
+.rs-tool .rs-dropzone:hover {background:var(--surface-2)}
+.rs-tool .rs-dropzone.rs-dragging {background:var(--accent-soft)}
+.rs-tool .rs-dz-icon {width:72px;height:72px;margin:0 auto 18px;border-radius:20px;background:var(--accent-soft);display:grid;place-items:center;border:1.5px dashed color-mix(in srgb,var(--accent) 45%,transparent)}
+.rs-tool .rs-dz-icon svg {width:32px;height:32px;stroke:var(--accent)}
+.rs-tool .rs-dropzone h2 {margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.rs-tool .rs-dropzone p {margin:0;color:var(--muted);font-size:14.5px}
+.rs-tool .rs-dz-btn {display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;border:0;border-radius:11px;padding:13px 26px;cursor:pointer;min-height:48px;box-shadow:0 8px 20px -8px rgba(232,93,12,.6)}
+.rs-tool .rs-dz-btn:hover {background:var(--accent-hover)}
+.rs-tool .rs-dz-formats {margin-top:16px;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.rs-tool .rs-dz-error {display:none;margin:18px auto 0;max-width:440px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600}
+@media (prefers-color-scheme: dark) {
+.rs-tool .rs-dz-error {background:#2a1212;color:#fca5a5;border-color:#5b2323}
+}
+.rs-tool .rs-editor {display:none}
+.rs-tool .rs-editor.rs-on {display:block}
+.rs-tool .rs-filebar {display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border);background:var(--surface-2);flex-wrap:wrap}
+.rs-tool .rs-filebar .rs-thumb {width:38px;height:38px;border-radius:8px;object-fit:cover;border:1px solid var(--border-strong);background:var(--checker);flex:none}
+.rs-tool .rs-filebar .rs-fname {font-weight:700;font-size:14px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-tool .rs-filebar .rs-fmeta {font-size:12.5px;color:var(--muted)}
+.rs-tool .rs-filebar .rs-spacer {flex:1}
+.rs-tool .rs-btn-ghost {display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text);font-weight:600;font-size:13.5px;border-radius:9px;padding:9px 14px;cursor:pointer;min-height:38px;font-family:inherit}
+.rs-tool .rs-btn-ghost:hover {border-color:var(--accent);color:var(--accent)}
+.rs-tool .rs-btn-ghost svg {width:15px;height:15px}
+.rs-tool .rs-editor-grid {display:grid;grid-template-columns:1fr 380px;min-height:480px}
+@media (max-width:900px) {
+.rs-tool .rs-editor-grid {grid-template-columns:1fr}
+}
+.rs-tool .rs-preview-pane {padding:22px;display:flex;flex-direction:column;gap:16px;background:
+    radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);background-size:22px 22px;background-color:var(--bg-raise)}
+.rs-tool .rs-preview-stage {flex:1;display:grid;place-items:center;min-height:300px}
+.rs-tool .rs-preview-frame {position:relative;max-width:100%}
+.rs-tool .rs-preview-frame img {display:block;max-width:100%;max-height:430px;width:auto;height:auto;border-radius:6px;box-shadow:0 10px 34px -10px rgba(0,0,0,.35);background:
+    repeating-conic-gradient(var(--checker) 0% 25%, transparent 0% 50%) 0 0/18px 18px}
+.rs-tool .rs-dim-badge {position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:var(--shadow)}
+.rs-tool .rs-compare {display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.rs-tool .rs-compare .rs-box {background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;text-align:center}
+.rs-tool .rs-compare .rs-box .rs-lbl {font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rs-tool .rs-compare .rs-box .rs-val {font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.01em}
+.rs-tool .rs-compare .rs-box .rs-sub {font-size:12px;color:var(--muted);margin-top:1px}
+.rs-tool .rs-compare .rs-arrow {display:grid;place-items:center;color:var(--muted)}
+.rs-tool .rs-compare .rs-arrow svg {width:20px;height:20px}
+.rs-tool .rs-save-badge {display:none;text-align:center;font-size:13.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:9px;padding:9px 12px}
+.rs-tool .rs-save-badge.rs-on {display:block}
+.rs-tool .rs-save-badge.rs-neg {color:var(--accent-ink);background:var(--accent-soft)}
+.rs-tool .rs-controls {border-left:1px solid var(--border);padding:22px;display:flex;flex-direction:column;gap:22px;background:var(--surface)}
+@media (max-width:900px) {
+.rs-tool .rs-controls {border-left:0;border-top:1px solid var(--border)}
+}
+.rs-tool .rs-ctl-group h3 {margin:0 0 11px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.rs-tool .rs-ctl-group h3 .rs-right {margin-left:auto;text-transform:none;letter-spacing:0}
+.rs-tool .rs-dim-row {display:flex;align-items:flex-end;gap:8px}
+.rs-tool .rs-dim-field {flex:1}
+.rs-tool .rs-dim-field label {display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.rs-tool .rs-dim-field .rs-unit-in {position:relative}
+.rs-tool .rs-dim-field input {width:100%;padding:10px 34px 10px 12px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600}
+.rs-tool .rs-dim-field input:focus {border-color:var(--accent);outline:none}
+.rs-tool .rs-dim-field .rs-unit {position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);font-weight:600;pointer-events:none}
+.rs-tool .rs-lock-btn {width:42px;height:44px;flex:none;border-radius:10px;border:1.5px solid var(--border-strong);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--muted)}
+.rs-tool .rs-lock-btn svg {width:17px;height:17px}
+.rs-tool .rs-lock-btn.rs-locked {background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.rs-tool .rs-aspect-note {font-size:12.5px;color:var(--muted);margin-top:8px}
+.rs-tool .rs-aspect-note b {color:var(--text-2)}
+.rs-tool .rs-pct-row {display:flex;gap:6px;flex-wrap:wrap}
+.rs-tool .rs-pct-btn {flex:1;min-width:52px;padding:9px 4px;border:1.5px solid var(--border);background:var(--surface);border-radius:9px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--text-2);font-family:inherit;min-height:40px}
+.rs-tool .rs-pct-btn:hover {border-color:var(--accent);color:var(--accent)}
+.rs-tool .rs-pct-btn.rs-active {background:var(--accent);border-color:var(--accent);color:#fff}
+.rs-tool input[type=range] {width:100%;accent-color:var(--accent);height:36px;cursor:pointer;padding:0}
+.rs-tool .rs-range-row {display:flex;align-items:center;gap:12px}
+.rs-tool .rs-range-row .rs-rv {font-family:"JetBrains Mono",monospace;font-weight:600;font-size:14px;min-width:48px;text-align:right}
+.rs-tool .rs-preset-grid {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.rs-tool .rs-preset-btn {text-align:left;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;font-family:inherit;min-height:52px}
+.rs-tool .rs-preset-btn:hover {border-color:var(--accent)}
+.rs-tool .rs-preset-btn.rs-active {border-color:var(--accent);background:var(--accent-soft)}
+.rs-tool .rs-preset-btn .rs-pn {display:block;font-weight:700;font-size:13px;color:var(--text);line-height:1.3}
+.rs-tool .rs-preset-btn .rs-pd {display:block;font-size:11.5px;color:var(--muted);font-family:"JetBrains Mono",monospace;margin-top:2px}
+.rs-tool .rs-seg {display:flex;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:4px;gap:4px}
+.rs-tool .rs-seg button {flex:1;border:0;background:transparent;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;color:var(--text-2);padding:9px 4px;font-family:inherit;min-height:40px}
+.rs-tool .rs-seg button.rs-active {background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.rs-tool .rs-bg-row {display:none;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--text-2);font-weight:600}
+.rs-tool .rs-bg-row.rs-on {display:flex}
+.rs-tool .rs-bg-row input[type=color] {width:44px;height:36px;border:1.5px solid var(--border-strong);border-radius:8px;background:var(--surface);padding:2px;cursor:pointer}
+.rs-tool .rs-download-btn {margin-top:auto;width:100%;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;box-shadow:0 10px 24px -10px rgba(232,93,12,.65);font-family:inherit;letter-spacing:-.01em}
+.rs-tool .rs-download-btn:hover {background:var(--accent-hover)}
+.rs-tool .rs-download-btn:disabled {opacity:.55;cursor:wait}
+.rs-tool .rs-download-btn svg {width:19px;height:19px}
+.rs-tool .rs-dl-note {text-align:center;font-size:12.5px;color:var(--muted);margin-top:-12px}
     </style>
     <style>article.post{display:block} .reader{display:block} .post-card{pointer-events:auto}</style>
   </head>
@@ -581,10 +697,156 @@
         <div class="reader show">
 
             <p class="crumbs"><a href="/#blog">Blog</a><span class="sep">/</span>image-resizer-free</p>
-            <p class="a-meta">Ideas &amp; tips · 5 min read · Published 22 Nov 2026 · Updated 22 Nov 2026</p>
+            <p class="a-meta">Ideas &amp; tips · 5 min read · Published 22 Nov 2026 · Updated 30 Nov 2026</p>
             <h1 class="a-title">Image Resizer Free: Resize Any Photo in Your Browser</h1>
             <span class="a-url">freetoolbox.tech/image-resizer-free/</span>
             <p class="a-lede">An image resizer changes the width and height of a photo so it fits exactly where it has to go — a listing, a profile picture, a slide or a post. Doing it free in your browser takes about ten seconds: open the image, pick the size, download it. No signup, no install, no watermark.</p>
+            <h2 class="rs-head">Try the image resizer</h2>
+            <p class="rs-intro">Resize any photo right here — pick the size, keep the quality, download it.</p>
+            <div class="rs-tool" id="rs-tool" aria-label="Image resizer tool">
+
+                <!-- Upload state -->
+                <div class="rs-dropzone" id="rs-dropzone" role="button" tabindex="0" aria-label="Upload an image to resize">
+                  <div class="rs-dz-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="9" cy="8" r="1.6"/></svg>
+                  </div>
+                  <h2>Drop your image here</h2>
+                  <p>or click to browse — you can also paste an image with Ctrl+V</p>
+                  <span class="rs-dz-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+                    Choose image
+                  </span>
+                  <div class="rs-dz-formats">JPG · PNG · WebP · GIF · BMP · AVIF</div>
+                  <div class="rs-dz-error" id="rs-dzError" role="alert"></div>
+                  <input type="file" id="rs-fileInput" accept="image/*" hidden>
+                </div>
+
+                <!-- Editor state -->
+                <div class="rs-editor" id="rs-editor">
+                  <div class="rs-filebar">
+                    <img class="rs-thumb" id="rs-fileThumb" alt="">
+                    <div>
+                      <div class="rs-fname" id="rs-fileName">image.png</div>
+                      <div class="rs-fmeta rs-mono" id="rs-fileMeta">—</div>
+                    </div>
+                    <div class="rs-spacer"></div>
+                    <button class="rs-btn-ghost" id="rs-newImageBtn" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.6-6.4M21 4v5h-5"/></svg>
+                      Resize another image
+                    </button>
+                  </div>
+
+                  <div class="rs-editor-grid">
+                    <!-- Preview -->
+                    <div class="rs-preview-pane">
+                      <div class="rs-preview-stage">
+                        <div class="rs-preview-frame">
+                          <img id="rs-previewImg" alt="Resized image preview">
+                          <span class="rs-dim-badge rs-mono" id="rs-dimBadge">—</span>
+                        </div>
+                      </div>
+                      <div class="rs-compare">
+                        <div class="rs-box">
+                          <div class="rs-lbl">Original</div>
+                          <div class="rs-val rs-mono" id="rs-origDims">—</div>
+                          <div class="rs-sub rs-mono" id="rs-origSize">—</div>
+                        </div>
+                        <div class="rs-arrow" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m0 0l-5-5m5 5l-5 5"/></svg>
+                        </div>
+                        <div class="rs-box">
+                          <div class="rs-lbl">Resized</div>
+                          <div class="rs-val rs-mono" id="rs-newDims">—</div>
+                          <div class="rs-sub rs-mono" id="rs-newSize">estimating…</div>
+                        </div>
+                      </div>
+                      <div class="rs-save-badge" id="rs-saveBadge"></div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="rs-controls">
+
+                      <div class="rs-ctl-group">
+                        <h3>Dimensions
+                          <span class="rs-right">
+                            <button class="rs-lock-btn rs-locked" id="rs-lockBtn" type="button" aria-pressed="true" title="Keep aspect ratio" style="width:34px;height:34px;min-height:34px">
+                              <svg id="rs-lockIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+                            </button>
+                          </span>
+                        </h3>
+                        <div class="rs-dim-row">
+                          <div class="rs-dim-field">
+                            <label for="rs-widthInput">Width</label>
+                            <div class="rs-unit-in"><input type="number" id="rs-widthInput" min="1" max="12000" inputmode="numeric"><span class="rs-unit">px</span></div>
+                          </div>
+                          <div class="rs-dim-field">
+                            <label for="rs-heightInput">Height</label>
+                            <div class="rs-unit-in"><input type="number" id="rs-heightInput" min="1" max="12000" inputmode="numeric"><span class="rs-unit">px</span></div>
+                          </div>
+                        </div>
+                        <div class="rs-aspect-note" id="rs-aspectNote">Aspect ratio locked — the other side updates automatically.</div>
+                      </div>
+
+                      <div class="rs-ctl-group">
+                        <h3>Scale by percentage</h3>
+                        <div class="rs-range-row">
+                          <input type="range" id="rs-pctRange" min="5" max="200" value="100" step="1" aria-label="Scale percentage">
+                          <span class="rs-rv" id="rs-pctVal">100%</span>
+                        </div>
+                        <div class="rs-pct-row" id="rs-pctRow">
+                          <button type="button" class="rs-pct-btn" data-pct="25">25%</button>
+                          <button type="button" class="rs-pct-btn" data-pct="50">50%</button>
+                          <button type="button" class="rs-pct-btn" data-pct="75">75%</button>
+                          <button type="button" class="rs-pct-btn rs-active" data-pct="100">100%</button>
+                          <button type="button" class="rs-pct-btn" data-pct="150">150%</button>
+                          <button type="button" class="rs-pct-btn" data-pct="200">200%</button>
+                        </div>
+                      </div>
+
+                      <div class="rs-ctl-group">
+                        <h3>Popular presets</h3>
+                        <div class="rs-preset-grid" id="rs-presetGrid">
+                          <button type="button" class="rs-preset-btn" data-w="1080" data-h="1080"><span class="rs-pn">Instagram Post</span><span class="rs-pd">1080 × 1080</span></button>
+                          <button type="button" class="rs-preset-btn" data-w="1080" data-h="1920"><span class="rs-pn">Story / Reel Cover</span><span class="rs-pd">1080 × 1920</span></button>
+                          <button type="button" class="rs-preset-btn" data-w="1200" data-h="630"><span class="rs-pn">Facebook / OG Post</span><span class="rs-pd">1200 × 630</span></button>
+                          <button type="button" class="rs-preset-btn" data-w="1600" data-h="900"><span class="rs-pn">X (Twitter) Post</span><span class="rs-pd">1600 × 900</span></button>
+                          <button type="button" class="rs-preset-btn" data-w="1280" data-h="720"><span class="rs-pn">YouTube Thumbnail</span><span class="rs-pd">1280 × 720</span></button>
+                          <button type="button" class="rs-preset-btn" data-w="1000" data-h="1500"><span class="rs-pn">Pinterest Pin</span><span class="rs-pd">1000 × 1500</span></button>
+                          <button type="button" class="rs-preset-btn" data-w="1200" data-h="627"><span class="rs-pn">LinkedIn Post</span><span class="rs-pd">1200 × 627</span></button>
+                          <button type="button" class="rs-preset-btn" data-w="1920" data-h="1080"><span class="rs-pn">Full HD Wallpaper</span><span class="rs-pd">1920 × 1080</span></button>
+                        </div>
+                      </div>
+
+                      <div class="rs-ctl-group">
+                        <h3>Output format</h3>
+                        <div class="rs-seg" id="rs-formatSeg" role="group" aria-label="Output format">
+                          <button type="button" data-fmt="image/png">PNG</button>
+                          <button type="button" data-fmt="image/jpeg" class="rs-active">JPG</button>
+                          <button type="button" data-fmt="image/webp">WebP</button>
+                        </div>
+                        <div class="rs-bg-row" id="rs-bgRow">
+                          <span>Background (JPG has no transparency):</span>
+                          <input type="color" id="rs-bgColor" value="#ffffff" aria-label="Background color for JPG output">
+                        </div>
+                        <div id="rs-qualityWrap">
+                          <div class="rs-range-row" style="margin-top:12px">
+                            <input type="range" id="rs-qualityRange" min="10" max="100" value="90" step="1" aria-label="Output quality">
+                            <span class="rs-rv" id="rs-qualityVal">90%</span>
+                          </div>
+                          <div style="font-size:12.5px;color:var(--muted)">Quality — lower means a smaller file.</div>
+                        </div>
+                      </div>
+
+                      <button class="rs-download-btn" id="rs-downloadBtn" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>
+                        <span id="rs-downloadLabel">Download resized image</span>
+                      </button>
+                      <div class="rs-dl-note">Processed locally in your browser. Nothing is uploaded.</div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
             <figure class="a-hero">
               <img src="/assets/blog-product.jpg" alt="A product photo resized to fit a clean online listing" loading="lazy" />
               <figcaption>One photo, many sizes — a listing, a thumbnail and a banner all start from the same original.</figcaption>
@@ -592,6 +854,7 @@
             <nav class="toc" aria-label="Table of contents">
               <h2>Table of contents</h2>
               <ol>
+                <li><a href="#rs-tool">Try the image resizer</a></li>
                 <li><a href="#resizer-steps">Resize any image in 3 steps</a></li>
                 <li><a href="#resizer-sizes">The sizes people actually need</a></li>
                 <li><a href="#resizer-mistakes">The 4 mistakes that ruin a resized image</a></li>
@@ -602,7 +865,7 @@
             <div class="a-body">
               <h2 id="resizer-steps">Resize any image in 3 steps</h2>
               <ol>
-                <li><strong>Open your image.</strong> Drag it onto the <a href="/image-resizer/">Image Resizer</a> or choose a file — JPG, PNG and WebP all work. Nothing uploads anywhere: the image stays on your device and the resizing runs in your browser.</li>
+                <li><strong>Open your image.</strong> Drag it onto the <a href="#rs-tool">Image Resizer</a> or choose a file — JPG, PNG and WebP all work. Nothing uploads anywhere: the image stays on your device and the resizing runs in your browser.</li>
                 <li><strong>Pick the size.</strong> Type the width or the height in pixels, or shrink the image by percent. Keep the lock on so the width and height stay in proportion — that is what stops the photo looking stretched or squashed.</li>
                 <li><strong>Download it.</strong> Save the resized copy and check the dimensions before you upload it. The original file on your device stays untouched, so you can always go back and resize it again.</li>
               </ol>
@@ -643,7 +906,7 @@
                 <details class="faq"><summary>What if I need the photo bigger, not smaller?</summary><p>Use the <a href="/image-upscaler/">Image Upscaler</a> to enlarge it first, then resize it to the exact dimensions you need. For grainy photos, see the guide on <a href="/photo-editor-online/">editing photos online</a>.</p></details>
               </div>
             </div>
-            <div class="a-cta"><p>Your photo is ten seconds from the right size.</p><a class="btn btn-accent" href="/image-resizer/">Open the Image Resizer</a></div>
+            <div class="a-cta"><p>Your photo is ten seconds from the right size.</p><a class="btn btn-accent" href="#rs-tool">Open the Image Resizer</a></div>
             <div class="a-next"><a href="/image-compressor/">Shrink the file after resizing</a><a href="/photo-editor-online/">Photo Editor Online</a><a href="/make-image-transparent/">Make Image Transparent</a></div>
           
         </div>
@@ -677,5 +940,379 @@
         </div>
       </footer>
     </main>
+    <script>
+
+(function(){
+  "use strict";
+
+  var dropzone = document.getElementById('rs-dropzone');
+  var fileInput = document.getElementById('rs-fileInput');
+  var dzError = document.getElementById('rs-dzError');
+  var editor = document.getElementById('rs-editor');
+  var fileThumb = document.getElementById('rs-fileThumb');
+  var fileNameEl = document.getElementById('rs-fileName');
+  var fileMetaEl = document.getElementById('rs-fileMeta');
+  var previewImg = document.getElementById('rs-previewImg');
+  var dimBadge = document.getElementById('rs-dimBadge');
+  var origDimsEl = document.getElementById('rs-origDims');
+  var origSizeEl = document.getElementById('rs-origSize');
+  var newDimsEl = document.getElementById('rs-newDims');
+  var newSizeEl = document.getElementById('rs-newSize');
+  var saveBadge = document.getElementById('rs-saveBadge');
+  var widthInput = document.getElementById('rs-widthInput');
+  var heightInput = document.getElementById('rs-heightInput');
+  var lockBtn = document.getElementById('rs-lockBtn');
+  var lockIcon = document.getElementById('rs-lockIcon');
+  var aspectNote = document.getElementById('rs-aspectNote');
+  var pctRange = document.getElementById('rs-pctRange');
+  var pctVal = document.getElementById('rs-pctVal');
+  var pctRow = document.getElementById('rs-pctRow');
+  var presetGrid = document.getElementById('rs-presetGrid');
+  var formatSeg = document.getElementById('rs-formatSeg');
+  var qualityRange = document.getElementById('rs-qualityRange');
+  var qualityVal = document.getElementById('rs-qualityVal');
+  var qualityWrap = document.getElementById('rs-qualityWrap');
+  var bgRow = document.getElementById('rs-bgRow');
+  var bgColor = document.getElementById('rs-bgColor');
+  var downloadBtn = document.getElementById('rs-downloadBtn');
+  var downloadLabel = document.getElementById('rs-downloadLabel');
+  var newImageBtn = document.getElementById('rs-newImageBtn');
+
+  var state = {
+    img: null,            // HTMLImageElement (original)
+    srcUrl: null,         // object URL of original
+    origW: 0, origH: 0,
+    origBytes: 0,
+    fileName: 'image',
+    locked: true,
+    format: 'image/jpeg',
+    outBlob: null,
+    outUrl: null,
+    renderToken: 0
+  };
+
+  function fmtBytes(b){
+    if (!b && b !== 0) return '—';
+    if (b < 1024) return b + ' B';
+    if (b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
+    return (b/(1024*1024)).toFixed(2) + ' MB';
+  }
+  function clampDim(v){ v = Math.round(v); if (isNaN(v) || v < 1) v = 1; if (v > 12000) v = 12000; return v; }
+  function extFor(fmt){ return fmt === 'image/png' ? 'png' : (fmt === 'image/webp' ? 'webp' : 'jpg'); }
+
+  /* ---------- Loading an image ---------- */
+  function showError(msg){
+    dzError.textContent = msg;
+    dzError.style.display = 'block';
+  }
+  function clearError(){ dzError.style.display = 'none'; }
+
+  function loadFile(file){
+    clearError();
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0){
+      showError('That file is not an image. Please choose a JPG, PNG, WebP or GIF file.');
+      return;
+    }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      if (state.srcUrl) URL.revokeObjectURL(state.srcUrl);
+      state.srcUrl = url;
+      state.img = img;
+      state.origW = img.naturalWidth;
+      state.origH = img.naturalHeight;
+      state.origBytes = file.size || 0;
+      var name = file.name || 'image';
+      state.fileName = name.replace(/\.[^.]+$/, '') || 'image';
+
+      fileThumb.src = url;
+      fileNameEl.textContent = name;
+      fileMetaEl.textContent = state.origW + ' × ' + state.origH + ' px · ' + fmtBytes(state.origBytes);
+      origDimsEl.textContent = state.origW + ' × ' + state.origH;
+      origSizeEl.textContent = fmtBytes(state.origBytes);
+
+      dropzone.style.display = 'none';
+      editor.classList.add('rs-on');
+
+      setDims(state.origW, state.origH, 'init');
+      markPreset();
+      updateFormatUI();
+      render();
+      editor.scrollIntoView({behavior:'smooth', block:'start'});
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      showError('This image could not be read. Try a different file — some formats (like certain HEIC or TIFF files) are not supported by browsers.');
+    };
+    img.src = url;
+  }
+
+  dropzone.addEventListener('click', function(){ fileInput.click(); });
+  dropzone.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); }
+  });
+  fileInput.addEventListener('change', function(){
+    if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
+    fileInput.value = '';
+  });
+  ['dragenter','dragover'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('rs-dragging'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('rs-dragging'); });
+  });
+  dropzone.addEventListener('drop', function(e){
+    var dt = e.dataTransfer;
+    if (dt && dt.files && dt.files[0]) loadFile(dt.files[0]);
+  });
+  document.addEventListener('paste', function(e){
+    if (editor.classList.contains('rs-on')) return;
+    var items = (e.clipboardData || {}).items || [];
+    for (var i = 0; i < items.length; i++){
+      if (items[i].type && items[i].type.indexOf('image/') === 0){
+        var f = items[i].getAsFile();
+        if (f) loadFile(f);
+        break;
+      }
+    }
+  });
+
+  newImageBtn.addEventListener('click', function(){
+    editor.classList.remove('rs-on');
+    dropzone.style.display = '';
+    if (state.outUrl){ URL.revokeObjectURL(state.outUrl); state.outUrl = null; }
+    document.getElementById('rs-tool').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* ---------- Dimension logic ---------- */
+  function currentW(){ return clampDim(parseFloat(widthInput.value)); }
+  function currentH(){ return clampDim(parseFloat(heightInput.value)); }
+
+  function setDims(w, h, source){
+    w = clampDim(w); h = clampDim(h);
+    widthInput.value = w;
+    heightInput.value = h;
+    syncPct(w);
+    if (source !== 'preset') markPreset();
+  }
+
+  function syncPct(w){
+    if (!state.origW) return;
+    var p = Math.round((w / state.origW) * 100);
+    if (p >= 5 && p <= 200){ pctRange.value = p; }
+    pctVal.textContent = p + '%';
+    var btns = pctRow.querySelectorAll('.rs-pct-btn');
+    btns.forEach(function(b){ b.classList.toggle('rs-active', parseInt(b.getAttribute('data-pct'),10) === p); });
+  }
+
+  widthInput.addEventListener('input', function(){
+    var w = parseFloat(widthInput.value);
+    if (!w || w < 1) return;
+    if (state.locked && state.origW){
+      heightInput.value = clampDim(w * state.origH / state.origW);
+    }
+    syncPct(clampDim(w));
+    markPreset();
+    scheduleRender();
+  });
+  heightInput.addEventListener('input', function(){
+    var h = parseFloat(heightInput.value);
+    if (!h || h < 1) return;
+    if (state.locked && state.origH){
+      var w = clampDim(h * state.origW / state.origH);
+      widthInput.value = w;
+      syncPct(w);
+    }
+    markPreset();
+    scheduleRender();
+  });
+  widthInput.addEventListener('change', function(){ setDims(currentW(), currentH()); render(); });
+  heightInput.addEventListener('change', function(){ setDims(currentW(), currentH()); render(); });
+
+  lockBtn.addEventListener('click', function(){
+    state.locked = !state.locked;
+    lockBtn.classList.toggle('rs-locked', state.locked);
+    lockBtn.setAttribute('aria-pressed', state.locked ? 'true' : 'false');
+    lockIcon.innerHTML = state.locked
+      ? '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>'
+      : '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.5-2"/>';
+    if (state.locked){
+      aspectNote.innerHTML = 'Aspect ratio locked — the other side updates automatically.';
+      var w = currentW();
+      heightInput.value = clampDim(w * state.origH / state.origW);
+      render();
+    } else {
+      aspectNote.innerHTML = 'Aspect ratio <b>unlocked</b> — width and height can be set independently (the image may stretch).';
+    }
+  });
+
+  function applyPct(p){
+    if (!state.origW) return;
+    var w = clampDim(state.origW * p / 100);
+    var h = clampDim(state.origH * p / 100);
+    setDims(w, h, 'pct');
+    pctRange.value = Math.min(200, Math.max(5, p));
+    pctVal.textContent = p + '%';
+    markPreset();
+    render();
+  }
+  pctRange.addEventListener('input', function(){ applyPct(parseInt(pctRange.value, 10)); });
+  pctRow.addEventListener('click', function(e){
+    var b = e.target.closest('.rs-pct-btn');
+    if (b) applyPct(parseInt(b.getAttribute('data-pct'), 10));
+  });
+
+  function markPreset(){
+    var w = widthInput.value, h = heightInput.value;
+    presetGrid.querySelectorAll('.rs-preset-btn').forEach(function(b){
+      b.classList.toggle('rs-active', b.getAttribute('data-w') === String(w) && b.getAttribute('data-h') === String(h));
+    });
+  }
+  presetGrid.addEventListener('click', function(e){
+    var b = e.target.closest('.rs-preset-btn');
+    if (!b) return;
+    setDims(parseInt(b.getAttribute('data-w'),10), parseInt(b.getAttribute('data-h'),10), 'preset');
+    markPreset();
+    render();
+  });
+
+  /* Size table "Use this size" buttons */
+  document.querySelectorAll('[data-apply]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var parts = btn.getAttribute('data-apply').split(',');
+      var w = parseInt(parts[0],10), h = parseInt(parts[1],10);
+      if (!editor.classList.contains('rs-on')){
+        document.getElementById('rs-tool').scrollIntoView({behavior:'smooth', block:'start'});
+        showError('Add an image first, then this size can be applied to it.');
+        return;
+      }
+      setDims(w, h, 'preset');
+      markPreset();
+      render();
+      document.getElementById('rs-tool').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  /* ---------- Format / quality ---------- */
+  formatSeg.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-fmt]');
+    if (!b) return;
+    state.format = b.getAttribute('data-fmt');
+    formatSeg.querySelectorAll('button').forEach(function(x){ x.classList.toggle('rs-active', x === b); });
+    updateFormatUI();
+    render();
+  });
+  function updateFormatUI(){
+    var isPng = state.format === 'image/png';
+    qualityWrap.style.display = isPng ? 'none' : '';
+    bgRow.classList.toggle('rs-on', state.format === 'image/jpeg');
+  }
+  qualityRange.addEventListener('input', function(){
+    qualityVal.textContent = qualityRange.value + '%';
+    scheduleRender();
+  });
+  bgColor.addEventListener('input', scheduleRender);
+
+  /* ---------- Rendering (step-down for quality) ---------- */
+  var renderTimer = null;
+  function scheduleRender(){
+    if (renderTimer) clearTimeout(renderTimer);
+    renderTimer = setTimeout(render, 220);
+  }
+
+  function drawResized(targetW, targetH){
+    var src = state.img;
+    var sw = state.origW, sh = state.origH;
+    // Step-down: halve repeatedly until close to target, then final draw.
+    var cur = document.createElement('canvas');
+    cur.width = sw; cur.height = sh;
+    var cctx = cur.getContext('2d');
+    cctx.drawImage(src, 0, 0);
+
+    while (cur.width / 2 >= targetW && cur.height / 2 >= targetH && (cur.width > targetW * 2 || cur.height > targetH * 2)){
+      var next = document.createElement('canvas');
+      next.width = Math.max(targetW, Math.floor(cur.width / 2));
+      next.height = Math.max(targetH, Math.floor(cur.height / 2));
+      var nctx = next.getContext('2d');
+      nctx.imageSmoothingEnabled = true;
+      nctx.imageSmoothingQuality = 'high';
+      nctx.drawImage(cur, 0, 0, next.width, next.height);
+      cur = next;
+      if (cur.width === targetW && cur.height === targetH) break;
+    }
+
+    var out = document.createElement('canvas');
+    out.width = targetW; out.height = targetH;
+    var octx = out.getContext('2d');
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = 'high';
+    if (state.format === 'image/jpeg'){
+      octx.fillStyle = bgColor.value || '#ffffff';
+      octx.fillRect(0, 0, targetW, targetH);
+    }
+    octx.drawImage(cur, 0, 0, targetW, targetH);
+    return out;
+  }
+
+  function render(){
+    if (!state.img) return;
+    var w = currentW(), h = currentH();
+    var token = ++state.renderToken;
+    var canvas = drawResized(w, h);
+    var q = parseInt(qualityRange.value, 10) / 100;
+    canvas.toBlob(function(blob){
+      if (token !== state.renderToken || !blob) return;
+      if (state.outUrl) URL.revokeObjectURL(state.outUrl);
+      state.outBlob = blob;
+      state.outUrl = URL.createObjectURL(blob);
+      previewImg.src = state.outUrl;
+      dimBadge.textContent = w + ' × ' + h + ' px';
+      newDimsEl.textContent = w + ' × ' + h;
+      newSizeEl.textContent = fmtBytes(blob.size);
+      downloadLabel.textContent = 'Download resized image · ' + fmtBytes(blob.size);
+      if (state.origBytes){
+        var diff = blob.size - state.origBytes;
+        var pctChange = Math.abs(Math.round((diff / state.origBytes) * 100));
+        saveBadge.classList.add('rs-on');
+        if (diff < 0){
+          saveBadge.classList.remove('rs-neg');
+          saveBadge.textContent = 'File size reduced by ' + pctChange + '% — saves ' + fmtBytes(-diff);
+        } else if (diff > 0){
+          saveBadge.classList.add('rs-neg');
+          saveBadge.textContent = 'File size grows by ' + pctChange + '% at this size and format.';
+        } else {
+          saveBadge.classList.remove('rs-neg');
+          saveBadge.textContent = 'File size stays about the same.';
+        }
+      }
+    }, state.format, state.format === 'image/png' ? undefined : q);
+  }
+
+  /* ---------- Download ---------- */
+  downloadBtn.addEventListener('click', function(){
+    if (!state.img) return;
+    downloadBtn.disabled = true;
+    downloadLabel.textContent = 'Preparing…';
+    var w = currentW(), h = currentH();
+    var canvas = drawResized(w, h);
+    var q = parseInt(qualityRange.value, 10) / 100;
+    canvas.toBlob(function(blob){
+      downloadBtn.disabled = false;
+      downloadLabel.textContent = 'Download resized image' + (state.outBlob ? ' · ' + fmtBytes(state.outBlob.size) : '');
+      if (!blob) return;
+      var a = document.createElement('a');
+      var url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = state.fileName + '-' + w + 'x' + h + '.' + extFor(state.format);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    }, state.format, state.format === 'image/png' ? undefined : q);
+  });
+})();
+
+    </script>
   </body>
 </html>

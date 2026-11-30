@@ -15,7 +15,7 @@
     <meta property="og:url" content="https://freetoolbox.tech/photo-editor-online/" />
     <meta property="og:image" content="https://freetoolbox.tech/assets/blog-editor.jpg" />
     <meta property="article:published_time" content="2026-11-20" />
-    <meta property="article:modified_time" content="2026-11-20" />
+    <meta property="article:modified_time" content="2026-11-30" />
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -25,7 +25,7 @@
   "url": "https://freetoolbox.tech/photo-editor-online/",
   "image": "https://freetoolbox.tech/assets/blog-editor.jpg",
   "datePublished": "2026-11-20",
-  "dateModified": "2026-11-20",
+  "dateModified": "2026-11-30",
   "author": {
     "@type": "Organization",
     "name": "FreeToolBox",
@@ -558,6 +558,128 @@
         .spinner, .progress-fill.indeterminate { animation: none; }
         html { scroll-behavior: auto; }
       }
+    
+      /* --- Try the photo editor (embedded tool, 2026-11-30) --- */
+.pe-tool {
+  --accent-hover: var(--accent-deep);
+  --accent-ink: var(--accent-deep);
+  --bg-raise: var(--surface);
+  --border: var(--line);
+  --border-strong: var(--line);
+  --checker: var(--checker-b);
+  --green: var(--ok);
+  --green-soft: #e8f6ec;
+  --radius-sm: 10px;
+  --shadow-lg: 0 2px 4px rgba(28,23,16,.05),0 24px 48px -16px rgba(232,93,12,.18);
+  --text: var(--ink);
+  --text-2: var(--ink-soft);
+}
+@media (prefers-color-scheme: dark) {
+.pe-tool {
+  --green-soft: #12291a;
+  --shadow-lg: 0 2px 4px rgba(0,0,0,.4),0 24px 48px -16px rgba(0,0,0,.6);
+}
+}
+.pe-head { margin: 4px 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+.pe-intro { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.pe-tool button, .pe-tool [role="button"], .pe-tool select, .pe-tool summary, .pe-tool input:not([type="checkbox"],[type="radio"]) {min-height:2.25rem}
+.pe-tool :focus-visible {outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.pe-tool .pe-mono {font-family:"JetBrains Mono",ui-monospace,monospace}
+.pe-tool {margin:28px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden
+  scroll-margin-top: 18px;}
+.pe-tool .pe-dropzone {padding:56px 28px;text-align:center;cursor:pointer;transition:background .15s}
+.pe-tool .pe-dropzone:hover {background:var(--surface-2)}
+.pe-tool .pe-dropzone.pe-dragging {background:var(--accent-soft)}
+.pe-tool .pe-dz-icon {width:72px;height:72px;margin:0 auto 18px;border-radius:20px;background:var(--accent-soft);display:grid;place-items:center;border:1.5px dashed color-mix(in srgb,var(--accent) 45%,transparent)}
+.pe-tool .pe-dz-icon svg {width:32px;height:32px;stroke:var(--accent)}
+.pe-tool .pe-dropzone h2 {margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.pe-tool .pe-dropzone p {margin:0;color:var(--muted);font-size:14.5px}
+.pe-tool .pe-dz-btn {display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;border:0;border-radius:11px;padding:13px 26px;cursor:pointer;min-height:48px;box-shadow:0 8px 20px -8px rgba(232,93,12,.6)}
+.pe-tool .pe-dz-btn:hover {background:var(--accent-hover)}
+.pe-tool .pe-dz-formats {margin-top:16px;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.pe-tool .pe-dz-error {display:none;margin:18px auto 0;max-width:440px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600}
+@media (prefers-color-scheme: dark) {
+.pe-tool .pe-dz-error {background:#2a1212;color:#fca5a5;border-color:#5b2323}
+}
+.pe-tool .pe-editor {display:none}
+.pe-tool .pe-editor.pe-on {display:block}
+.pe-tool .pe-filebar {display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border);background:var(--surface-2);flex-wrap:wrap}
+.pe-tool .pe-filebar .pe-fname {font-weight:700;font-size:14px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pe-tool .pe-filebar .pe-fmeta {font-size:12.5px;color:var(--muted)}
+.pe-tool .pe-filebar .pe-spacer {flex:1}
+.pe-tool .pe-btn-ghost {display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text);font-weight:600;font-size:13.5px;border-radius:9px;padding:9px 14px;cursor:pointer;min-height:38px;font-family:inherit}
+.pe-tool .pe-btn-ghost:hover {border-color:var(--accent);color:var(--accent)}
+.pe-tool .pe-editor-grid {display:grid;grid-template-columns:1fr 380px;min-height:480px}
+@media (max-width:900px) {
+.pe-tool .pe-editor-grid {grid-template-columns:1fr}
+}
+.pe-tool .pe-preview-pane {padding:22px;display:flex;flex-direction:column;gap:16px;background:radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);background-size:22px 22px;background-color:var(--bg-raise)}
+.pe-tool .pe-preview-stage {flex:1;display:grid;place-items:center;min-height:300px}
+.pe-tool .pe-preview-frame {position:relative;max-width:100%}
+.pe-tool .pe-preview-frame canvas {display:block;max-width:100%;max-height:430px;width:auto;height:auto;border-radius:6px;box-shadow:0 10px 34px -10px rgba(0,0,0,.35);background:repeating-conic-gradient(var(--checker) 0% 25%, transparent 0% 50%) 0 0/18px 18px}
+.pe-tool .pe-dim-badge {position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:var(--shadow)}
+.pe-tool .pe-compare-row {display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pe-tool .pe-compare-row .pe-box {background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 16px;text-align:center}
+.pe-tool .pe-compare-row .pe-box .pe-lbl {font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pe-tool .pe-compare-row .pe-box .pe-val {font-size:15px;font-weight:800;margin-top:2px}
+.pe-tool .pe-hold-btn {user-select:none;-webkit-user-select:none;touch-action:none}
+.pe-tool .pe-hold-btn.pe-holding {background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.pe-tool .pe-save-badge {display:none;text-align:center;font-size:13.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:9px;padding:9px 12px}
+.pe-tool .pe-save-badge.pe-on {display:block}
+.pe-tool .pe-save-badge.pe-neg {color:var(--accent-ink);background:var(--accent-soft)}
+.pe-tool .pe-controls {border-left:1px solid var(--border);padding:22px;display:flex;flex-direction:column;gap:22px;background:var(--surface)}
+@media (max-width:900px) {
+.pe-tool .pe-controls {border-left:0;border-top:1px solid var(--border)}
+}
+.pe-tool .pe-ctl-group h3 {margin:0 0 11px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.pe-tool .pe-ctl-group h3 .pe-right {margin-left:auto;text-transform:none;letter-spacing:0}
+.pe-tool .pe-ctl-group h3 .pe-right button {background:none;border:0;color:var(--accent);font-weight:700;font-size:12.5px;cursor:pointer;padding:4px 2px;font-family:inherit;min-height:0}
+.pe-tool .pe-filter-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.pe-tool .pe-filter-btn {border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 4px;cursor:pointer;font-family:inherit;min-height:52px}
+.pe-tool .pe-filter-btn:hover {border-color:var(--accent)}
+.pe-tool .pe-filter-btn.pe-active {border-color:var(--accent);background:var(--accent-soft)}
+.pe-tool .pe-filter-btn .pe-sw {width:100%;height:26px;border-radius:6px;margin-bottom:5px;background:linear-gradient(135deg,#f6d365,#fda085)}
+.pe-tool .pe-filter-btn .pe-fn {display:block;font-weight:700;font-size:12px;color:var(--text);line-height:1.2}
+.pe-tool .pe-filter-btn[data-filter="original"] .pe-sw {background:linear-gradient(135deg,#a8edea,#fed6e3)}
+.pe-tool .pe-filter-btn[data-filter="grayscale"] .pe-sw {background:linear-gradient(135deg,#666,#ddd)}
+.pe-tool .pe-filter-btn[data-filter="sepia"] .pe-sw {background:linear-gradient(135deg,#704214,#d9a05b)}
+.pe-tool .pe-filter-btn[data-filter="vivid"] .pe-sw {background:linear-gradient(135deg,#ff0844,#ffb199)}
+.pe-tool .pe-filter-btn[data-filter="warm"] .pe-sw {background:linear-gradient(135deg,#f83600,#f9d423)}
+.pe-tool .pe-filter-btn[data-filter="cool"] .pe-sw {background:linear-gradient(135deg,#2193b0,#6dd5ed)}
+.pe-tool .pe-filter-btn[data-filter="bw"] .pe-sw {background:linear-gradient(135deg,#000,#fff)}
+.pe-tool .pe-slider-row {margin-bottom:13px}
+.pe-tool .pe-slider-row:last-child {margin-bottom:0}
+.pe-tool .pe-slider-row .pe-s-head {display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.pe-tool .pe-slider-row .pe-s-head output {font-family:"JetBrains Mono",monospace;color:var(--text)}
+.pe-tool .pe-slider-row input[type="range"] {width:100%;accent-color:var(--accent);height:28px;min-height:28px;cursor:pointer}
+.pe-tool .pe-seg-row {display:flex;gap:6px;flex-wrap:wrap}
+.pe-tool .pe-seg-btn {flex:1;min-width:56px;padding:9px 6px;border:1.5px solid var(--border);background:var(--surface);border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;color:var(--text-2);font-family:inherit;min-height:40px}
+.pe-tool .pe-seg-btn:hover {border-color:var(--accent);color:var(--accent)}
+.pe-tool .pe-seg-btn.pe-active {border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.pe-tool .pe-seg-btn.pe-wide {flex:1 1 46%}
+.pe-tool .pe-ctl-note {font-size:12.5px;color:var(--muted);margin-top:8px}
+.pe-tool .pe-ctl-note b {color:var(--text-2)}
+.pe-tool .pe-dim-row {display:flex;align-items:flex-end;gap:8px}
+.pe-tool .pe-dim-field {flex:1}
+.pe-tool .pe-dim-field label {display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.pe-tool .pe-dim-field input {width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600}
+.pe-tool .pe-dim-field input:focus {border-color:var(--accent);outline:none}
+.pe-tool .pe-lock-btn {width:42px;height:44px;flex:none;border-radius:10px;border:1.5px solid var(--border-strong);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--muted);font-size:16px}
+.pe-tool .pe-lock-btn.pe-locked {background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.pe-tool .pe-text-input {width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);font-size:15px;font-weight:600;font-family:inherit}
+.pe-tool .pe-text-input:focus {border-color:var(--accent);outline:none}
+.pe-tool .pe-fmt-field input[type="color"] {width:100%;height:44px;padding:4px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface);cursor:pointer}
+.pe-tool .pe-fmt-row {display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.pe-tool .pe-fmt-field {flex:1;min-width:110px}
+.pe-tool .pe-fmt-field label {display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.pe-tool .pe-fmt-field select {width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);font-size:14px;font-weight:600;font-family:inherit}
+.pe-tool .pe-btn-primary {display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--accent);color:#fff;font-weight:700;font-size:15.5px;border:0;border-radius:11px;padding:14px 20px;cursor:pointer;min-height:50px;box-shadow:0 8px 20px -8px rgba(232,93,12,.6);font-family:inherit}
+.pe-tool .pe-btn-primary:hover {background:var(--accent-hover)}
+.pe-tool .pe-btn-primary:disabled {opacity:.6;cursor:wait}
+.pe-tool .pe-dl-note {font-size:12.5px;color:var(--muted);text-align:center;margin-top:9px}
+.pe-tool .pe-orig-dl {display:none;margin-top:9px;text-align:center}
+.pe-tool .pe-orig-dl.pe-on {display:block}
+.pe-tool .pe-orig-dl button {background:none;border:0;color:var(--accent);font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;text-decoration:underline;padding:4px}
     </style>
     <style>article.post{display:block} .reader{display:block} .post-card{pointer-events:auto}</style>
   </head>
@@ -581,10 +703,146 @@
         <div class="reader show">
 
             <p class="crumbs"><a href="/#blog">Blog</a><span class="sep">/</span>photo-editor-online</p>
-            <p class="a-meta">Ideas &amp; tips · 6 min read · Published 20 Nov 2026 · Updated 20 Nov 2026</p>
+            <p class="a-meta">Ideas &amp; tips · 6 min read · Published 20 Nov 2026 · Updated 30 Nov 2026</p>
             <h1 class="a-title">Photo Editor Online: Free Photo Editing in Your Browser</h1>
             <span class="a-url">freetoolbox.tech/photo-editor-online/</span>
             <p class="a-lede">Most photos need three small fixes — straighter, brighter, tighter. A free photo editor online does all three in your browser: no signup, no install, no watermark. Open a photo, fix it in about a minute, download it.</p>
+            <h2 class="pe-head">Try the photo editor</h2>
+            <p class="pe-intro">Edit any photo right here — filters, brightness, crop, text, resize and download.</p>
+            <div class="pe-tool" id="pe-tool" aria-label="Photo editor tool">
+
+                <!-- Upload state -->
+                <div class="pe-dropzone" id="pe-dropzone" role="button" tabindex="0" aria-label="Upload a photo to edit">
+                  <div class="pe-dz-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="9" cy="8" r="1.6"/></svg>
+                  </div>
+                  <h2>Drop your photo here</h2>
+                  <p>Drag and drop a JPG, PNG or WebP file, click to browse, or paste one straight from your clipboard.</p>
+                  <button type="button" class="pe-dz-btn" id="pe-browseBtn">Choose a photo</button>
+                  <div class="pe-dz-formats">JPG, PNG or WebP · up to 25 MB · edited on your device</div>
+                  <div class="pe-dz-error" id="pe-dzError" role="alert"></div>
+                  <input type="file" id="pe-fileInput" accept="image/jpeg,image/png,image/webp" hidden />
+                </div>
+
+                <!-- Editor state -->
+                <div class="pe-editor" id="pe-editor">
+                  <div class="pe-filebar">
+                    <span class="pe-fname" id="pe-fileName">photo</span>
+                    <span class="pe-fmeta" id="pe-fileMeta"></span>
+                    <span class="pe-spacer"></span>
+                    <button type="button" class="pe-btn-ghost" id="pe-newPhotoBtn">New photo</button>
+                    <button type="button" class="pe-btn-ghost" id="pe-resetBtn">Reset edits</button>
+                  </div>
+
+                  <div class="pe-editor-grid">
+                    <div class="pe-preview-pane">
+                      <div class="pe-preview-stage">
+                        <div class="pe-preview-frame">
+                          <canvas id="pe-previewCanvas" aria-label="Photo preview"></canvas>
+                          <span class="pe-dim-badge" id="pe-dimBadge"></span>
+                        </div>
+                      </div>
+                      <div class="pe-compare-row">
+                        <div class="pe-box"><div class="pe-lbl">Original size</div><div class="pe-val" id="pe-origSizeVal">—</div></div>
+                        <div class="pe-box"><div class="pe-lbl">Edited size</div><div class="pe-val" id="pe-editSizeVal">—</div></div>
+                        <button type="button" class="pe-btn-ghost pe-hold-btn" id="pe-holdOriginalBtn">Hold to see original</button>
+                      </div>
+                      <div class="pe-save-badge" id="pe-saveBadge"></div>
+                    </div>
+
+                    <div class="pe-controls">
+                      <div class="pe-ctl-group">
+                        <h3>Filters</h3>
+                        <div class="pe-filter-grid" id="pe-filterGrid">
+                          <button type="button" class="pe-filter-btn pe-active" data-filter="original"><span class="pe-sw"></span><span class="pe-fn">Original</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="grayscale"><span class="pe-sw"></span><span class="pe-fn">Grayscale</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="sepia"><span class="pe-sw"></span><span class="pe-fn">Sepia</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="vivid"><span class="pe-sw"></span><span class="pe-fn">Vivid</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="warm"><span class="pe-sw"></span><span class="pe-fn">Warm</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="cool"><span class="pe-sw"></span><span class="pe-fn">Cool</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="bw"><span class="pe-sw"></span><span class="pe-fn">Black and white</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="enhance"><span class="pe-sw"></span><span class="pe-fn">Auto enhance</span></button>
+                        </div>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Adjust <span class="pe-right"><button type="button" id="pe-resetAdjustBtn">Reset</button></span></h3>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slBrightness">Brightness</label><output id="pe-outBrightness">100%</output></div><input type="range" id="pe-slBrightness" min="50" max="150" value="100" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slContrast">Contrast</label><output id="pe-outContrast">100%</output></div><input type="range" id="pe-slContrast" min="50" max="150" value="100" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slSaturation">Colour</label><output id="pe-outSaturation">100%</output></div><input type="range" id="pe-slSaturation" min="0" max="200" value="100" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slWarmth">Warmth</label><output id="pe-outWarmth">0</output></div><input type="range" id="pe-slWarmth" min="-50" max="50" value="0" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slSharpness">Sharpness</label><output id="pe-outSharpness">0%</output></div><input type="range" id="pe-slSharpness" min="0" max="100" value="0" /></div>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Crop and rotate</h3>
+                        <div class="pe-seg-row" id="pe-cropRow">
+                          <button type="button" class="pe-seg-btn pe-active" data-crop="free">Free</button>
+                          <button type="button" class="pe-seg-btn" data-crop="1">Square</button>
+                          <button type="button" class="pe-seg-btn" data-crop="1.3333">4 to 3</button>
+                          <button type="button" class="pe-seg-btn" data-crop="1.7778">16 to 9</button>
+                          <button type="button" class="pe-seg-btn" data-crop="1.5">3 to 2</button>
+                        </div>
+                        <p class="pe-ctl-note">Crop is centred on your photo. Pick a shape, then fine-tune the size below.</p>
+                        <div class="pe-seg-row" style="margin-top:10px">
+                          <button type="button" class="pe-seg-btn pe-wide" id="pe-rotateLeftBtn">Rotate left</button>
+                          <button type="button" class="pe-seg-btn pe-wide" id="pe-rotateRightBtn">Rotate right</button>
+                          <button type="button" class="pe-seg-btn pe-wide" id="pe-flipHBtn">Flip sideways</button>
+                          <button type="button" class="pe-seg-btn pe-wide" id="pe-flipVBtn">Flip up and down</button>
+                        </div>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Add text <span class="pe-right"><button type="button" id="pe-removeTextBtn">Remove</button></span></h3>
+                        <div style="margin-bottom:10px"><input type="text" class="pe-text-input" id="pe-textInput" maxlength="120" placeholder="Type your text" autocomplete="off" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slTextSize">Text size</label><output id="pe-outTextSize">6%</output></div><input type="range" id="pe-slTextSize" min="2" max="15" value="6" /></div>
+                        <div class="pe-fmt-row">
+                          <div class="pe-fmt-field"><label for="pe-textColor">Text colour</label><input type="color" id="pe-textColor" value="#ffffff" /></div>
+                        </div>
+                        <div class="pe-seg-row" style="margin-top:10px" id="pe-textPosRow">
+                          <button type="button" class="pe-seg-btn" data-pos="top">Top</button>
+                          <button type="button" class="pe-seg-btn pe-active" data-pos="centre">Centre</button>
+                          <button type="button" class="pe-seg-btn" data-pos="bottom">Bottom</button>
+                        </div>
+                        <p class="pe-ctl-note">Click on the photo to place the text, or drag it to move it.</p>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Resize</h3>
+                        <div class="pe-dim-row">
+                          <div class="pe-dim-field"><label for="pe-outWidth">Width (px)</label><input type="number" id="pe-outWidth" min="16" max="8000" /></div>
+                          <div class="pe-dim-field"><label for="pe-outHeight">Height (px)</label><input type="number" id="pe-outHeight" min="16" max="8000" /></div>
+                          <button type="button" class="pe-lock-btn pe-locked" id="pe-lockBtn" aria-label="Lock aspect ratio" title="Lock aspect ratio">🔒</button>
+                        </div>
+                        <div class="pe-seg-row" style="margin-top:10px" id="pe-pctRow">
+                          <button type="button" class="pe-seg-btn" data-pct="25">25%</button>
+                          <button type="button" class="pe-seg-btn" data-pct="50">50%</button>
+                          <button type="button" class="pe-seg-btn" data-pct="75">75%</button>
+                          <button type="button" class="pe-seg-btn pe-active" data-pct="100">100%</button>
+                        </div>
+                        <p class="pe-ctl-note">Resize keeps the edited photo sharp. <b id="pe-resizeNote">Full size</b></p>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Download</h3>
+                        <div class="pe-fmt-row">
+                          <div class="pe-fmt-field"><label for="pe-fmtSelect">Format</label>
+                            <select id="pe-fmtSelect"><option value="png">PNG</option><option value="jpeg" selected>JPG</option><option value="webp">WebP</option></select>
+                          </div>
+                          <div class="pe-fmt-field" id="pe-qualityField"><label for="pe-qualityRange">Quality</label>
+                            <select id="pe-qualityRange"><option value="0.92" selected>High (92%)</option><option value="0.8">Medium (80%)</option><option value="0.65">Smaller file (65%)</option></select>
+                          </div>
+                        </div>
+                        <div style="margin-top:14px">
+                          <button type="button" class="pe-btn-primary" id="pe-downloadBtn">Download edited photo</button>
+                          <p class="pe-dl-note" id="pe-dlNote">JPG does not keep transparency. Pick PNG if your photo has a transparent background.</p>
+                          <div class="pe-orig-dl" id="pe-origDl"><button type="button" id="pe-downloadOrigBtn">Download the original instead — it is smaller</button></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             <figure class="a-hero">
               <img src="/assets/blog-editor.jpg" alt="A laptop showing a mountain lake photo being edited with brightness and colour sliders" loading="lazy" />
               <figcaption>One photo, a few sliders, a minute of work — that is most of photo editing.</figcaption>
@@ -592,6 +850,7 @@
             <nav class="toc" aria-label="Table of contents">
               <h2>Table of contents</h2>
               <ol>
+                <li><a href="#pe-tool">Try the photo editor</a></li>
                 <li><a href="#editor-steps">Edit a photo in 3 steps</a></li>
                 <li><a href="#editor-sliders">What each slider and filter actually does</a></li>
                 <li><a href="#editor-size">The right size and format for every use</a></li>
@@ -601,7 +860,7 @@
             <div class="a-body">
               <h2 id="editor-steps">Edit a photo in 3 steps</h2>
               <ol>
-                <li><strong>Open your photo.</strong> Drag it onto the <a href="/photo-editor/">Photo Editor</a> or choose a file — JPG, PNG and WebP all work. Nothing uploads anywhere: the photo stays on your device and every edit runs in your browser.</li>
+                <li><strong>Open your photo.</strong> Drag it onto the <a href="#pe-tool">Photo Editor</a> or choose a file — JPG, PNG and WebP all work. Nothing uploads anywhere: the photo stays on your device and every edit runs in your browser.</li>
                 <li><strong>Fix the frame, then the light.</strong> Crop to 1:1, 4:3, 16:9 or a free shape, straighten with rotate, flip if the shot came out mirrored. Then move the sliders — brightness, contrast, saturation, warmth, sharpness — until it looks right. The Enhance button does a quick auto fix of contrast and sharpness in one tap.</li>
                 <li><strong>Pick a look, then download.</strong> Try one of the seven one-tap filters, hold to compare with the original, and download as PNG or JPG. If the download would be bigger than the photo you started with, the tool offers you the original instead — no point paying for a heavier file.</li>
               </ol>
@@ -633,7 +892,7 @@
                 <details class="faq"><summary>Can it remove a background?</summary><p>No — that is a separate job. If the background is the problem, use the <a href="/">Background Remover</a> first, then bring the clean cutout back here for light, colour and cropping.</p></details>
               </div>
             </div>
-            <div class="a-cta"><p>Your photo is one minute from looking right.</p><a class="btn btn-accent" href="/photo-editor/">Open the Photo Editor</a></div>
+            <div class="a-cta"><p>Your photo is one minute from looking right.</p><a class="btn btn-accent" href="#pe-tool">Open the Photo Editor</a></div>
             <div class="a-next"><a href="/remove-background-from-photo/">Remove the background first</a><a href="/make-logo-transparent/">Make a logo transparent</a></div>
           
         </div>
@@ -665,5 +924,610 @@
         </div>
       </footer>
     </main>
+    <script>
+
+(function(){
+  "use strict";
+
+  var MAX_FILE = 25 * 1024 * 1024;
+  var PREVIEW_MAX = 1100;
+
+  var dropzone = document.getElementById('pe-dropzone');
+  var fileInput = document.getElementById('pe-fileInput');
+  var browseBtn = document.getElementById('pe-browseBtn');
+  var dzError = document.getElementById('pe-dzError');
+  var editor = document.getElementById('pe-editor');
+  var fileNameEl = document.getElementById('pe-fileName');
+  var fileMetaEl = document.getElementById('pe-fileMeta');
+  var newPhotoBtn = document.getElementById('pe-newPhotoBtn');
+  var resetBtn = document.getElementById('pe-resetBtn');
+  var previewCanvas = document.getElementById('pe-previewCanvas');
+  var pctx = previewCanvas.getContext('2d');
+  var dimBadge = document.getElementById('pe-dimBadge');
+  var origSizeVal = document.getElementById('pe-origSizeVal');
+  var editSizeVal = document.getElementById('pe-editSizeVal');
+  var saveBadge = document.getElementById('pe-saveBadge');
+  var holdBtn = document.getElementById('pe-holdOriginalBtn');
+  var downloadBtn = document.getElementById('pe-downloadBtn');
+  var downloadOrigBtn = document.getElementById('pe-downloadOrigBtn');
+  var origDl = document.getElementById('pe-origDl');
+  var dlNote = document.getElementById('pe-dlNote');
+  var fmtSelect = document.getElementById('pe-fmtSelect');
+  var qualityField = document.getElementById('pe-qualityField');
+  var qualityRange = document.getElementById('pe-qualityRange');
+  var outWidthEl = document.getElementById('pe-outWidth');
+  var outHeightEl = document.getElementById('pe-outHeight');
+  var lockBtn = document.getElementById('pe-lockBtn');
+  var resizeNote = document.getElementById('pe-resizeNote');
+
+  var img = null;            // loaded Image
+  var file = null;           // original File
+  var objectUrl = null;
+  var adj = defaults();
+  var rotateDeg = 0;
+  var flipH = false, flipV = false;
+  var cropRatio = null;     // null = free, else width / height
+  var outScale = 100;
+  var outW = 0, outH = 0;   // explicit output size in px (honours unlocked resize)
+  var lockAspect = true;
+  var textState = { text:'', sizePct:6, color:'#ffffff', x:0.5, y:0.5 };
+  var draggingText = false;
+  var showingOriginal = false;
+  var rafPending = false;
+  var estimateTimer = null;
+
+  function defaults(){
+    return { brightness:100, contrast:100, saturation:100, warmth:0, sharpness:0, grayscale:0, sepia:0, hue:0 };
+  }
+
+  function fmtBytes(n){
+    if (n == null || isNaN(n)) return "—";
+    if (n < 1024) return n + " B";
+    if (n < 1024*1024) return (n/1024).toFixed(n < 10240 ? 1 : 0) + " KB";
+    return (n/(1024*1024)).toFixed(2) + " MB";
+  }
+
+  function showError(msg){
+    dzError.textContent = msg;
+    dzError.style.display = 'block';
+  }
+  function hideError(){ dzError.style.display = 'none'; }
+
+  /* ---------- geometry ---------- */
+
+  // Centred crop rectangle in source pixels.
+  function cropRect(){
+    var sw = img.naturalWidth, sh = img.naturalHeight;
+    if (!cropRatio) return { x:0, y:0, w:sw, h:sh };
+    var target = cropRatio, cur = sw / sh, w, h;
+    if (cur > target){ h = sh; w = Math.round(sh * target); }
+    else { w = sw; h = Math.round(sw / target); }
+    return { x:Math.round((sw - w)/2), y:Math.round((sh - h)/2), w:w, h:h };
+  }
+
+  // Dimensions after crop and rotation, before the resize scale.
+  function baseDims(){
+    var r = cropRect();
+    var w = r.w, h = r.h;
+    if (rotateDeg === 90 || rotateDeg === 270){ var t = w; w = h; h = t; }
+    return { w:w, h:h };
+  }
+
+  function outDims(){
+    return { w:Math.max(16, outW || 16), h:Math.max(16, outH || 16) };
+  }
+
+  // Reset the output size to the edited photo at full size.
+  function resetOutSize(){
+    var b = baseDims();
+    outW = b.w; outH = b.h; outScale = 100;
+    document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){
+      x.classList.toggle('pe-active', x.getAttribute('data-pct') === '100');
+    });
+  }
+
+  /* ---------- rendering ---------- */
+
+  function filterString(){
+    var sepia = adj.sepia + Math.max(0, adj.warmth) * 0.5;
+    var hue = adj.hue + (adj.warmth < 0 ? -8 : 0);
+    var sat = adj.saturation + Math.max(0, adj.warmth) * 0.4;
+    var parts = [];
+    parts.push('brightness(' + adj.brightness + '%)');
+    parts.push('contrast(' + adj.contrast + '%)');
+    parts.push('saturate(' + sat + '%)');
+    if (adj.grayscale) parts.push('grayscale(' + adj.grayscale + '%)');
+    if (sepia) parts.push('sepia(' + Math.min(100, sepia) + '%)');
+    if (hue) parts.push('hue-rotate(' + hue + 'deg)');
+    return parts.join(' ');
+  }
+
+  function drawEdited(ctx, cw, ch){
+    var r = cropRect();
+    ctx.save();
+    ctx.clearRect(0, 0, cw, ch);
+    try { ctx.filter = filterString(); } catch(e){}
+    ctx.translate(cw/2, ch/2);
+    ctx.rotate(rotateDeg * Math.PI / 180);
+    ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+    var dw = (rotateDeg === 90 || rotateDeg === 270) ? ch : cw;
+    var dh = (rotateDeg === 90 || rotateDeg === 270) ? cw : ch;
+    ctx.drawImage(img, r.x, r.y, r.w, r.h, -dw/2, -dh/2, dw, dh);
+    ctx.restore();
+    try { ctx.filter = 'none'; } catch(e){}
+    if (adj.sharpness > 0) applySharpen(ctx, cw, ch, adj.sharpness / 100);
+    if (textState.text) drawText(ctx, cw, ch);
+  }
+
+  function applySharpen(ctx, w, h, amount){
+    if (w * h > 20000000) return; // skip on very large exports, still fast enough elsewhere
+    var src = ctx.getImageData(0, 0, w, h);
+    var d = src.data, out = ctx.createImageData(w, h), o = out.data;
+    var c = 1 + 4 * amount, n = -amount;
+    var idx = function(x, y){ return (y * w + x) * 4; };
+    for (var y = 0; y < h; y++){
+      for (var x = 0; x < w; x++){
+        for (var k = 0; k < 3; k++){
+          var v = d[idx(x,y)+k] * c;
+          if (x > 0) v += d[idx(x-1,y)+k] * n;
+          if (x < w-1) v += d[idx(x+1,y)+k] * n;
+          if (y > 0) v += d[idx(x,y-1)+k] * n;
+          if (y < h-1) v += d[idx(x,y+1)+k] * n;
+          o[idx(x,y)+k] = v < 0 ? 0 : v > 255 ? 255 : v;
+        }
+        o[idx(x,y)+3] = d[idx(x,y)+3];
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+  }
+
+  // Text overlay, drawn last so it stays crisp and is included in the download.
+  // Position and size are fractions of the canvas, so they scale to any output size.
+  function drawText(ctx, cw, ch){
+    var px = Math.max(8, Math.round(ch * textState.sizePct / 100));
+    ctx.save();
+    ctx.font = '700 ' + px + 'px "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = textState.color;
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = Math.max(2, Math.round(px * 0.12));
+    ctx.shadowOffsetY = Math.max(1, Math.round(px * 0.04));
+    ctx.fillText(textState.text, textState.x * cw, textState.y * ch);
+    ctx.restore();
+  }
+
+  // Render the edited photo into a canvas sized to fit maxDim (keeping aspect).
+  // Uses the chosen output size, so the preview matches the download.
+  function renderTo(canvas, maxDim){
+    var b = outDims();
+    var scale = Math.min(1, maxDim / Math.max(b.w, b.h));
+    var cw = Math.max(1, Math.round(b.w * scale));
+    var ch = Math.max(1, Math.round(b.h * scale));
+    canvas.width = cw; canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    drawEdited(ctx, cw, ch);
+    return { w:cw, h:ch };
+  }
+
+  function renderOriginal(canvas, maxDim){
+    var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+    var cw = Math.max(1, Math.round(img.naturalWidth * scale));
+    var ch = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.width = cw; canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, cw, ch);
+  }
+
+  function renderPreview(){
+    if (!img) return;
+    if (showingOriginal) renderOriginal(previewCanvas, PREVIEW_MAX);
+    else renderTo(previewCanvas, PREVIEW_MAX);
+    var d = outDims();
+    dimBadge.textContent = d.w + " × " + d.h + " px";
+    scheduleEstimate();
+  }
+
+  function requestPreview(){
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function(){ rafPending = false; renderPreview(); });
+  }
+
+  function scheduleEstimate(){
+    if (estimateTimer) clearTimeout(estimateTimer);
+    estimateTimer = setTimeout(updateEstimate, 500);
+  }
+
+  function updateEstimate(){
+    if (!img || showingOriginal) return;
+    var c = document.createElement('canvas');
+    var d = renderTo(c, 1200);
+    var type = fmtSelect.value === 'png' ? 'image/png' : 'image/' + fmtSelect.value;
+    var q = fmtSelect.value === 'png' ? undefined : parseFloat(qualityRange.value);
+    c.toBlob(function(blob){
+      if (!blob) return;
+      editSizeVal.textContent = "~" + fmtBytes(blob.size);
+      if (file && blob.size > file.size){
+        saveBadge.textContent = "Edited file would be bigger than the original — download the original instead, or pick a lower quality.";
+        saveBadge.classList.add('pe-on'); saveBadge.classList.add('pe-neg');
+        origDl.classList.add('pe-on');
+      } else {
+        saveBadge.classList.remove('pe-on'); saveBadge.classList.remove('pe-neg');
+        origDl.classList.remove('pe-on');
+      }
+    }, type, q);
+  }
+
+  /* ---------- controls ---------- */
+
+  var sliders = [
+    { id:'pe-slBrightness', out:'pe-outBrightness', key:'brightness', fmt:function(v){ return v + '%'; } },
+    { id:'pe-slContrast', out:'pe-outContrast', key:'contrast', fmt:function(v){ return v + '%'; } },
+    { id:'pe-slSaturation', out:'pe-outSaturation', key:'saturation', fmt:function(v){ return v + '%'; } },
+    { id:'pe-slWarmth', out:'pe-outWarmth', key:'warmth', fmt:function(v){ return (v > 0 ? '+' : '') + v; } },
+    { id:'pe-slSharpness', out:'pe-outSharpness', key:'sharpness', fmt:function(v){ return v + '%'; } }
+  ];
+
+  function syncSliders(){
+    sliders.forEach(function(s){
+      var el = document.getElementById(s.id);
+      el.value = adj[s.key];
+      document.getElementById(s.out).textContent = s.fmt(adj[s.key]);
+    });
+  }
+
+  sliders.forEach(function(s){
+    var el = document.getElementById(s.id);
+    el.addEventListener('input', function(){
+      adj[s.key] = parseInt(el.value, 10);
+      document.getElementById(s.out).textContent = s.fmt(adj[s.key]);
+      clearActiveFilter();
+      requestPreview();
+    });
+  });
+
+  document.getElementById('pe-resetAdjustBtn').addEventListener('click', function(){
+    adj = defaults(); syncSliders(); clearActiveFilter(); markFilter('original'); requestPreview();
+  });
+
+  var FILTERS = {
+    original:  { brightness:100, contrast:100, saturation:100, warmth:0,  sharpness:0,  grayscale:0,   sepia:0,  hue:0 },
+    grayscale: { brightness:100, contrast:100, saturation:0,   warmth:0,  sharpness:0,  grayscale:100, sepia:0,  hue:0 },
+    sepia:     { brightness:100, contrast:100, saturation:90,  warmth:10, sharpness:0,  grayscale:0,   sepia:80, hue:0 },
+    vivid:     { brightness:102, contrast:112, saturation:160, warmth:0,  sharpness:0,  grayscale:0,   sepia:0,  hue:0 },
+    warm:      { brightness:100, contrast:100, saturation:110, warmth:30, sharpness:0,  grayscale:0,   sepia:0,  hue:0 },
+    cool:      { brightness:102, contrast:100, saturation:100, warmth:-30,sharpness:0,  grayscale:0,   sepia:0,  hue:0 },
+    bw:        { brightness:100, contrast:115, saturation:0,   warmth:0,  sharpness:0,  grayscale:100, sepia:0,  hue:0 },
+    enhance:   { brightness:104, contrast:112, saturation:112, warmth:4,  sharpness:40, grayscale:0,   sepia:0,  hue:0 }
+  };
+
+  function clearActiveFilter(){
+    document.querySelectorAll('#pe-filterGrid .pe-filter-btn').forEach(function(b){ b.classList.remove('pe-active'); });
+  }
+  function markFilter(name){
+    clearActiveFilter();
+    var b = document.querySelector('#pe-filterGrid .pe-filter-btn[data-filter="' + name + '"]');
+    if (b) b.classList.add('pe-active');
+  }
+
+  document.getElementById('pe-filterGrid').addEventListener('click', function(e){
+    var b = e.target.closest('.pe-filter-btn');
+    if (!b || !img) return;
+    if (b.classList.contains('pe-active')) return;
+    var preset = FILTERS[b.getAttribute('data-filter')];
+    if (!preset) return;
+    var base = defaults();
+    var sliderByKey = {};
+    sliders.forEach(function(s){ sliderByKey[s.key] = s; });
+    Object.keys(base).forEach(function(k){
+      if (sliderByKey[k]) {
+        var el = document.getElementById(sliderByKey[k].id);
+        var lo = parseInt(el.min, 10); if (isNaN(lo)) lo = 0;
+        var hi = parseInt(el.max, 10); if (isNaN(hi)) hi = 200;
+        adj[k] = Math.max(lo, Math.min(hi, adj[k] + (preset[k] - base[k])));
+      } else {
+        adj[k] = preset[k];
+      }
+    });
+    syncSliders(); markFilter(b.getAttribute('data-filter')); requestPreview();
+  });
+
+  /* Crop, rotate, flip */
+  document.getElementById('pe-cropRow').addEventListener('click', function(e){
+    var b = e.target.closest('.pe-seg-btn');
+    if (!b || !img) return;
+    document.querySelectorAll('#pe-cropRow .pe-seg-btn').forEach(function(x){ x.classList.remove('pe-active'); });
+    b.classList.add('pe-active');
+    cropRatio = b.getAttribute('data-crop') === 'free' ? null : parseFloat(b.getAttribute('data-crop'));
+    resetOutSize(); applyOutSize(); requestPreview();
+  });
+
+  document.getElementById('pe-rotateLeftBtn').addEventListener('click', function(){
+    rotateDeg = (rotateDeg + 270) % 360; resetOutSize(); applyOutSize(); requestPreview();
+  });
+  document.getElementById('pe-rotateRightBtn').addEventListener('click', function(){
+    rotateDeg = (rotateDeg + 90) % 360; resetOutSize(); applyOutSize(); requestPreview();
+  });
+  document.getElementById('pe-flipHBtn').addEventListener('click', function(){
+    flipH = !flipH; this.classList.toggle('pe-active', flipH); requestPreview();
+  });
+  document.getElementById('pe-flipVBtn').addEventListener('click', function(){
+    flipV = !flipV; this.classList.toggle('pe-active', flipV); requestPreview();
+  });
+
+  /* Resize */
+  function applyOutSize(){
+    var b = baseDims();
+    outWidthEl.value = outW;
+    outHeightEl.value = outH;
+    var pct = Math.round(outW / b.w * 100);
+    resizeNote.textContent = (pct === 100 && outH === b.h) ? 'Full size' : pct + '% of the edited photo';
+  }
+
+  function setScale(pct){
+    var b = baseDims();
+    outScale = pct;
+    outW = Math.max(16, Math.round(b.w * pct / 100));
+    outH = Math.max(16, Math.round(b.h * pct / 100));
+    document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){
+      x.classList.toggle('pe-active', parseInt(x.getAttribute('data-pct'), 10) === pct);
+    });
+    applyOutSize(); requestPreview();
+  }
+
+  document.getElementById('pe-pctRow').addEventListener('click', function(e){
+    var b = e.target.closest('.pe-seg-btn');
+    if (!b || !img) return;
+    setScale(parseInt(b.getAttribute('data-pct'), 10));
+  });
+
+  outWidthEl.addEventListener('change', function(){
+    var b = baseDims();
+    outW = Math.max(16, Math.min(8000, parseInt(outWidthEl.value, 10) || b.w));
+    if (lockAspect) outH = Math.max(16, Math.round(outW * b.h / b.w));
+    outScale = Math.round(outW / b.w * 100);
+    document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){ x.classList.remove('pe-active'); });
+    applyOutSize(); requestPreview();
+  });
+  outHeightEl.addEventListener('change', function(){
+    var b = baseDims();
+    outH = Math.max(16, Math.min(8000, parseInt(outHeightEl.value, 10) || b.h));
+    if (lockAspect) outW = Math.max(16, Math.round(outH * b.w / b.h));
+    outScale = Math.round(outH / b.h * 100);
+    document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){ x.classList.remove('pe-active'); });
+    applyOutSize(); requestPreview();
+  });
+
+  lockBtn.addEventListener('click', function(){
+    lockAspect = !lockAspect;
+    lockBtn.classList.toggle('pe-locked', lockAspect);
+    lockBtn.textContent = lockAspect ? '🔒' : '🔓';
+  });
+
+  /* ---------- add text ---------- */
+
+  var textInput = document.getElementById('pe-textInput');
+  var slTextSize = document.getElementById('pe-slTextSize');
+  var outTextSize = document.getElementById('pe-outTextSize');
+  var textColor = document.getElementById('pe-textColor');
+  var removeTextBtn = document.getElementById('pe-removeTextBtn');
+
+  function clearText(){
+    textState.text = ''; textState.sizePct = 6; textState.color = '#ffffff';
+    textState.x = 0.5; textState.y = 0.5;
+    textInput.value = ''; slTextSize.value = 6; outTextSize.textContent = '6%';
+    textColor.value = '#ffffff';
+    document.querySelectorAll('#pe-textPosRow .pe-seg-btn').forEach(function(x){
+      x.classList.toggle('pe-active', x.getAttribute('data-pos') === 'centre');
+    });
+    previewCanvas.style.cursor = '';
+  }
+  function syncTextCursor(){
+    previewCanvas.style.cursor = textState.text ? 'move' : '';
+  }
+
+  textInput.addEventListener('input', function(){
+    textState.text = textInput.value.trim();
+    syncTextCursor();
+    requestPreview();
+  });
+  slTextSize.addEventListener('input', function(){
+    textState.sizePct = parseInt(slTextSize.value, 10);
+    outTextSize.textContent = textState.sizePct + '%';
+    requestPreview();
+  });
+  textColor.addEventListener('input', function(){
+    textState.color = textColor.value;
+    requestPreview();
+  });
+  removeTextBtn.addEventListener('click', function(){
+    clearText(); requestPreview();
+  });
+  document.getElementById('pe-textPosRow').addEventListener('click', function(e){
+    var b = e.target.closest('.pe-seg-btn');
+    if (!b || !img) return;
+    document.querySelectorAll('#pe-textPosRow .pe-seg-btn').forEach(function(x){ x.classList.remove('pe-active'); });
+    b.classList.add('pe-active');
+    var pos = b.getAttribute('data-pos');
+    textState.y = pos === 'top' ? 0.12 : pos === 'bottom' ? 0.88 : 0.5;
+    textState.x = 0.5;
+    requestPreview();
+  });
+  function canvasTextPos(e){
+    var r = previewCanvas.getBoundingClientRect();
+    return { x:(e.clientX - r.left) / r.width, y:(e.clientY - r.top) / r.height };
+  }
+  previewCanvas.addEventListener('pointerdown', function(e){
+    if (!img || !textState.text) return;
+    var p = canvasTextPos(e);
+    textState.x = Math.min(0.98, Math.max(0.02, p.x));
+    textState.y = Math.min(0.98, Math.max(0.02, p.y));
+    draggingText = true;
+    try { previewCanvas.setPointerCapture(e.pointerId); } catch(err){}
+    requestPreview();
+  });
+  previewCanvas.addEventListener('pointermove', function(e){
+    if (!draggingText || !img) return;
+    var p = canvasTextPos(e);
+    textState.x = Math.min(0.98, Math.max(0.02, p.x));
+    textState.y = Math.min(0.98, Math.max(0.02, p.y));
+    requestPreview();
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    previewCanvas.addEventListener(ev, function(){ draggingText = false; });
+  });
+
+  /* Format */
+  fmtSelect.addEventListener('change', function(){
+    qualityField.style.display = fmtSelect.value === 'png' ? 'none' : '';
+    dlNote.textContent = fmtSelect.value === 'png'
+      ? 'PNG keeps full quality and transparency, but the file is bigger.'
+      : 'JPG does not keep transparency. Pick PNG if your photo has a transparent background.';
+    requestPreview();
+  });
+  qualityRange.addEventListener('change', requestPreview);
+
+  /* Hold to see original */
+  function holdStart(e){ if (!img) return; e.preventDefault(); showingOriginal = true; holdBtn.classList.add('pe-holding'); holdBtn.textContent = 'Showing original'; renderPreview(); }
+  function holdEnd(){ if (!img) return; showingOriginal = false; holdBtn.classList.remove('pe-holding'); holdBtn.textContent = 'Hold to see original'; renderPreview(); }
+  holdBtn.addEventListener('pointerdown', holdStart);
+  holdBtn.addEventListener('pointerup', holdEnd);
+  holdBtn.addEventListener('pointerleave', holdEnd);
+  holdBtn.addEventListener('pointercancel', holdEnd);
+
+  /* ---------- download ---------- */
+
+  function triggerDownload(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
+  }
+
+  function baseName(){
+    var n = (file && file.name ? file.name : 'photo').replace(/\.[^.]+$/, '');
+    return n.replace(/[^\w\-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'photo';
+  }
+
+  downloadBtn.addEventListener('click', function(){
+    if (!img) return;
+    downloadBtn.disabled = true;
+    downloadBtn.textContent = 'Working…';
+    var d = outDims();
+    var c = document.createElement('canvas');
+    c.width = d.w; c.height = d.h;
+    drawEdited(c.getContext('2d'), d.w, d.h);
+    var type = fmtSelect.value === 'png' ? 'image/png' : 'image/' + fmtSelect.value;
+    var q = fmtSelect.value === 'png' ? undefined : parseFloat(qualityRange.value);
+    var ext = fmtSelect.value === 'jpeg' ? 'jpg' : fmtSelect.value;
+    c.toBlob(function(blob){
+      downloadBtn.disabled = false;
+      downloadBtn.textContent = 'Download edited photo';
+      if (!blob){ showError('Download failed — try another format.'); return; }
+      if (file && blob.size > file.size){
+        saveBadge.textContent = "Edited file (" + fmtBytes(blob.size) + ") is bigger than the original (" + fmtBytes(file.size) + ") — the original is offered below instead.";
+        saveBadge.classList.add('pe-on'); saveBadge.classList.add('pe-neg');
+        origDl.classList.add('pe-on');
+      } else {
+        saveBadge.textContent = "Downloaded — " + fmtBytes(blob.size) + ", " + d.w + " × " + d.h + " px.";
+        saveBadge.classList.add('pe-on'); saveBadge.classList.remove('pe-neg');
+        origDl.classList.remove('pe-on');
+      }
+      triggerDownload(blob, baseName() + '-edited.' + ext);
+    }, type, q);
+  });
+
+  downloadOrigBtn.addEventListener('click', function(){
+    if (!file) return;
+    triggerDownload(file, file.name);
+  });
+
+  /* ---------- upload ---------- */
+
+  function loadFile(f){
+    if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)){ showError('Please add a JPG, PNG or WebP photo.'); return; }
+    if (f.size > MAX_FILE){ showError('That photo is over 25 MB. Please add a smaller one.'); return; }
+    hideError();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    file = f;
+    objectUrl = URL.createObjectURL(f);
+    var next = new Image();
+    next.onload = function(){
+      img = next;
+      adj = defaults(); rotateDeg = 0; flipH = false; flipV = false;
+      cropRatio = null; outScale = 100; lockAspect = true;
+      syncSliders(); markFilter('original');
+      document.querySelectorAll('#pe-cropRow .pe-seg-btn').forEach(function(x){
+        x.classList.toggle('pe-active', x.getAttribute('data-crop') === 'free');
+      });
+      document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){
+        x.classList.toggle('pe-active', x.getAttribute('data-pct') === '100');
+      });
+      document.getElementById('pe-flipHBtn').classList.remove('pe-active');
+      document.getElementById('pe-flipVBtn').classList.remove('pe-active');
+      lockBtn.classList.add('pe-locked'); lockBtn.textContent = '🔒';
+      clearText();
+      fileNameEl.textContent = f.name;
+      fileMetaEl.textContent = img.naturalWidth + " × " + img.naturalHeight + " px · " + fmtBytes(f.size);
+      origSizeVal.textContent = fmtBytes(f.size);
+      editSizeVal.textContent = "—";
+      saveBadge.classList.remove('pe-on'); origDl.classList.remove('pe-on');
+      dropzone.style.display = 'none';
+      editor.classList.add('pe-on');
+      resetOutSize(); applyOutSize();
+      renderPreview();
+    };
+    next.onerror = function(){ showError('That file could not be opened as a photo.'); };
+    next.src = objectUrl;
+  }
+
+  browseBtn.addEventListener('click', function(e){ e.stopPropagation(); fileInput.click(); });
+  dropzone.addEventListener('click', function(){ fileInput.click(); });
+  dropzone.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener('change', function(){ loadFile(fileInput.files[0]); fileInput.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('pe-dragging'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('pe-dragging'); });
+  });
+  dropzone.addEventListener('drop', function(e){
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+  });
+  document.addEventListener('paste', function(e){
+    if (!e.clipboardData) return;
+    for (var i = 0; i < e.clipboardData.items.length; i++){
+      var item = e.clipboardData.items[i];
+      if (item.type && item.type.indexOf('image/') === 0){ loadFile(item.getAsFile()); return; }
+    }
+  });
+
+  newPhotoBtn.addEventListener('click', function(){
+    editor.classList.remove('pe-on');
+    dropzone.style.display = '';
+    img = null; file = null;
+    if (objectUrl){ URL.revokeObjectURL(objectUrl); objectUrl = null; }
+  });
+
+  resetBtn.addEventListener('click', function(){
+    if (!img) return;
+    adj = defaults(); rotateDeg = 0; flipH = false; flipV = false; cropRatio = null; outScale = 100;
+    syncSliders(); markFilter('original');
+    document.querySelectorAll('#pe-cropRow .pe-seg-btn').forEach(function(x){
+      x.classList.toggle('pe-active', x.getAttribute('data-crop') === 'free');
+    });
+    document.getElementById('pe-flipHBtn').classList.remove('pe-active');
+    document.getElementById('pe-flipVBtn').classList.remove('pe-active');
+    clearText();
+    resetOutSize(); applyOutSize(); requestPreview();
+  });
+
+  syncSliders();
+})();
+
+    </script>
   </body>
 </html>
