@@ -15,7 +15,7 @@
     <meta property="og:url" content="https://freetoolbox.tech/image-converter/" />
     <meta property="og:image" content="https://freetoolbox.tech/assets/blog-formats.jpg" />
     <meta property="article:published_time" content="2026-11-29" />
-    <meta property="article:modified_time" content="2026-11-29" />
+    <meta property="article:modified_time" content="2026-11-30" />
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -25,7 +25,7 @@
   "url": "https://freetoolbox.tech/image-converter/",
   "image": "https://freetoolbox.tech/assets/blog-formats.jpg",
   "datePublished": "2026-11-29",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-11-30",
   "author": {
     "@type": "Organization",
     "name": "FreeToolBox",
@@ -560,6 +560,46 @@
       }
     </style>
     <style>article.post{display:block} .reader{display:block} .post-card{pointer-events:auto}</style>
+    <style>
+      /* ---------- converter tool (embedded) ---------- */
+      .cv-tool { margin: 22px 0 8px; scroll-margin-top: 18px; }
+      .cv-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 14px; }
+      .cv-panel h2 { font-size: 15px; font-weight: 800; margin: 0 0 12px; }
+      .cv-fmts { display: flex; flex-wrap: wrap; gap: 8px; }
+      .cv-fmt { flex: 1 1 120px; position: relative; }
+      .cv-fmt input { position: absolute; opacity: 0; }
+      .cv-fmt span { display: block; text-align: center; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 8px; font-weight: 800; font-size: 15px; cursor: pointer; background: var(--surface); }
+      .cv-fmt span small { display: block; font-weight: 600; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .cv-fmt input:checked + span { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .cv-fmt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .cv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+      @media (max-width: 640px) { .cv-row { grid-template-columns: 1fr; } }
+      .cv-field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
+      .cv-field label .val { color: var(--accent-deep); }
+      .cv-field input[type="range"] { width: 100%; accent-color: var(--accent); }
+      .cv-field input[type="range"]:disabled { opacity: .45; }
+      .cv-field select { width: 100%; font: inherit; font-size: 14.5px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+      .cv-field .hint { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+      .cv-summary { display: none; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 14px; font-size: 14.5px; font-weight: 700; }
+      .cv-summary.show { display: flex; }
+      .cv-summary .spacer { flex: 1; }
+      .cv-summary .saved { color: var(--ok); }
+      .cv-files { margin-top: 14px; display: grid; gap: 12px; }
+      .cv-file { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; align-items: flex-start; }
+      .cv-thumb { width: 74px; height: 74px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: none; }
+      .cv-meta { flex: 1; min-width: 0; }
+      .cv-name { font-weight: 800; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cv-sizes { font-size: 14px; color: var(--ink-soft); margin-top: 3px; }
+      .cv-sizes .new { color: var(--ok); font-weight: 800; }
+      .cv-sizes .arrow { color: var(--muted); margin: 0 4px; }
+      .cv-status { font-size: 13px; color: var(--muted); margin-top: 3px; }
+      .cv-badge { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); margin-left: 6px; white-space: nowrap; }
+      .cv-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+      .cv-actions .btn { padding: 9px 16px; font-size: 14px; }
+      .cv-tip { font-size: 13.5px; color: var(--ink-soft); background: var(--surface-2); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+      .cv-tip button { margin-top: 8px; }
+      .cv-empty { color: var(--muted); font-size: 14.5px; margin: 14px 0 0; }
+    </style>
   </head>
   <body>
     <main class="wrap" id="top">
@@ -582,10 +622,57 @@
         <div class="reader show">
 
             <p class="crumbs"><a href="/#blog">Blog</a><span class="sep">/</span>image-converter</p>
-            <p class="a-meta">Ideas &amp; tips · 5 min read · Published 29 Nov 2026 · Updated 29 Nov 2026</p>
+            <p class="a-meta">Ideas &amp; tips · 5 min read · Published 29 Nov 2026 · Updated 30 Nov 2026</p>
             <h1 class="a-title">Image Converter: Change Any Photo Format Free in Your Browser</h1>
             <span class="a-url">freetoolbox.tech/image-converter/</span>
             <p class="a-lede">An image converter changes a photo from one format to another: a JPG becomes a PNG, a PNG becomes a WebP, a heavy photo becomes a small file that still looks good. It takes three steps, in your browser, free. No app, no account, no watermark.</p>
+            <section class="cv-tool" id="converter-tool" aria-label="Image converter tool">
+              <div class="dropzone" id="cvDrop" role="button" tabindex="0" aria-label="Upload images to convert">
+                <div class="dz-checker">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+                </div>
+                <p class="dz-title">Drop your images here</p>
+                <p class="dz-note">JPG, PNG or WebP — convert one or a whole batch, free in your browser.</p>
+                <span class="btn btn-accent">Choose images</span>
+                <input type="file" id="cvPicker" accept="image/jpeg,image/png,image/webp" multiple hidden />
+                <p class="dz-meta">Your photos never leave your device · No signup · No watermark</p>
+              </div>
+              <div class="cv-panel">
+                <h2>Convert settings</h2>
+                <div class="cv-fmts" role="radiogroup" aria-label="Output format">
+                  <label class="cv-fmt"><input type="radio" name="cvFormat" value="image/jpeg" /><span>JPG<small>Smallest for photos</small></span></label>
+                  <label class="cv-fmt"><input type="radio" name="cvFormat" value="image/png" /><span>PNG<small>Keeps transparency</small></span></label>
+                  <label class="cv-fmt"><input type="radio" name="cvFormat" value="image/webp" checked /><span>WebP<small>Modern, very small</small></span></label>
+                </div>
+                <div class="cv-row">
+                  <div class="cv-field">
+                    <label for="cvQuality">Quality — <span class="val" id="cvQualityVal">85%</span></label>
+                    <input type="range" id="cvQuality" min="10" max="100" step="1" value="85" />
+                    <p class="hint">JPG and WebP only — PNG is always exact. 85% is the sweet spot.</p>
+                  </div>
+                  <div class="cv-field">
+                    <label for="cvMaxWidth">Max width (px)</label>
+                    <select id="cvMaxWidth">
+                      <option value="0">Original size</option>
+                      <option value="2560">2560 — large screens</option>
+                      <option value="1920">1920 — full HD</option>
+                      <option value="1600">1600</option>
+                      <option value="1200">1200 — marketplace listings</option>
+                      <option value="800">800 — web and email</option>
+                    </select>
+                    <p class="hint">Optional — shrink a huge photo to listing size at the same time.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="cv-summary" id="cvSummary" role="status">
+                <div id="cvSummaryNums"></div>
+                <div class="spacer"></div>
+                <button class="btn btn-ghost" id="cvClearBtn" type="button">Clear all</button>
+                <button class="btn btn-accent" id="cvZipBtn" type="button">Download all (.zip)</button>
+              </div>
+              <div class="cv-files" id="cvFiles"></div>
+              <p class="cv-empty" id="cvEmptyNote">Your converted images will appear here, ready to download one by one or all together.</p>
+            </section>
             <figure class="a-hero">
               <img src="/assets/blog-formats.jpg" alt="The same photo saved as JPG, PNG and WebP side by side" loading="lazy" />
               <figcaption>The format is the file. Pick the right one and the same photo loads faster and looks the same.</figcaption>
@@ -593,6 +680,7 @@
             <nav class="toc" aria-label="Table of contents">
               <h2>Table of contents</h2>
               <ol>
+                <li><a href="#converter-tool">Try the converter</a></li>
                 <li><a href="#converter-what">What an image converter actually does</a></li>
                 <li><a href="#converter-steps">Convert any image in 3 steps</a></li>
                 <li><a href="#converter-pick">Which format to pick</a></li>
@@ -613,7 +701,7 @@
               <p>Most conversion jobs are one of three: a photo that is too heavy for a listing, a PNG that should have been a JPG, or a transparent cutout saved in the wrong format. For the full side by side of the three formats, see the <a href="/transparent-png-vs-jpg-vs-webp/">transparent PNG vs JPG vs WebP guide</a>.</p>
               <h2 id="converter-steps">Convert any image in 3 steps</h2>
               <ol>
-                <li><strong>Open your photo.</strong> Drag it onto the <a href="/image-compressor/">Image Compressor</a> or choose a file — JPG, PNG and WebP all work. Nothing uploads anywhere: the photo stays on your device and the work runs in your browser.</li>
+                <li><strong>Open your photo.</strong> Drop it on the converter above or choose a file — JPG, PNG and WebP all work. Nothing uploads anywhere: the photo stays on your device and the work runs in your browser.</li>
                 <li><strong>Pick the output format.</strong> Choose JPEG for the smallest photo file, WebP for a modern tiny file, or PNG when you need transparency kept. You can also set a max width so a huge photo becomes listing size at the same time.</li>
                 <li><strong>Download the converted photo.</strong> Check the new file size first. If the new file came out bigger than the original, the tool tells you and you can download the original instead.</li>
               </ol>
@@ -645,20 +733,20 @@
               </table>
               <div class="a-faq">
                 <h2 id="converter-faq">Questions</h2>
-                <details class="faq"><summary>Is an image converter really free?</summary><p>Yes. The Image Compressor runs free in your browser, with no account and no watermark. Your photo never leaves your device.</p></details>
-                <details class="faq"><summary>What is the difference between converting and compressing?</summary><p>Converting changes the format, like JPG to WebP. Compressing makes the same format smaller. The Image Compressor does both at once: pick the output format and it shrinks the file in the same pass.</p></details>
+                <details class="faq"><summary>Is an image converter really free?</summary><p>Yes. The converter above runs free in your browser, with no account and no watermark. Your photo never leaves your device.</p></details>
+                <details class="faq"><summary>What is the difference between converting and compressing?</summary><p>Converting changes the format, like JPG to WebP. Compressing makes the same format smaller. The converter above does both at once: pick the output format and it shrinks the file in the same pass.</p></details>
                 <details class="faq"><summary>Can converting make a blurry photo sharp?</summary><p>No. Converting only changes the file, never the detail inside it. To fix a dull or soft photo first, see the <a href="/ai-image-enhancer/">AI image enhancer guide</a>.</p></details>
                 <details class="faq"><summary>Will converting a PNG to JPG keep the transparent background?</summary><p>No. JPG cannot hold transparency, so the background turns solid. Keep transparent images as PNG, or add a background colour before you convert.</p></details>
-                <details class="faq"><summary>Can I convert an image on my phone?</summary><p>Yes. Open the Image Compressor in your phone browser, pick the photo, choose the output format, and download the result. No app to install.</p></details>
+                <details class="faq"><summary>Can I convert an image on my phone?</summary><p>Yes. Open this page in your phone browser, pick the photo, choose the output format, and download the result. No app to install.</p></details>
               </div>
             </div>
-            <div class="a-cta"><p>Your photo is ten seconds from the right format.</p><a class="btn btn-accent" href="/image-compressor/">Open the Image Compressor</a></div>
+            <div class="a-cta"><p>Your photo is ten seconds from the right format.</p><a class="btn btn-accent" href="#converter-tool">Try the Converter</a></div>
             <div class="a-next"><a href="/transparent-png-vs-jpg-vs-webp/">Transparent PNG vs JPG vs WebP</a><a href="/image-resizer-free/">Image Resizer Free</a><a href="/ai-image-enhancer/">AI Image Enhancer</a></div>
           
         </div>
         <nav aria-label="More guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
           <span style="color:var(--muted);font-weight:600">More guides:</span>
-          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG Alternative: The Free Background Remover to Switch To in 2026</a><a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make Logo Transparent: Free, in Under a Minute</a><a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to Make a Transparent PNG From Any Photo</a><a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP: Which Format Do You Actually Need?</a><a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove Background From Product Photos: The Seller&#x27;s Complete Guide</a><a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove Background From Photo — Free, in Your Browser</a><a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix Rough Edges After Background Removal: 7 Causes, 7 Fixes</a><a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo Editor Online: Free Photo Editing in Your Browser</a><a href="/make-image-transparent/" style="color:var(--ink-soft)">Make Image Transparent: Free, in Your Browser</a><a href="/image-resizer-free/" style="color:var(--ink-soft)">Image Resizer Free: Resize Any Photo in Your Browser</a><a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to Fix Grainy Photos: Clean Up Noise Free in Your Browser</a><a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI Upscale Image: Enlarge Any Photo Free in Your Browser</a><a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free Photo Enhancer: Make Any Photo Look Better Free in Your Browser</a><a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent Background Maker: Make Any Photo Transparent Free in Your Browser</a><a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI Image Enhancer: Make Any Photo Sharper and Brighter Free in Your Browser</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter: Change Any Photo Format Free in Your Browser</a>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG Alternative: The Free Background Remover to Switch To in 2026</a><a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make Logo Transparent: Free, in Under a Minute</a><a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to Make a Transparent PNG From Any Photo</a><a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP: Which Format Do You Actually Need?</a><a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove Background From Product Photos: The Seller&#x27;s Complete Guide</a><a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove Background From Photo — Free, in Your Browser</a><a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix Rough Edges After Background Removal: 7 Causes, 7 Fixes</a><a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo Editor Online: Free Photo Editing in Your Browser</a><a href="/make-image-transparent/" style="color:var(--ink-soft)">Make Image Transparent: Free, in Your Browser</a><a href="/image-resizer-free/" style="color:var(--ink-soft)">Image Resizer Free: Resize Any Photo in Your Browser</a><a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to Fix Grainy Photos: Clean Up Noise Free in Your Browser</a><a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI Upscale Image: Enlarge Any Photo Free in Your Browser</a><a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free Photo Enhancer: Make Any Photo Look Better Free in Your Browser</a><a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent Background Maker: Make Any Photo Transparent Free in Your Browser</a><a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI Image Enhancer: Make Any Photo Sharper and Brighter Free in Your Browser</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter: Change Any Photo Format Free in Your Browser</a><a href="/ai-editor/" style="color:var(--ink-soft)">AI Editor: Edit Any Photo With AI Free in Your Browser</a>
         </nav>
       </section>
 <footer>
@@ -685,12 +773,386 @@
           <a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent background maker</a>
           <a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI image enhancer</a>
           <a href="/image-converter/" style="color:var(--ink-soft)">Image converter</a>
+          <a href="/ai-editor/" style="color:var(--ink-soft)">AI editor</a>
         </nav>
         <div class="foot-row">
           <p>Background removal runs on ONNX Runtime Web — entirely in your browser. The built-in U²-Net model and the runtime ship with this page, so processing never depends on a download; the larger open-source RMBG-1.4 model by BRIA AI is fetched in the background when your connection allows, and offered as an optional full-quality re-run.</p>
-          <span class="soon">MORE FREE TOOLS COMING — <b>IMAGE COMPRESSOR</b> · <b>RESIZER</b> · <b>CONVERTER</b> · <b>QR GENERATOR</b></span>
+          <span class="soon">MORE FREE TOOLS COMING — <b>QR GENERATOR</b></span>
         </div>
       </footer>
     </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script>
+      (function () {
+        var drop = document.getElementById('cvDrop');
+        var picker = document.getElementById('cvPicker');
+        var filesEl = document.getElementById('cvFiles');
+        var emptyNote = document.getElementById('cvEmptyNote');
+        var summaryEl = document.getElementById('cvSummary');
+        var summaryNums = document.getElementById('cvSummaryNums');
+        var zipBtn = document.getElementById('cvZipBtn');
+        var clearBtn = document.getElementById('cvClearBtn');
+        var qualityInput = document.getElementById('cvQuality');
+        var qualityVal = document.getElementById('cvQualityVal');
+        var maxWidthInput = document.getElementById('cvMaxWidth');
+
+        var items = []; // {id, file, name, origURL, origSize, blob, outURL, outSize, outName, status}
+        var nextId = 1;
+        var debounce = null;
+
+        function fmtBytes(n) {
+          if (n == null) return '—';
+          if (n < 1024) return n + ' B';
+          if (n < 1024 * 1024) return (n / 1024).toFixed(1).replace(/\.0$/, '') + ' KB';
+          return (n / (1024 * 1024)).toFixed(2).replace(/\.00$/, '') + ' MB';
+        }
+
+        function selectedFormat() {
+          var checked = document.querySelector('input[name="cvFormat"]:checked');
+          return checked ? checked.value : 'image/webp';
+        }
+
+        function settings() {
+          return {
+            quality: parseInt(qualityInput.value, 10) / 100,
+            format: selectedFormat(),
+            maxWidth: parseInt(maxWidthInput.value, 10)
+          };
+        }
+
+        function outExt(mime) {
+          if (mime === 'image/jpeg') return 'jpg';
+          if (mime === 'image/webp') return 'webp';
+          return 'png';
+        }
+
+        function convert(item) {
+          var s = settings();
+          item.status = 'working';
+          item.noSavings = false;
+          item.attemptedSize = null;
+          item.attemptedMime = null;
+          renderItem(item);
+          var img = new Image();
+          img.onload = function () {
+            item.origDims = img.naturalWidth + ' × ' + img.naturalHeight;
+            var w = img.naturalWidth, h = img.naturalHeight;
+            if (s.maxWidth > 0 && w > s.maxWidth) {
+              h = Math.round(h * s.maxWidth / w);
+              w = s.maxWidth;
+            }
+            var canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            var mime = s.format;
+            if (mime === 'image/jpeg') {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+            }
+            ctx.drawImage(img, 0, 0, w, h);
+            var q = mime === 'image/png' ? undefined : s.quality;
+            if (canvas.toBlob) {
+              canvas.toBlob(function (blob) {
+                finish(item, blob, mime, canvas);
+              }, mime, q);
+            } else {
+              var dataUrl = canvas.toDataURL(mime, q);
+              fetch(dataUrl).then(function (r) { return r.blob(); }).then(function (blob) {
+                finish(item, blob, mime, canvas);
+              });
+            }
+          };
+          img.onerror = function () {
+            item.status = 'error';
+            renderItem(item);
+            updateSummary();
+          };
+          img.src = item.origURL;
+        }
+
+        function finish(item, blob, mime, canvas) {
+          if (!blob) { item.status = 'error'; renderItem(item); updateSummary(); return; }
+          // Never hand back a larger file: if re-encoding grew the file,
+          // keep the original as the downloadable result.
+          if (blob.size >= item.origSize) {
+            if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
+            item.attemptedSize = blob.size;
+            item.attemptedMime = mime;
+            item.noSavings = true;
+            item.blob = item.file;
+            item.outSize = item.origSize;
+            item.outMime = item.file.type || mime;
+            item.outDims = item.origDims || (canvas.width + ' × ' + canvas.height);
+            item.outName = item.name;
+            item.outURL = item.origURL;
+            item.status = 'done';
+            renderItem(item);
+            updateSummary();
+            return;
+          }
+          if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
+          item.noSavings = false;
+          item.attemptedSize = null;
+          item.attemptedMime = null;
+          item.blob = blob;
+          item.outSize = blob.size;
+          item.outURL = URL.createObjectURL(blob);
+          item.outMime = mime;
+          item.outDims = canvas.width + ' × ' + canvas.height;
+          var base = item.name.replace(/\.[^.]+$/, '');
+          item.outName = base + '-converted.' + outExt(mime);
+          item.status = 'done';
+          renderItem(item);
+          updateSummary();
+        }
+
+        function badgeFor(item) {
+          if (item.outSize == null) return '';
+          if (item.noSavings) return '<span class="cv-badge">already optimal — no savings</span>';
+          var diff = item.origSize - item.outSize;
+          var pct = Math.round(Math.abs(diff) / item.origSize * 100);
+          if (diff > 0) return '<span class="cv-badge">−' + pct + '% smaller</span>';
+          return '<span class="cv-badge">same size</span>';
+        }
+
+        function tipFor(item) {
+          if (!item.noSavings) return '';
+          var isPng = item.file.type === 'image/png';
+          var triedWebp = item.attemptedMime === 'image/webp' || selectedFormat() === 'image/webp';
+          if (isPng && !triedWebp) {
+            return '<div class="cv-tip"><strong>Already optimal as PNG.</strong> Re-saving this PNG would make it larger (' + fmtBytes(item.attemptedSize) + '), so your original is kept as the download. PNG screenshots and graphics shrink a lot as WebP — often 50–70% smaller — with no visible quality loss.' +
+              '<br /><button class="btn btn-ghost" type="button" data-webp="' + item.id + '">Switch to WebP and convert</button></div>';
+          }
+          if (!triedWebp && !isPng) {
+            return '<div class="cv-tip"><strong>Already optimal — no savings.</strong> Converting would make this file larger (' + fmtBytes(item.attemptedSize) + '), so your original is kept. Try WebP for a smaller file, or lower the quality slider.' +
+              '<br /><button class="btn btn-ghost" type="button" data-webp="' + item.id + '">Switch to WebP and convert</button></div>';
+          }
+          return '<div class="cv-tip"><strong>Already optimal — no savings.</strong> Even WebP came out larger (' + fmtBytes(item.attemptedSize) + '), so your original is kept as the download. To force a smaller file, lower the quality slider or set a smaller max width.</div>';
+        }
+
+        function switchToWebP() {
+          var webp = document.querySelector('input[name="cvFormat"][value="image/webp"]');
+          if (webp) webp.checked = true;
+          syncQualityState();
+          reconvertAll();
+        }
+
+        function renderItem(item) {
+          var el = document.getElementById('cv-file-' + item.id);
+          if (!el) {
+            el = document.createElement('div');
+            el.className = 'cv-file';
+            el.id = 'cv-file-' + item.id;
+            filesEl.appendChild(el);
+          }
+          var statusText = '';
+          if (item.status === 'working') statusText = 'Converting…';
+          else if (item.status === 'error') statusText = 'Could not read this image. Try a JPG, PNG or WebP file.';
+          else if (item.status === 'done' && item.noSavings) statusText = item.outDims + ' px · Original kept — download is your original file';
+          else if (item.status === 'done') statusText = item.outDims + ' px · ' + item.outName;
+
+          var sizesHtml;
+          if (item.noSavings && item.outSize != null) {
+            sizesHtml = fmtBytes(item.origSize) + badgeFor(item);
+          } else if (item.outSize != null) {
+            sizesHtml = fmtBytes(item.origSize) + '<span class="arrow">→</span><span class="new">' + fmtBytes(item.outSize) + '</span>' + badgeFor(item);
+          } else {
+            sizesHtml = fmtBytes(item.origSize);
+          }
+
+          var downloadLabel = item.noSavings ? 'Download original' : 'Download';
+
+          el.innerHTML =
+            '<img class="cv-thumb" alt="" src="' + item.origURL + '" />' +
+            '<div class="cv-meta">' +
+              '<div class="cv-name" title="' + escapeHtml(item.name) + '">' + escapeHtml(item.name) + '</div>' +
+              '<div class="cv-sizes">' + sizesHtml + '</div>' +
+              '<div class="cv-status">' + statusText + '</div>' +
+              tipFor(item) +
+              '<div class="cv-actions">' +
+                (item.status === 'done'
+                  ? '<a class="btn btn-accent" href="' + item.outURL + '" download="' + escapeHtml(item.outName) + '" style="text-decoration:none">' + downloadLabel + '</a>'
+                  : '') +
+                '<button class="btn btn-ghost" type="button" data-remove="' + item.id + '">Remove</button>' +
+              '</div>' +
+            '</div>';
+
+          var rm = el.querySelector('[data-remove]');
+          rm.addEventListener('click', function () { removeItem(item.id); });
+          var webpBtn = el.querySelector('[data-webp]');
+          if (webpBtn) webpBtn.addEventListener('click', function () { switchToWebP(); });
+        }
+
+        function escapeHtml(str) {
+          return String(str).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        }
+
+        function removeItem(id) {
+          var idx = items.findIndex(function (i) { return i.id === id; });
+          if (idx === -1) return;
+          var item = items[idx];
+          URL.revokeObjectURL(item.origURL);
+          if (item.outURL && item.outURL !== item.origURL) URL.revokeObjectURL(item.outURL);
+          items.splice(idx, 1);
+          var el = document.getElementById('cv-file-' + id);
+          if (el) el.remove();
+          updateSummary();
+        }
+
+        function updateSummary() {
+          var done = items.filter(function (i) { return i.status === 'done'; });
+          if (!items.length) {
+            summaryEl.classList.remove('show');
+            emptyNote.style.display = '';
+            return;
+          }
+          emptyNote.style.display = 'none';
+          if (done.length) {
+            var before = done.reduce(function (a, i) { return a + i.origSize; }, 0);
+            var after = done.reduce(function (a, i) { return a + i.outSize; }, 0);
+            var pct = before > 0 ? Math.round((before - after) / before * 100) : 0;
+            var optimalCount = done.filter(function (i) { return i.noSavings; }).length;
+            var summaryText = done.length + (done.length === 1 ? ' image' : ' images') + ': ' +
+              fmtBytes(before) + ' → ' + fmtBytes(after) +
+              (pct > 0 ? ' &nbsp;<span class="saved">' + pct + '% saved</span>' : '');
+            if (optimalCount === done.length) {
+              summaryText += ' &nbsp;·&nbsp; No savings — originals already optimal, original files kept';
+            } else if (optimalCount > 0) {
+              summaryText += ' &nbsp;·&nbsp; ' + optimalCount + (optimalCount === 1 ? ' image already optimal' : ' images already optimal');
+            }
+            summaryNums.innerHTML = summaryText;
+            summaryEl.classList.add('show');
+            zipBtn.disabled = false;
+          } else {
+            summaryNums.textContent = 'Converting…';
+            summaryEl.classList.add('show');
+            zipBtn.disabled = true;
+          }
+        }
+
+        function addFiles(fileList) {
+          var added = [];
+          Array.prototype.forEach.call(fileList, function (file) {
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return;
+            var item = {
+              id: nextId++,
+              file: file,
+              name: file.name,
+              origSize: file.size,
+              origURL: URL.createObjectURL(file),
+              origDims: null,
+              outURL: null, outSize: null, blob: null, outName: null, outMime: null, outDims: null,
+              noSavings: false, attemptedSize: null, attemptedMime: null,
+              status: 'working'
+            };
+            items.push(item);
+            added.push(item);
+            renderItem(item);
+          });
+          added.forEach(convert);
+          updateSummary();
+        }
+
+        function reconvertAll() {
+          items.forEach(function (item) { convert(item); });
+        }
+
+        function scheduleReconvert() {
+          clearTimeout(debounce);
+          debounce = setTimeout(reconvertAll, 250);
+        }
+
+        function syncQualityState() {
+          var isPng = selectedFormat() === 'image/png';
+          qualityInput.disabled = isPng;
+          qualityVal.textContent = isPng ? 'exact' : qualityInput.value + '%';
+        }
+
+        /* Events */
+        drop.addEventListener('click', function () { picker.click(); });
+        drop.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); picker.click(); }
+        });
+        picker.addEventListener('change', function () {
+          addFiles(picker.files);
+          picker.value = '';
+        });
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('dragging'); });
+          document.addEventListener(ev, function (e) { e.preventDefault(); });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('dragging'); });
+          document.addEventListener(ev, function (e) { e.preventDefault(); });
+        });
+        drop.addEventListener('drop', function (e) {
+          if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+        });
+        document.addEventListener('paste', function (e) {
+          if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length) {
+            addFiles(e.clipboardData.files);
+          }
+        });
+
+        qualityInput.addEventListener('input', function () {
+          qualityVal.textContent = qualityInput.value + '%';
+          if (items.length) scheduleReconvert();
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('input[name="cvFormat"]'), function (radio) {
+          radio.addEventListener('change', function () {
+            syncQualityState();
+            if (items.length) reconvertAll();
+          });
+        });
+        maxWidthInput.addEventListener('change', function () { if (items.length) reconvertAll(); });
+
+        clearBtn.addEventListener('click', function () {
+          items.slice().forEach(function (i) { removeItem(i.id); });
+        });
+
+        zipBtn.addEventListener('click', function () {
+          var done = items.filter(function (i) { return i.status === 'done' && i.blob; });
+          if (!done.length) return;
+          if (done.length === 1) {
+            triggerDownload(done[0].outURL, done[0].outName);
+            return;
+          }
+          if (typeof JSZip === 'undefined') {
+            done.forEach(function (i) { triggerDownload(i.outURL, i.outName); });
+            return;
+          }
+          zipBtn.disabled = true;
+          zipBtn.textContent = 'Preparing zip…';
+          var zip = new JSZip();
+          var used = {};
+          done.forEach(function (i) {
+            var name = i.outName;
+            if (used[name]) { name = name.replace(/(\.[^.]+)$/, '-' + used[name] + '$1'); }
+            used[i.outName] = (used[i.outName] || 0) + 1;
+            zip.file(name, i.blob);
+          });
+          zip.generateAsync({ type: 'blob' }).then(function (blob) {
+            var url = URL.createObjectURL(blob);
+            triggerDownload(url, 'converted-images.zip');
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            zipBtn.disabled = false;
+            zipBtn.textContent = 'Download all (.zip)';
+          });
+        });
+
+        function triggerDownload(url, name) {
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+
+        syncQualityState();
+      })();
+    </script>
   </body>
 </html>
