@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>PFP Cropper Online Free — Perfect Square Profile Picture, No Signup — FreeToolBox</title>
+    <meta name="description" content="Crop a profile picture to a perfect square free in your browser — no signup, no watermark. One 1080 by 1080 file for Instagram, WhatsApp, X and more." />
+    <meta name="keywords" content="pfp cropper" />
+    <link rel="canonical" href="https://freetoolbox.tech/pfp-cropper/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FreeToolBox" />
+    <meta property="og:title" content="PFP Cropper Online Free — Perfect Square Profile Picture, No Signup — FreeToolBox" />
+    <meta property="og:description" content="Crop a profile picture to a perfect square free in your browser — no signup, no watermark. One 1080 by 1080 file for Instagram, WhatsApp, X and more." />
+    <meta property="og:url" content="https://freetoolbox.tech/pfp-cropper/" />
+    <meta property="og:image" content="https://freetoolbox.tech/assets/blog-profile.jpg" />
+    <meta property="article:published_time" content="2026-12-05" />
+    <meta property="article:modified_time" content="2026-12-05" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "PFP Cropper Online Free — Perfect Square Profile Picture, No Signup",
+  "description": "A profile picture is tiny. On most apps it shows as a small circle next to your name, and a photo that looked fine in your gallery can turn into a cut off face or a blurry dot. The fix is simple: crop it square first, keep the face in the middle, and upload one sharp file that works everywhere.",
+  "url": "https://freetoolbox.tech/pfp-cropper/",
+  "image": "https://freetoolbox.tech/assets/blog-profile.jpg",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Organization",
+    "name": "FreeToolBox",
+    "url": "https://freetoolbox.tech"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FreeToolBox",
+    "url": "https://freetoolbox.tech"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://freetoolbox.tech/pfp-cropper/"
+  }
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-2: #efede7;
+        --ink: #17140f;
+        --ink-soft: #45403a;
+        --muted: #7a7468;
+        --line: #ddd9cf;
+        --accent: #ff4b1f;
+        --accent-deep: #d93a12;
+        --accent-soft: #ffe9e2;
+        --ok: #1d7a4f;
+        --checker-a: #ffffff;
+        --checker-b: #e6e3da;
+        --shadow: 0 18px 44px rgba(23, 20, 15, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1d1b18;
+          --surface-2: #262320;
+          --ink: #f3f0e9;
+          --ink-soft: #cfc9bd;
+          --muted: #9a937f;
+          --line: #35312b;
+          --accent: #ff5a2a;
+          --accent-deep: #ff6c40;
+          --accent-soft: #3a211a;
+          --ok: #4cc084;
+          --checker-a: #2a2723;
+          --checker-b: #1e1c19;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- brand header ---------- */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 0 2px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 46px; height: 46px; flex: none; display: block; border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(255, 75, 31, 0.30);
+      }
+      .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+      .brand-name .box { color: var(--accent-deep); }
+      .brand-sub {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 5px;
+      }
+      .header-tool {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        background: var(--surface); white-space: nowrap;
+      }
+      .header-tool b { color: var(--accent-deep); font-weight: 600; }
+      @media (max-width: 560px) {
+        .header-tool { display: none; }
+        .brand-mark { width: 40px; height: 40px; }
+        .brand-name { font-size: 19px; }
+      }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        background: var(--surface);
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+      h1 {
+        font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 900;
+        letter-spacing: -0.025em; margin: 20px 0 14px; max-width: 12.5em;
+      }
+      h1 .hl {
+        background-image: linear-gradient(var(--accent), var(--accent));
+        background-repeat: no-repeat; background-size: 100% 0.14em;
+        background-position: 0 96%; padding-bottom: 0.04em;
+      }
+      .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 56ch; margin: 0; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- dropzone ---------- */
+      .tool { padding: 26px 0 10px; }
+      .dropzone {
+        border: 2px dashed var(--line); border-radius: var(--radius);
+        background: var(--surface); text-align: center;
+        padding: 46px 22px 40px; cursor: pointer; position: relative;
+        transition: border-color .18s ease, background .18s ease, transform .18s ease;
+      }
+      .dropzone:hover, .dropzone:focus-visible { border-color: var(--accent); outline: none; }
+      .dropzone.dragging { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.005); }
+      .dz-checker {
+        width: 74px; height: 74px; margin: 0 auto 18px; border-radius: 16px;
+        border: 1px solid var(--line);
+        background:
+          conic-gradient(var(--checker-b) 25%, var(--checker-a) 0 50%, var(--checker-b) 0 75%, var(--checker-a) 0);
+        background-size: 22px 22px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .dz-checker svg { width: 36px; height: 36px; }
+      .dz-title { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; }
+      .dz-note { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(255, 75, 31, 0.32); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ink { background: var(--ink); color: var(--bg); }
+      .btn-ink:hover { opacity: .88; }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn[disabled] { opacity: .55; cursor: wait; box-shadow: none; }
+      .dz-meta { margin-top: 18px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+      .sample-link {
+        margin-top: 14px; background: none; border: 0; cursor: pointer; font: inherit;
+        color: var(--accent-deep); font-weight: 600; font-size: 15px; padding: 4px;
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+      .sample-link:hover { color: var(--accent); }
+
+      /* ---------- workspace ---------- */
+      .workspace { display: none; gap: 22px; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+      .workspace.show { display: grid; }
+      .stage-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .stage {
+        position: relative; overflow: hidden; touch-action: none; user-select: none;
+        background:
+          conic-gradient(var(--checker-b) 25%, var(--checker-a) 0 50%, var(--checker-b) 0 75%, var(--checker-a) 0);
+        background-size: 26px 26px;
+      }
+      .stage canvas { display: block; width: 100%; height: auto; }
+      .stage .layer-original {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+      }
+      .stage .layer-original canvas { width: 100%; height: 100%; }
+      .compare-handle {
+        position: absolute; top: 0; bottom: 0; width: 2px; background: #fff;
+        box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 0 18px rgba(0,0,0,.35);
+        transform: translateX(-1px); pointer-events: none; display: none;
+      }
+      .compare-handle::after {
+        content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 700;
+        border-radius: 999px; padding: 5px 9px; letter-spacing: 1px; white-space: nowrap;
+      }
+      .stage.has-result .compare-handle { display: block; }
+      .stage-tag {
+        position: absolute; top: 10px; font-family: "IBM Plex Mono", monospace; font-size: 11px;
+        font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+        background: rgba(15, 13, 10, .78); color: #f5f2ea; padding: 4px 9px; border-radius: 6px;
+        pointer-events: none;
+      }
+      .tag-before { left: 10px; }
+      .tag-after { right: 10px; background: var(--accent); color: #fff; }
+      .stage-bar {
+        display: flex; align-items: center; gap: 12px; padding: 13px 16px;
+        border-top: 1px solid var(--line); background: var(--surface);
+      }
+      .stage-bar label { font-size: 13px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+      .stage-bar input[type="range"] { flex: 1; accent-color: var(--accent); }
+      .file-meta { font-size: 12.5px; color: var(--muted); padding: 0 16px 14px; background: var(--surface); }
+
+      .panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; box-shadow: var(--shadow);
+      }
+      .panel h2 { font-size: 15px; font-weight: 800; margin: 0 0 4px; letter-spacing: .01em; }
+      .panel .hint { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+      .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 6px; }
+      .swatch {
+        appearance: none; cursor: pointer; border: 2px solid var(--line); border-radius: 12px;
+        height: 46px; padding: 0; position: relative; font: inherit;
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      .swatch:hover { transform: translateY(-1px); }
+      .swatch[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .swatch .sw-label {
+        position: absolute; left: 0; right: 0; bottom: -19px; font-size: 10.5px; color: var(--muted);
+        font-weight: 600; text-align: center;
+      }
+      .sw-transparent {
+        background: conic-gradient(var(--checker-b) 25%, var(--checker-a) 0 50%, var(--checker-b) 0 75%, var(--checker-a) 0);
+        background-size: 14px 14px;
+      }
+      .custom-color { display: flex; align-items: center; gap: 10px; margin: 30px 0 4px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+      .custom-color input[type="color"] {
+        width: 44px; height: 34px; border: 1px solid var(--line); border-radius: 9px;
+        background: var(--surface); padding: 2px; cursor: pointer;
+      }
+      .panel .divider { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+      .panel .btn { width: 100%; justify-content: center; margin-bottom: 10px; }
+      .dl-note { font-size: 12.5px; color: var(--muted); text-align: center; margin: 2px 0 0; }
+
+      /* processing overlay */
+      .processing {
+        position: absolute; inset: 0; display: none; flex-direction: column; gap: 14px;
+        align-items: center; justify-content: center; text-align: center; padding: 24px;
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(3px); z-index: 5;
+      }
+      .processing.show { display: flex; }
+      .spinner {
+        width: 46px; height: 46px; border-radius: 50%;
+        border: 4px solid var(--line); border-top-color: var(--accent);
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .proc-status { font-weight: 700; font-size: 17px; margin: 0; }
+      .proc-sub { color: var(--muted); font-size: 13.5px; margin: 0; max-width: 38ch; }
+      .progress-track { width: min(320px, 80%); height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+      .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 99px; transition: width .25s ease; }
+      .progress-fill.indeterminate { width: 40%; animation: slide 1.1s ease-in-out infinite alternate; }
+      @keyframes slide { from { margin-left: 0; } to { margin-left: 60%; } }
+
+      .error-box {
+        display: none; margin-top: 16px; border: 1px solid #e5b4a6; background: #fdf0ec;
+        color: #7c2410; border-radius: 12px; padding: 14px 16px; font-size: 14.5px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .error-box { background: #33190f; border-color: #6e3524; color: #ffb59d; }
+      }
+      .error-box.show { display: block; }
+      .error-box button { margin-left: 10px; }
+
+      /* ---------- info sections ---------- */
+      section.info { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n {
+        font-size: 40px; font-weight: 900; line-height: 1; color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .card p, .card li { color: var(--ink-soft); font-size: 15px; }
+      .card p { margin: 0 0 10px; }
+      .card ul { margin: 0; padding-left: 20px; }
+      .card li { margin-bottom: 7px; }
+      .card li::marker { color: var(--accent); }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; margin-bottom: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { color: var(--ink-soft); margin: 10px 0 2px; font-size: 15px; }
+
+      /* ---------- header nav ---------- */
+      .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-nav a {
+        font-size: 14px; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+        padding: 8px 12px; border-radius: 999px;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .site-nav a.nav-blog { background: var(--ink); color: var(--bg); }
+      .site-nav a.nav-blog:hover { background: var(--accent); color: #fff; }
+      @media (max-width: 700px) { .site-nav a:not(.nav-blog) { display: none; } }
+
+      /* ---------- blog ---------- */
+      .blog-intro { color: var(--ink-soft); font-size: 16px; max-width: 68ch; margin: 0 0 18px; }
+      .blog-intro strong { color: var(--ink); }
+      .blog-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
+      .blog-search {
+        flex: 1 1 220px; display: flex; align-items: center; gap: 9px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px;
+      }
+      .blog-search input { border: 0; outline: none; background: none; font: inherit; font-size: 14.5px; color: var(--ink); width: 100%; }
+      .blog-search input::placeholder { color: var(--muted); }
+      .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+      .filter-pill {
+        appearance: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+        border-radius: 999px; padding: 8px 13px;
+      }
+      .filter-pill:hover { border-color: var(--ink); }
+      .filter-pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .post-card { text-decoration: none;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: left;
+        font: inherit; color: inherit; padding: 0; width: 100%;
+        transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+      }
+      .post-card:hover, .post-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); outline: none; }
+      .post-card[hidden] { display: none; }
+      .post-visual {
+        height: 148px; position: relative; overflow: hidden; flex: none;
+        display: flex; align-items: flex-end; padding: 14px 16px;
+      }
+      .post-visual .pv-word {
+        font-size: 30px; font-weight: 900; letter-spacing: -0.03em; line-height: 0.98; max-width: 9em;
+      }
+      .post-visual .pv-tag {
+        position: absolute; top: 12px; right: 12px; font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+        background: rgba(15,13,10,.82); color: #f5f2ea; padding: 4px 8px; border-radius: 6px;
+      }
+      .pv-checker { background: conic-gradient(var(--checker-b) 25%, var(--checker-a) 0 50%, var(--checker-b) 0 75%, var(--checker-a) 0); background-size: 24px 24px; color: var(--ink); }
+      .pv-orange { background: var(--accent); color: #fff; }
+      .pv-ink { background: var(--ink); color: var(--bg); }
+      .pv-sand { background: #f3e3bd; color: #3a2c10; }
+      @media (prefers-color-scheme: dark) { .pv-sand { background: #4a3a18; color: #f3e3bd; } }
+      .pv-sky { background: #cfe4ff; color: #17365e; }
+      @media (prefers-color-scheme: dark) { .pv-sky { background: #22364f; color: #cfe4ff; } }
+      .pv-mint { background: #d8ecd2; color: #1d4023; }
+      @media (prefers-color-scheme: dark) { .pv-mint { background: #263d27; color: #d8ecd2; } }
+      .post-body { padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .post-meta { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep); }
+      .post-body h3, .post-body .post-title { margin: 0; font-size: 18.5px; display:block; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
+      .post-body p { margin: 0; color: var(--ink-soft); font-size: 14.5px; flex: 1; }
+      .post-read { font-size: 14px; font-weight: 800; color: var(--ink); }
+      .post-read span { color: var(--accent); }
+      .post-featured { grid-column: 1 / -1; flex-direction: row; }
+      .post-featured .post-visual { height: auto; min-height: 210px; flex: 0 0 42%; }
+      .post-featured .post-visual .pv-word { font-size: 40px; }
+      .post-featured .post-body { padding: 24px; }
+      .post-featured .post-body h3, .post-featured .post-body .post-title { font-size: 25px; }
+      .post-featured .post-body p { font-size: 15.5px; }
+      .blog-empty { display: none; border: 1px dashed var(--line); border-radius: var(--radius); padding: 26px; text-align: center; color: var(--muted); background: var(--surface); }
+      .blog-empty.show { display: block; }
+
+      /* article reader */
+      .reader { display: none; margin-top: 20px; }
+      .reader.show { display: block; }
+      .reader-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+      .reader-back {
+        appearance: none; cursor: pointer; font: inherit; font-weight: 800; font-size: 14.5px;
+        background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; padding: 10px 18px;
+      }
+      .reader-back:hover { background: var(--accent); color: #fff; }
+      .reader-kicker { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+      article.post { display: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 4vw, 44px); box-shadow: var(--shadow); }
+      article.post.show { display: block; }
+      article.post .a-meta { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 10px; }
+      article.post h1.a-title { font-size: clamp(27px, 4.4vw, 40px); font-weight: 900; letter-spacing: -0.025em; line-height: 1.08; margin: 0 0 14px; max-width: 22em; }
+      article.post .a-lede { font-size: 18px; color: var(--ink-soft); margin: 0 0 22px; max-width: 62ch; }
+      article.post .a-body { max-width: 68ch; }
+      article.post .a-body h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin: 26px 0 8px; }
+      article.post .a-body p { color: var(--ink-soft); font-size: 16px; margin: 0 0 12px; }
+      article.post .a-body ul, article.post .a-body ol { color: var(--ink-soft); font-size: 16px; margin: 0 0 14px; padding-left: 22px; }
+      article.post .a-body li { margin-bottom: 7px; }
+      article.post .a-body li::marker { color: var(--accent); font-weight: 700; }
+      article.post .a-body strong { color: var(--ink); }
+      article.post .a-body a { color: var(--accent-deep); font-weight: 700; }
+      .a-callout { background: var(--surface-2); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+      .a-callout p { margin: 0 !important; }
+      .a-cta {
+        margin-top: 28px; border-top: 1px solid var(--line); padding-top: 22px;
+        display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      }
+      .a-cta p { margin: 0; font-weight: 800; font-size: 17px; max-width: 34ch; }
+      .a-next { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .a-next button, .a-next a {
+        appearance: none; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+        border-radius: 999px; padding: 8px 13px;
+      }
+      .a-next button:hover, .a-next a:hover { border-color: var(--accent); color: var(--accent-deep); }
+      @media (max-width: 860px) {
+        .blog-grid { grid-template-columns: 1fr; }
+        .post-featured { flex-direction: column; }
+        .post-featured .post-visual { min-height: 150px; flex: none; }
+      }
+
+
+      /* ---------- blog v2: keyword pages ---------- */
+      .post-visual { padding: 0; display: block; height: 168px; }
+      .post-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .post-featured .post-visual { height: auto; }
+      .post-slug {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        color: var(--accent-deep); letter-spacing: .01em; word-break: break-all;
+      }
+      .post-kw { display: flex; flex-wrap: wrap; gap: 6px; }
+      .kw-badge {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+        letter-spacing: .04em; border: 1px solid var(--line); border-radius: 999px;
+        padding: 3px 9px; color: var(--ink-soft); background: var(--surface-2);
+      }
+      .kw-badge b { color: var(--ok); font-weight: 600; }
+
+      .kw-map { margin-top: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .kw-map h3 { margin: 0; padding: 18px 20px 4px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+      .kw-map .kw-note { margin: 0; padding: 0 20px 14px; color: var(--muted); font-size: 13.5px; }
+      .kw-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .kw-table th {
+        text-align: left; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+        letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+        padding: 10px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        background: var(--surface-2);
+      }
+      .kw-table td { padding: 11px 20px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+      .kw-table tr:last-child td { border-bottom: 0; }
+      .kw-table td.url { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--accent-deep); font-weight: 600; word-break: break-all; }
+      .kw-table td.kw { font-weight: 700; color: var(--ink); }
+      .kw-table .diff-low { color: var(--ok); font-weight: 700; }
+      .kw-table .diff-med { color: var(--accent-deep); font-weight: 700; }
+      .kw-table button, .kw-table a {
+        appearance: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 800;
+        background: none; border: 0; color: var(--ink); padding: 0; white-space: nowrap;
+      }
+      .kw-table button:hover, .kw-table a:hover { color: var(--accent-deep); }
+      @media (max-width: 640px) {
+        .kw-table thead { display: none; }
+        .kw-table, .kw-table tbody, .kw-table tr, .kw-table td { display: block; }
+        .kw-table td { padding: 3px 20px; border-bottom: 0; }
+        .kw-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+        .kw-table tr:last-child { border-bottom: 0; }
+      }
+
+      .std-strip { margin-top: 16px; background: var(--ink); color: var(--bg); border-radius: var(--radius); padding: 24px; }
+      .std-strip h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+      .std-strip > p { margin: 0 0 16px; color: var(--ink-soft); color: color-mix(in srgb, var(--bg) 72%, transparent); font-size: 14.5px; max-width: 68ch; }
+      .std-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .std-item { border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent); border-radius: 12px; padding: 14px; }
+      .std-item .std-t { font-weight: 800; font-size: 14.5px; margin: 0 0 5px; }
+      .std-item p { margin: 0; font-size: 13.5px; color: color-mix(in srgb, var(--bg) 72%, transparent); }
+      .std-strip a { color: var(--accent); font-weight: 700; }
+      @media (max-width: 860px) { .std-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 520px) { .std-grid { grid-template-columns: 1fr; } }
+
+      /* article v2 */
+      .crumbs { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .03em; color: var(--muted); margin: 0 0 14px; }
+      .crumbs button { appearance: none; background: none; border: 0; cursor: pointer; font: inherit; color: var(--accent-deep); font-weight: 600; padding: 0; }
+      .crumbs .sep { margin: 0 6px; }
+      .a-url {
+        display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600;
+        background: var(--accent-soft); color: var(--accent-deep); border-radius: 8px; padding: 5px 10px; margin: 0 0 16px;
+        word-break: break-all;
+      }
+      .a-hero { margin: 0 0 8px; }
+      .a-hero img { width: 100%; height: auto; max-height: 430px; object-fit: cover; border-radius: 14px; display: block; }
+      .a-hero figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+      .toc {
+        background: var(--surface-2); border-radius: 12px; padding: 16px 18px; margin: 18px 0 6px;
+      }
+      .toc h2 { margin: 0 0 8px !important; font-size: 13px !important; font-family: "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+      .toc ol { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 15px; }
+      .toc li { margin-bottom: 5px; }
+      .toc a { color: var(--ink); font-weight: 600; text-decoration: none; }
+      .toc a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+      article.post .a-body h2[id] { scroll-margin-top: 18px; }
+      .a-body figure { margin: 18px 0; }
+      .a-body figure img { width: 100%; height: auto; border-radius: 12px; display: block; }
+      .a-body figure figcaption { font-size: 13px; color: var(--muted); margin-top: 7px; }
+      .a-table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 14px 0 18px; }
+      .a-table th, .a-table td { text-align: left; padding: 9px 12px; border: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; }
+      .a-table th { background: var(--surface-2); color: var(--ink); font-weight: 800; }
+      .a-table td strong { color: var(--ink); }
+      .a-faq h4 { margin-bottom: 12px !important; }
+      .a-sources { font-size: 13.5px; color: var(--muted); margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+      .a-sources a { color: var(--accent-deep); font-weight: 700; }
+      @media (max-width: 640px) { .a-table { font-size: 13.5px; } .a-table th, .a-table td { padding: 7px 8px; } }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .foot-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .foot-brand .fb-name { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+      .foot-brand .fb-name .box { color: var(--accent-deep); }
+      .foot-brand .fb-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+      .foot-row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+      .foot-row p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+      .soon { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
+      .soon b { color: var(--accent-deep); }
+
+      @media (max-width: 860px) {
+        .workspace { grid-template-columns: 1fr; }
+        .steps, .two-col { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+        .dropzone { padding: 36px 16px 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spinner, .progress-fill.indeterminate { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+    
+      /* --- Try the photo editor (embedded tool, 2026-11-30) --- */
+.pe-tool {
+  --accent-hover: var(--accent-deep);
+  --accent-ink: var(--accent-deep);
+  --bg-raise: var(--surface);
+  --border: var(--line);
+  --border-strong: var(--line);
+  --checker: var(--checker-b);
+  --green: var(--ok);
+  --green-soft: #e8f6ec;
+  --radius-sm: 10px;
+  --shadow-lg: 0 2px 4px rgba(28,23,16,.05),0 24px 48px -16px rgba(232,93,12,.18);
+  --text: var(--ink);
+  --text-2: var(--ink-soft);
+}
+@media (prefers-color-scheme: dark) {
+.pe-tool {
+  --green-soft: #12291a;
+  --shadow-lg: 0 2px 4px rgba(0,0,0,.4),0 24px 48px -16px rgba(0,0,0,.6);
+}
+}
+.pe-head { margin: 4px 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+.pe-intro { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.pe-tool button, .pe-tool [role="button"], .pe-tool select, .pe-tool summary, .pe-tool input:not([type="checkbox"],[type="radio"]) {min-height:2.25rem}
+.pe-tool :focus-visible {outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.pe-tool .pe-mono {font-family:"JetBrains Mono",ui-monospace,monospace}
+.pe-tool {margin:28px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden
+  scroll-margin-top: 18px;}
+.pe-tool .pe-dropzone {padding:56px 28px;text-align:center;cursor:pointer;transition:background .15s}
+.pe-tool .pe-dropzone:hover {background:var(--surface-2)}
+.pe-tool .pe-dropzone.pe-dragging {background:var(--accent-soft)}
+.pe-tool .pe-dz-icon {width:72px;height:72px;margin:0 auto 18px;border-radius:20px;background:var(--accent-soft);display:grid;place-items:center;border:1.5px dashed color-mix(in srgb,var(--accent) 45%,transparent)}
+.pe-tool .pe-dz-icon svg {width:32px;height:32px;stroke:var(--accent)}
+.pe-tool .pe-dropzone h2 {margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.pe-tool .pe-dropzone p {margin:0;color:var(--muted);font-size:14.5px}
+.pe-tool .pe-dz-btn {display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;border:0;border-radius:11px;padding:13px 26px;cursor:pointer;min-height:48px;box-shadow:0 8px 20px -8px rgba(232,93,12,.6)}
+.pe-tool .pe-dz-btn:hover {background:var(--accent-hover)}
+.pe-tool .pe-dz-formats {margin-top:16px;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.pe-tool .pe-dz-error {display:none;margin:18px auto 0;max-width:440px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600}
+@media (prefers-color-scheme: dark) {
+.pe-tool .pe-dz-error {background:#2a1212;color:#fca5a5;border-color:#5b2323}
+}
+.pe-tool .pe-editor {display:none}
+.pe-tool .pe-editor.pe-on {display:block}
+.pe-tool .pe-filebar {display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border);background:var(--surface-2);flex-wrap:wrap}
+.pe-tool .pe-filebar .pe-fname {font-weight:700;font-size:14px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pe-tool .pe-filebar .pe-fmeta {font-size:12.5px;color:var(--muted)}
+.pe-tool .pe-filebar .pe-spacer {flex:1}
+.pe-tool .pe-btn-ghost {display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text);font-weight:600;font-size:13.5px;border-radius:9px;padding:9px 14px;cursor:pointer;min-height:38px;font-family:inherit}
+.pe-tool .pe-btn-ghost:hover {border-color:var(--accent);color:var(--accent)}
+.pe-tool .pe-editor-grid {display:grid;grid-template-columns:1fr 380px;min-height:480px}
+@media (max-width:900px) {
+.pe-tool .pe-editor-grid {grid-template-columns:1fr}
+}
+.pe-tool .pe-preview-pane {padding:22px;display:flex;flex-direction:column;gap:16px;background:radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);background-size:22px 22px;background-color:var(--bg-raise)}
+.pe-tool .pe-preview-stage {flex:1;display:grid;place-items:center;min-height:300px}
+.pe-tool .pe-preview-frame {position:relative;max-width:100%}
+.pe-tool .pe-preview-frame canvas {display:block;max-width:100%;max-height:430px;width:auto;height:auto;border-radius:6px;box-shadow:0 10px 34px -10px rgba(0,0,0,.35);background:repeating-conic-gradient(var(--checker) 0% 25%, transparent 0% 50%) 0 0/18px 18px}
+.pe-tool .pe-dim-badge {position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:var(--shadow)}
+.pe-tool .pe-compare-row {display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pe-tool .pe-compare-row .pe-box {background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 16px;text-align:center}
+.pe-tool .pe-compare-row .pe-box .pe-lbl {font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pe-tool .pe-compare-row .pe-box .pe-val {font-size:15px;font-weight:800;margin-top:2px}
+.pe-tool .pe-hold-btn {user-select:none;-webkit-user-select:none;touch-action:none}
+.pe-tool .pe-hold-btn.pe-holding {background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.pe-tool .pe-save-badge {display:none;text-align:center;font-size:13.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:9px;padding:9px 12px}
+.pe-tool .pe-save-badge.pe-on {display:block}
+.pe-tool .pe-save-badge.pe-neg {color:var(--accent-ink);background:var(--accent-soft)}
+.pe-tool .pe-controls {border-left:1px solid var(--border);padding:22px;display:flex;flex-direction:column;gap:22px;background:var(--surface)}
+@media (max-width:900px) {
+.pe-tool .pe-controls {border-left:0;border-top:1px solid var(--border)}
+}
+.pe-tool .pe-ctl-group h3 {margin:0 0 11px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.pe-tool .pe-ctl-group h3 .pe-right {margin-left:auto;text-transform:none;letter-spacing:0}
+.pe-tool .pe-ctl-group h3 .pe-right button {background:none;border:0;color:var(--accent);font-weight:700;font-size:12.5px;cursor:pointer;padding:4px 2px;font-family:inherit;min-height:0}
+.pe-tool .pe-filter-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.pe-tool .pe-filter-btn {border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 4px;cursor:pointer;font-family:inherit;min-height:52px}
+.pe-tool .pe-filter-btn:hover {border-color:var(--accent)}
+.pe-tool .pe-filter-btn.pe-active {border-color:var(--accent);background:var(--accent-soft)}
+.pe-tool .pe-filter-btn .pe-sw {width:100%;height:26px;border-radius:6px;margin-bottom:5px;background:linear-gradient(135deg,#f6d365,#fda085)}
+.pe-tool .pe-filter-btn .pe-fn {display:block;font-weight:700;font-size:12px;color:var(--text);line-height:1.2}
+.pe-tool .pe-filter-btn[data-filter="original"] .pe-sw {background:linear-gradient(135deg,#a8edea,#fed6e3)}
+.pe-tool .pe-filter-btn[data-filter="grayscale"] .pe-sw {background:linear-gradient(135deg,#666,#ddd)}
+.pe-tool .pe-filter-btn[data-filter="sepia"] .pe-sw {background:linear-gradient(135deg,#704214,#d9a05b)}
+.pe-tool .pe-filter-btn[data-filter="vivid"] .pe-sw {background:linear-gradient(135deg,#ff0844,#ffb199)}
+.pe-tool .pe-filter-btn[data-filter="warm"] .pe-sw {background:linear-gradient(135deg,#f83600,#f9d423)}
+.pe-tool .pe-filter-btn[data-filter="cool"] .pe-sw {background:linear-gradient(135deg,#2193b0,#6dd5ed)}
+.pe-tool .pe-filter-btn[data-filter="bw"] .pe-sw {background:linear-gradient(135deg,#000,#fff)}
+.pe-tool .pe-slider-row {margin-bottom:13px}
+.pe-tool .pe-slider-row:last-child {margin-bottom:0}
+.pe-tool .pe-slider-row .pe-s-head {display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.pe-tool .pe-slider-row .pe-s-head output {font-family:"JetBrains Mono",monospace;color:var(--text)}
+.pe-tool .pe-slider-row input[type="range"] {width:100%;accent-color:var(--accent);height:28px;min-height:28px;cursor:pointer}
+.pe-tool .pe-seg-row {display:flex;gap:6px;flex-wrap:wrap}
+.pe-tool .pe-seg-btn {flex:1;min-width:56px;padding:9px 6px;border:1.5px solid var(--border);background:var(--surface);border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;color:var(--text-2);font-family:inherit;min-height:40px}
+.pe-tool .pe-seg-btn:hover {border-color:var(--accent);color:var(--accent)}
+.pe-tool .pe-seg-btn.pe-active {border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.pe-tool .pe-seg-btn.pe-wide {flex:1 1 46%}
+.pe-tool .pe-ctl-note {font-size:12.5px;color:var(--muted);margin-top:8px}
+.pe-tool .pe-ctl-note b {color:var(--text-2)}
+.pe-tool .pe-dim-row {display:flex;align-items:flex-end;gap:8px}
+.pe-tool .pe-dim-field {flex:1}
+.pe-tool .pe-dim-field label {display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.pe-tool .pe-dim-field input {width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600}
+.pe-tool .pe-dim-field input:focus {border-color:var(--accent);outline:none}
+.pe-tool .pe-lock-btn {width:42px;height:44px;flex:none;border-radius:10px;border:1.5px solid var(--border-strong);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--muted);font-size:16px}
+.pe-tool .pe-lock-btn.pe-locked {background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.pe-tool .pe-text-input {width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);font-size:15px;font-weight:600;font-family:inherit}
+.pe-tool .pe-text-input:focus {border-color:var(--accent);outline:none}
+.pe-tool .pe-fmt-field input[type="color"] {width:100%;height:44px;padding:4px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface);cursor:pointer}
+.pe-tool .pe-fmt-row {display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.pe-tool .pe-fmt-field {flex:1;min-width:110px}
+.pe-tool .pe-fmt-field label {display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.pe-tool .pe-fmt-field select {width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);font-size:14px;font-weight:600;font-family:inherit}
+.pe-tool .pe-btn-primary {display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--accent);color:#fff;font-weight:700;font-size:15.5px;border:0;border-radius:11px;padding:14px 20px;cursor:pointer;min-height:50px;box-shadow:0 8px 20px -8px rgba(232,93,12,.6);font-family:inherit}
+.pe-tool .pe-btn-primary:hover {background:var(--accent-hover)}
+.pe-tool .pe-btn-primary:disabled {opacity:.6;cursor:wait}
+.pe-tool .pe-dl-note {font-size:12.5px;color:var(--muted);text-align:center;margin-top:9px}
+.pe-tool .pe-orig-dl {display:none;margin-top:9px;text-align:center}
+.pe-tool .pe-orig-dl.pe-on {display:block}
+.pe-tool .pe-orig-dl button {background:none;border:0;color:var(--accent);font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;text-decoration:underline;padding:4px}
+    </style>
+    <style>article.post{display:block} .reader{display:block} .post-card{pointer-events:auto}
+      /* ---------- mobile hamburger menu ---------- */
+      .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+      .nav-burger { display: none; }
+      @media (max-width: 720px) {
+        .site-header { flex-wrap: wrap; position: relative; }
+        .nav-burger {
+          display: inline-flex; align-items: center; justify-content: center; flex: none;
+          margin-left: auto; width: 42px; height: 42px; border-radius: 12px;
+          border: 1px solid var(--line); background: var(--surface-2);
+          color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .site-nav { display: none; }
+        .nav-toggle:checked ~ .site-nav {
+          display: flex; flex-direction: column; align-items: stretch;
+          flex: 0 0 100%; gap: 4px; padding: 12px 0 6px;
+        }
+        .nav-toggle:checked ~ .site-nav a { display: block; }
+        .site-nav details.nav-drop { width: 100%; }
+        .site-nav details.nav-drop .drop-menu {
+          position: static; min-width: 0; box-shadow: none; border: 0;
+          padding: 2px 0 2px 12px; background: transparent;
+        }
+        .header-tool { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+<header class="site-header">
+        <a class="brand" href="/" aria-label="FreeToolBox — home">
+          <img class="brand-mark" src="/assets/logo.svg" alt="" width="46" height="46" />
+          <span>
+            <span class="brand-name">FreeTool<span class="box">Box</span></span>
+          </span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu">☰</label>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/#blog" class="nav-blog">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <span class="header-tool">Tool 05 — <b>Photo Editor</b></span>
+        </nav>
+      </header>
+      <section class="info" aria-label="Guide">
+        <div class="reader show">
+
+            <p class="crumbs"><a href="/#blog">Blog</a><span class="sep">/</span>pfp-cropper</p>
+            <p class="a-meta">Ideas &amp; tips · 5 min read · Published 5 Dec 2026 · Updated 5 Dec 2026</p>
+            <h1 class="a-title">PFP Cropper Online Free — Perfect Square Profile Picture, No Signup</h1>
+            <span class="a-url">freetoolbox.tech/pfp-cropper/</span>
+            <p class="a-lede">A profile picture is tiny. On most apps it shows as a small circle next to your name, and a photo that looked fine in your gallery can turn into a cut off face or a blurry dot. The fix is simple: crop it square first, keep the face in the middle, and upload one sharp file that works everywhere.</p>
+            <h2 class="pe-head">Try the photo editor</h2>
+            <p class="pe-intro">Edit any photo right here — filters, brightness, crop, text, resize and download.</p>
+            <div class="pe-tool" id="pe-tool" aria-label="Photo editor tool">
+
+                <!-- Upload state -->
+                <div class="pe-dropzone" id="pe-dropzone" role="button" tabindex="0" aria-label="Upload a photo to edit">
+                  <div class="pe-dz-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="9" cy="8" r="1.6"/></svg>
+                  </div>
+                  <h2>Drop your photo here</h2>
+                  <p>Drag and drop a JPG, PNG or WebP file, click to browse, or paste one straight from your clipboard.</p>
+                  <button type="button" class="pe-dz-btn" id="pe-browseBtn">Choose a photo</button>
+                  <div class="pe-dz-formats">JPG, PNG or WebP · up to 25 MB · edited on your device</div>
+                  <div class="pe-dz-error" id="pe-dzError" role="alert"></div>
+                  <input type="file" id="pe-fileInput" accept="image/jpeg,image/png,image/webp" hidden />
+                </div>
+
+                <!-- Editor state -->
+                <div class="pe-editor" id="pe-editor">
+                  <div class="pe-filebar">
+                    <span class="pe-fname" id="pe-fileName">photo</span>
+                    <span class="pe-fmeta" id="pe-fileMeta"></span>
+                    <span class="pe-spacer"></span>
+                    <button type="button" class="pe-btn-ghost" id="pe-newPhotoBtn">New photo</button>
+                    <button type="button" class="pe-btn-ghost" id="pe-resetBtn">Reset edits</button>
+                  </div>
+
+                  <div class="pe-editor-grid">
+                    <div class="pe-preview-pane">
+                      <div class="pe-preview-stage">
+                        <div class="pe-preview-frame">
+                          <canvas id="pe-previewCanvas" aria-label="Photo preview"></canvas>
+                          <span class="pe-dim-badge" id="pe-dimBadge"></span>
+                        </div>
+                      </div>
+                      <div class="pe-compare-row">
+                        <div class="pe-box"><div class="pe-lbl">Original size</div><div class="pe-val" id="pe-origSizeVal">—</div></div>
+                        <div class="pe-box"><div class="pe-lbl">Edited size</div><div class="pe-val" id="pe-editSizeVal">—</div></div>
+                        <button type="button" class="pe-btn-ghost pe-hold-btn" id="pe-holdOriginalBtn">Hold to see original</button>
+                      </div>
+                      <div class="pe-save-badge" id="pe-saveBadge"></div>
+                    </div>
+
+                    <div class="pe-controls">
+                      <div class="pe-ctl-group">
+                        <h3>Filters</h3>
+                        <div class="pe-filter-grid" id="pe-filterGrid">
+                          <button type="button" class="pe-filter-btn pe-active" data-filter="original"><span class="pe-sw"></span><span class="pe-fn">Original</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="grayscale"><span class="pe-sw"></span><span class="pe-fn">Grayscale</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="sepia"><span class="pe-sw"></span><span class="pe-fn">Sepia</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="vivid"><span class="pe-sw"></span><span class="pe-fn">Vivid</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="warm"><span class="pe-sw"></span><span class="pe-fn">Warm</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="cool"><span class="pe-sw"></span><span class="pe-fn">Cool</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="bw"><span class="pe-sw"></span><span class="pe-fn">Black and white</span></button>
+                          <button type="button" class="pe-filter-btn" data-filter="enhance"><span class="pe-sw"></span><span class="pe-fn">Auto enhance</span></button>
+                        </div>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Adjust <span class="pe-right"><button type="button" id="pe-resetAdjustBtn">Reset</button></span></h3>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slBrightness">Brightness</label><output id="pe-outBrightness">100%</output></div><input type="range" id="pe-slBrightness" min="50" max="150" value="100" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slContrast">Contrast</label><output id="pe-outContrast">100%</output></div><input type="range" id="pe-slContrast" min="50" max="150" value="100" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slSaturation">Colour</label><output id="pe-outSaturation">100%</output></div><input type="range" id="pe-slSaturation" min="0" max="200" value="100" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slWarmth">Warmth</label><output id="pe-outWarmth">0</output></div><input type="range" id="pe-slWarmth" min="-50" max="50" value="0" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slSharpness">Sharpness</label><output id="pe-outSharpness">0%</output></div><input type="range" id="pe-slSharpness" min="0" max="100" value="0" /></div>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Crop and rotate</h3>
+                        <div class="pe-seg-row" id="pe-cropRow">
+                          <button type="button" class="pe-seg-btn pe-active" data-crop="free">Free</button>
+                          <button type="button" class="pe-seg-btn" data-crop="1">Square</button>
+                          <button type="button" class="pe-seg-btn" data-crop="1.3333">4 to 3</button>
+                          <button type="button" class="pe-seg-btn" data-crop="1.7778">16 to 9</button>
+                          <button type="button" class="pe-seg-btn" data-crop="1.5">3 to 2</button>
+                        </div>
+                        <p class="pe-ctl-note">Crop is centred on your photo. Pick a shape, then fine-tune the size below.</p>
+                        <div class="pe-seg-row" style="margin-top:10px">
+                          <button type="button" class="pe-seg-btn pe-wide" id="pe-rotateLeftBtn">Rotate left</button>
+                          <button type="button" class="pe-seg-btn pe-wide" id="pe-rotateRightBtn">Rotate right</button>
+                          <button type="button" class="pe-seg-btn pe-wide" id="pe-flipHBtn">Flip sideways</button>
+                          <button type="button" class="pe-seg-btn pe-wide" id="pe-flipVBtn">Flip up and down</button>
+                        </div>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Add text <span class="pe-right"><button type="button" id="pe-removeTextBtn">Remove</button></span></h3>
+                        <div style="margin-bottom:10px"><input type="text" class="pe-text-input" id="pe-textInput" maxlength="120" placeholder="Type your text" autocomplete="off" /></div>
+                        <div class="pe-slider-row"><div class="pe-s-head"><label for="pe-slTextSize">Text size</label><output id="pe-outTextSize">6%</output></div><input type="range" id="pe-slTextSize" min="2" max="15" value="6" /></div>
+                        <div class="pe-fmt-row">
+                          <div class="pe-fmt-field"><label for="pe-textColor">Text colour</label><input type="color" id="pe-textColor" value="#ffffff" /></div>
+                        </div>
+                        <div class="pe-seg-row" style="margin-top:10px" id="pe-textPosRow">
+                          <button type="button" class="pe-seg-btn" data-pos="top">Top</button>
+                          <button type="button" class="pe-seg-btn pe-active" data-pos="centre">Centre</button>
+                          <button type="button" class="pe-seg-btn" data-pos="bottom">Bottom</button>
+                        </div>
+                        <p class="pe-ctl-note">Click on the photo to place the text, or drag it to move it.</p>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Resize</h3>
+                        <div class="pe-dim-row">
+                          <div class="pe-dim-field"><label for="pe-outWidth">Width (px)</label><input type="number" id="pe-outWidth" min="16" max="8000" /></div>
+                          <div class="pe-dim-field"><label for="pe-outHeight">Height (px)</label><input type="number" id="pe-outHeight" min="16" max="8000" /></div>
+                          <button type="button" class="pe-lock-btn pe-locked" id="pe-lockBtn" aria-label="Lock aspect ratio" title="Lock aspect ratio">🔒</button>
+                        </div>
+                        <div class="pe-seg-row" style="margin-top:10px" id="pe-pctRow">
+                          <button type="button" class="pe-seg-btn" data-pct="25">25%</button>
+                          <button type="button" class="pe-seg-btn" data-pct="50">50%</button>
+                          <button type="button" class="pe-seg-btn" data-pct="75">75%</button>
+                          <button type="button" class="pe-seg-btn pe-active" data-pct="100">100%</button>
+                        </div>
+                        <p class="pe-ctl-note">Resize keeps the edited photo sharp. <b id="pe-resizeNote">Full size</b></p>
+                      </div>
+
+                      <div class="pe-ctl-group">
+                        <h3>Download</h3>
+                        <div class="pe-fmt-row">
+                          <div class="pe-fmt-field"><label for="pe-fmtSelect">Format</label>
+                            <select id="pe-fmtSelect"><option value="png">PNG</option><option value="jpeg" selected>JPG</option><option value="webp">WebP</option></select>
+                          </div>
+                          <div class="pe-fmt-field" id="pe-qualityField"><label for="pe-qualityRange">Quality</label>
+                            <select id="pe-qualityRange"><option value="0.92" selected>High (92%)</option><option value="0.8">Medium (80%)</option><option value="0.65">Smaller file (65%)</option></select>
+                          </div>
+                        </div>
+                        <div style="margin-top:14px">
+                          <button type="button" class="pe-btn-primary" id="pe-downloadBtn">Download edited photo</button>
+                          <p class="pe-dl-note" id="pe-dlNote">JPG does not keep transparency. Pick PNG if your photo has a transparent background.</p>
+                          <div class="pe-orig-dl" id="pe-origDl"><button type="button" id="pe-downloadOrigBtn">Download the original instead — it is smaller</button></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <figure class="a-hero">
+              <img src="/assets/blog-profile.jpg" alt="A smiling woman with wavy brown hair on a bright orange background, a square profile photo crop" loading="lazy" />
+              <figcaption>A clear face in the middle of the square stays readable when the app cuts it to a circle.</figcaption>
+            </figure>
+            <nav class="toc" aria-label="Table of contents">
+              <h2>Table of contents</h2>
+                                          <ol>
+                <li><a href="#pe-tool">Try the photo editor</a></li>
+                <li><a href="#pfp-why">Why a profile picture needs a square crop</a></li>
+                <li><a href="#pfp-sizes">What size should a profile picture be</a></li>
+                <li><a href="#pfp-steps">How to crop a profile picture in 3 steps</a></li>
+                <li><a href="#pfp-background">If your photo has a messy background</a></li>
+                <li><a href="#pfp-tips">Tips for a profile picture people recognise</a></li>
+                <li><a href="#pfp-mistakes">Common mistakes</a></li>
+                <li><a href="#pfp-faq">Questions</a></li>
+              </ol>
+            </nav>
+            <div class="a-body">
+              <p>Crop a profile picture free in your browser with the <a href="#pe-tool">Photo Editor</a> on FreeToolBox. No account, no watermark, and your photo never leaves your device.</p>
+              <h2 id="pfp-why">Why a profile picture needs a square crop</h2>
+              <p>Every big app shows your profile picture as a circle, not a square. Instagram, WhatsApp, Facebook, X, LinkedIn, TikTok and YouTube all cut the corners off the square you upload. If your face sits near an edge, or if text sits in a corner, the circle cut eats it.</p>
+              <p>A square crop solves the shape problem, but only if the face is centred. Crop square, put the face in the middle with space above the head and below the chin, and the circle cut takes corners you do not need. Crop a wide photo without thinking and the circle can take half a face instead.</p>
+              <p>One more thing to know before you start: the tool here crops a square, it does not draw the circle for you. Picture the circle inside the square while you crop, keep eyes and chin well inside it, and what you upload will look right on every app.</p>
+              <h2 id="pfp-sizes">What size should a profile picture be</h2>
+              <table class="a-table">
+                <tr><th>App</th><th>What it shows</th><th>Upload this</th></tr>
+                <tr><td><strong>Instagram</strong></td><td>Circle, about 320 pixels</td><td>1080 by 1080</td></tr>
+                <tr><td><strong>WhatsApp</strong></td><td>Circle, about 640 pixels</td><td>1080 by 1080</td></tr>
+                <tr><td><strong>Facebook</strong></td><td>Circle, about 170 pixels on a computer</td><td>1080 by 1080</td></tr>
+                <tr><td><strong>X</strong></td><td>Circle, about 400 pixels</td><td>1080 by 1080</td></tr>
+                <tr><td><strong>LinkedIn</strong></td><td>Circle, about 400 pixels</td><td>1080 by 1080</td></tr>
+                <tr><td><strong>TikTok</strong></td><td>Circle, about 200 pixels</td><td>1080 by 1080</td></tr>
+                <tr><td><strong>YouTube</strong></td><td>Circle, about 800 pixels</td><td>1080 by 1080</td></tr>
+              </table>
+              <p>One square file at 1080 by 1080 pixels covers all of them. Every app scales it down cleanly, and it is sharp enough for the largest display on the list. Do not make a separate file for each app. Make one good master, then upload the same file everywhere.</p>
+              <p>Only X and LinkedIn publish an official upload size, 400 by 400 pixels. The other apps publish no upload size at all, so 1080 by 1080 is the size most guides recommend, not an official number. Apps change their specs without notice, so if a pixel perfect size matters for a paid page, check that app help page first.</p>
+              <h2 id="pfp-steps">How to crop a profile picture in 3 steps</h2>
+              <ol>
+                <li><strong>Open the free Photo Editor.</strong> Open the free <a href="#pe-tool">Photo Editor</a> on FreeToolBox and drop your photo in. JPG, PNG and WebP all work, up to 25 MB, and you can paste straight from your clipboard too.</li>
+                <li><strong>Crop square and centre the face.</strong> Go to the Crop and rotate section and pick Square. Move the frame until the face sits in the middle, with space above the head and below the chin. Then set the size to 1080 by 1080 pixels in the Resize section, so the file is crisp on every app.</li>
+                <li><strong>Check the size, then download.</strong> Check the live preview for the new file size, pick PNG for crisp edges or JPG for a smaller file, then download. The result is yours, watermark-free, ready to upload as your profile picture.</li>
+              </ol>
+              <p>If the photo is dark or dull, fix brightness and colour with the sliders in the same tool before you download. Crop first, polish second, so you judge the light on the final frame.</p>
+              <h2 id="pfp-background">If your photo has a messy background</h2>
+              <p>A profile picture is mostly face, so a busy background hurts more here than in a normal photo. A crowd, a bright sign or a cluttered room behind you pulls the eye away from your face at small size.</p>
+              <p>Remove it first with the free <a href="/">Background Remover</a>, then bring the clean cut out back here and crop it square. A plain white or soft coloured background keeps the focus on the face, and it looks tidy on a business profile too. If the photo is also blurry, sharpen it first in the free <a href="/image-upscaler/">Image Upscaler</a>, then crop. A crop cannot invent detail that was never there.</p>
+              <h2 id="pfp-tips">Tips for a profile picture people recognise</h2>
+              <ul>
+                <li><strong>Fill the frame with your face.</strong> A full body shot turns into a dot at 200 pixels. Shoulders up, face large, is the shape that reads at small size.</li>
+                <li><strong>Look at the camera and keep the light on your face.</strong> A photo taken against bright light leaves the face in shadow, and no crop fixes that.</li>
+                <li><strong>Use a plain background.</strong> A wall, the sky or a soft blur beats a busy street every time.</li>
+                <li><strong>Keep text out of the picture.</strong> A name or a slogan in the corner gets cut by the circle, and it is unreadable at small size anyway.</li>
+                <li><strong>Test it small before you upload.</strong> Shrink the preview down to thumbnail size and ask if you can still tell who it is in one second.</li>
+                <li><strong>Use the same photo on every app.</strong> People recognise you faster when the face is the same on Instagram, WhatsApp and LinkedIn.</li>
+              </ul>
+              <h2 id="pfp-mistakes">Common mistakes</h2>
+              <ul>
+                <li><strong>Uploading a tall photo and letting the app crop it.</strong> The app crops the middle, which can cut the top of the head or the chin. Crop it yourself, so you choose what stays.</li>
+                <li><strong>Putting the face near an edge.</strong> The circle cut takes the corners, and a face near the edge loses an ear, hair or half a smile.</li>
+                <li><strong>Cropping a tiny screenshot and expecting a sharp profile picture.</strong> A crop throws pixels away. Start from the highest resolution original you have.</li>
+                <li><strong>Saving over the original.</strong> Keep the original file. You may want a different crop later, for a banner or a wider post, and a crop cannot be undone once the original is gone.</li>
+                <li><strong>Using a group photo.</strong> At 200 pixels, nobody can tell which person is you. Crop to one face, or pick a solo photo.</li>
+              </ul>
+              <div class="a-faq">
+                <h2 id="pfp-faq">Questions</h2>
+                <details class="faq"><summary>Is this PFP cropper really free?</summary><p>Yes. No signup, no watermark, no daily limit and nothing to install. It is one of the free tools on FreeToolBox.</p></details>
+                <details class="faq"><summary>Are my photos uploaded to a server?</summary><p>No. The crop happens in your own browser, on your device. Your photo is never sent anywhere, which also means it works on private or personal photos safely.</p></details>
+                <details class="faq"><summary>What size should I upload for Instagram and WhatsApp?</summary><p>One square file at 1080 by 1080 pixels works for both, and for Facebook, X, LinkedIn, TikTok and YouTube too. Instagram shows it at about 320 pixels and WhatsApp at about 640, but both store the larger file, so the 1080 master stays sharp on every app.</p></details>
+                <details class="faq"><summary>Does the tool show a circle preview?</summary><p>No, it crops a square. Picture the circle inside the square while you crop and keep the face in the middle with space above the head and below the chin. The corners will be cut by the app, so keep nothing important in them.</p></details>
+                <details class="faq"><summary>Can I crop a profile picture from a group photo?</summary><p>Yes, if the original is high resolution. Crop square around your own face, keep it centred, and set the size to 1080 by 1080. If the face turns soft or blurry, the original was too small, so pick a solo photo instead.</p></details>
+                <details class="faq"><summary>Will cropping make a blurry photo sharp?</summary><p>No. Cropping changes the shape, it does not add detail. Start from the sharpest source photo you have, and if the photo is also blurry, sharpen it first in the Image Upscaler or the Photo Editor.</p></details>
+                <details class="faq"><summary>What file type should I download?</summary><p>PNG for crisp edges, JPG for a smaller file. Both work on every app. If the photo has a transparent background, pick PNG, because JPG does not keep transparency.</p></details>
+              </div>
+              <p>Try it now: open the free <a href="#pe-tool">Photo Editor</a> on FreeToolBox, drop in a photo, crop it square, and set it to 1080 by 1080 in one visit.</p>
+            </div>
+            <div class="a-cta"><p>Your profile picture is one minute from square.</p><a class="btn btn-accent" href="#pe-tool">Open the Photo Editor</a></div>
+            <div class="a-next"><a href="/crop-images/">Crop Images</a><a href="/youtube-thumbnail-resizer/">YouTube Thumbnail Resizer</a><a href="/photo-editor-online/">Photo Editor Online</a></div>
+          
+        </div>
+        <nav aria-label="More guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">More guides:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG Alternative: The Free Background Remover to Switch To in 2026</a><a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make Logo Transparent: Free, in Under a Minute</a><a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to Make a Transparent PNG From Any Photo</a><a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP: Which Format Do You Actually Need?</a><a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove Background From Product Photos: The Seller&#x27;s Complete Guide</a><a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove Background From Photo — Free, in Your Browser</a><a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix Rough Edges After Background Removal: 7 Causes, 7 Fixes</a><a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo Editor Online: Free Photo Editing in Your Browser</a><a href="/make-image-transparent/" style="color:var(--ink-soft)">Make Image Transparent: Free, in Your Browser</a><a href="/image-resizer-free/" style="color:var(--ink-soft)">Image Resizer Free: Resize Any Photo in Your Browser</a><a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to Fix Grainy Photos: Clean Up Noise Free in Your Browser</a><a href="/erase-background/" style="color:var(--ink-soft)">Erase Background: Remove Any Background Free in Your Browser</a><a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI Upscale Image: Enlarge Any Photo Free in Your Browser</a><a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free Photo Enhancer: Make Any Photo Look Better Free in Your Browser</a><a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent Background Maker: Make Any Photo Transparent Free in Your Browser</a><a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI Image Enhancer: Make Any Photo Sharper and Brighter Free in Your Browser</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter: Change Any Photo Format Free in Your Browser</a><a href="/ai-editor/" style="color:var(--ink-soft)">AI Editor: Edit Any Photo With AI Free in Your Browser</a><a href="/best-free-editing-software/" style="color:var(--ink-soft)">Best Free Editing Software: Edit Any Photo Free in Your Browser</a><a href="/crop-images/" style="color:var(--ink-soft)">Crop Images Online Free — No Signup, No Watermark</a><a href="/unblur-photo/" style="color:var(--ink-soft)">Unblur Photo Online Free — No Signup, No Watermark</a><a href="/youtube-thumbnail-resizer/" style="color:var(--ink-soft)">YouTube Thumbnail Resizer Online Free — No Signup, No Watermark</a><a href="/pfp-cropper/" style="color:var(--ink-soft)">PFP Cropper Online Free — Perfect Square Profile Picture, No Signup</a>
+        </nav>
+        <nav aria-label="More tools" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">More tools:</span>
+          <a href="/" style="color:var(--ink-soft)">Background Remover</a><a href="/image-compressor/" style="color:var(--ink-soft)">Image Compressor</a><a href="/image-resizer/" style="color:var(--ink-soft)">Image Resizer</a><a href="/image-upscaler/" style="color:var(--ink-soft)">Image Upscaler</a><a href="/photo-editor/" style="color:var(--ink-soft)">Photo Editor</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter</a><a href="/click-test/" style="color:var(--ink-soft)">Click Test</a>
+        </nav>
+      </section>
+<footer>
+        <div class="foot-brand">
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
+          <span class="fb-name">FreeTool<span class="box">Box</span></span>
+          <span class="fb-sub">freetoolbox.tech</span>
+        </div>
+        <nav aria-label="Blog guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">Blog:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG alternative</a>
+          <a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make logo transparent</a>
+          <a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to make a transparent PNG</a>
+          <a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP</a>
+          <a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove background from product photos</a>
+          <a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove background from photo</a>
+          <a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix rough edges after background removal</a>
+          <a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo editor online</a>
+          <a href="/make-image-transparent/" style="color:var(--ink-soft)">Make image transparent</a>
+          <a href="/image-resizer-free/" style="color:var(--ink-soft)">Image resizer free</a>
+          <a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to fix grainy photos</a>
+          <a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI upscale image</a>
+        </nav>
+        <div class="foot-row">
+          <p>Background removal runs on ONNX Runtime Web — entirely in your browser. The built-in U²-Net model and the runtime ship with this page, so processing never depends on a download; the larger open-source RMBG-1.4 model by BRIA AI is fetched in the background when your connection allows, and offered as an optional full-quality re-run.</p>
+          <span class="soon">MORE FREE TOOLS COMING — <b>QR GENERATOR</b></span>
+        </div>
+      </footer>
+    </main>
+    <script>
+
+(function(){
+  "use strict";
+
+  var MAX_FILE = 25 * 1024 * 1024;
+  var PREVIEW_MAX = 1100;
+
+  var dropzone = document.getElementById('pe-dropzone');
+  var fileInput = document.getElementById('pe-fileInput');
+  var browseBtn = document.getElementById('pe-browseBtn');
+  var dzError = document.getElementById('pe-dzError');
+  var editor = document.getElementById('pe-editor');
+  var fileNameEl = document.getElementById('pe-fileName');
+  var fileMetaEl = document.getElementById('pe-fileMeta');
+  var newPhotoBtn = document.getElementById('pe-newPhotoBtn');
+  var resetBtn = document.getElementById('pe-resetBtn');
+  var previewCanvas = document.getElementById('pe-previewCanvas');
+  var pctx = previewCanvas.getContext('2d');
+  var dimBadge = document.getElementById('pe-dimBadge');
+  var origSizeVal = document.getElementById('pe-origSizeVal');
+  var editSizeVal = document.getElementById('pe-editSizeVal');
+  var saveBadge = document.getElementById('pe-saveBadge');
+  var holdBtn = document.getElementById('pe-holdOriginalBtn');
+  var downloadBtn = document.getElementById('pe-downloadBtn');
+  var downloadOrigBtn = document.getElementById('pe-downloadOrigBtn');
+  var origDl = document.getElementById('pe-origDl');
+  var dlNote = document.getElementById('pe-dlNote');
+  var fmtSelect = document.getElementById('pe-fmtSelect');
+  var qualityField = document.getElementById('pe-qualityField');
+  var qualityRange = document.getElementById('pe-qualityRange');
+  var outWidthEl = document.getElementById('pe-outWidth');
+  var outHeightEl = document.getElementById('pe-outHeight');
+  var lockBtn = document.getElementById('pe-lockBtn');
+  var resizeNote = document.getElementById('pe-resizeNote');
+
+  var img = null;            // loaded Image
+  var file = null;           // original File
+  var objectUrl = null;
+  var adj = defaults();
+  var rotateDeg = 0;
+  var flipH = false, flipV = false;
+  var cropRatio = null;     // null = free, else width / height
+  var outScale = 100;
+  var outW = 0, outH = 0;   // explicit output size in px (honours unlocked resize)
+  var lockAspect = true;
+  var textState = { text:'', sizePct:6, color:'#ffffff', x:0.5, y:0.5 };
+  var draggingText = false;
+  var showingOriginal = false;
+  var rafPending = false;
+  var estimateTimer = null;
+
+  function defaults(){
+    return { brightness:100, contrast:100, saturation:100, warmth:0, sharpness:0, grayscale:0, sepia:0, hue:0 };
+  }
+
+  function fmtBytes(n){
+    if (n == null || isNaN(n)) return "—";
+    if (n < 1024) return n + " B";
+    if (n < 1024*1024) return (n/1024).toFixed(n < 10240 ? 1 : 0) + " KB";
+    return (n/(1024*1024)).toFixed(2) + " MB";
+  }
+
+  function showError(msg){
+    dzError.textContent = msg;
+    dzError.style.display = 'block';
+  }
+  function hideError(){ dzError.style.display = 'none'; }
+
+  /* ---------- geometry ---------- */
+
+  // Centred crop rectangle in source pixels.
+  function cropRect(){
+    var sw = img.naturalWidth, sh = img.naturalHeight;
+    if (!cropRatio) return { x:0, y:0, w:sw, h:sh };
+    var target = cropRatio, cur = sw / sh, w, h;
+    if (cur > target){ h = sh; w = Math.round(sh * target); }
+    else { w = sw; h = Math.round(sw / target); }
+    return { x:Math.round((sw - w)/2), y:Math.round((sh - h)/2), w:w, h:h };
+  }
+
+  // Dimensions after crop and rotation, before the resize scale.
+  function baseDims(){
+    var r = cropRect();
+    var w = r.w, h = r.h;
+    if (rotateDeg === 90 || rotateDeg === 270){ var t = w; w = h; h = t; }
+    return { w:w, h:h };
+  }
+
+  function outDims(){
+    return { w:Math.max(16, outW || 16), h:Math.max(16, outH || 16) };
+  }
+
+  // Reset the output size to the edited photo at full size.
+  function resetOutSize(){
+    var b = baseDims();
+    outW = b.w; outH = b.h; outScale = 100;
+    document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){
+      x.classList.toggle('pe-active', x.getAttribute('data-pct') === '100');
+    });
+  }
+
+  /* ---------- rendering ---------- */
+
+  function filterString(){
+    var sepia = adj.sepia + Math.max(0, adj.warmth) * 0.5;
+    var hue = adj.hue + (adj.warmth < 0 ? -8 : 0);
+    var sat = adj.saturation + Math.max(0, adj.warmth) * 0.4;
+    var parts = [];
+    parts.push('brightness(' + adj.brightness + '%)');
+    parts.push('contrast(' + adj.contrast + '%)');
+    parts.push('saturate(' + sat + '%)');
+    if (adj.grayscale) parts.push('grayscale(' + adj.grayscale + '%)');
+    if (sepia) parts.push('sepia(' + Math.min(100, sepia) + '%)');
+    if (hue) parts.push('hue-rotate(' + hue + 'deg)');
+    return parts.join(' ');
+  }
+
+  function drawEdited(ctx, cw, ch){
+    var r = cropRect();
+    ctx.save();
+    ctx.clearRect(0, 0, cw, ch);
+    try { ctx.filter = filterString(); } catch(e){}
+    ctx.translate(cw/2, ch/2);
+    ctx.rotate(rotateDeg * Math.PI / 180);
+    ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+    var dw = (rotateDeg === 90 || rotateDeg === 270) ? ch : cw;
+    var dh = (rotateDeg === 90 || rotateDeg === 270) ? cw : ch;
+    ctx.drawImage(img, r.x, r.y, r.w, r.h, -dw/2, -dh/2, dw, dh);
+    ctx.restore();
+    try { ctx.filter = 'none'; } catch(e){}
+    if (adj.sharpness > 0) applySharpen(ctx, cw, ch, adj.sharpness / 100);
+    if (textState.text) drawText(ctx, cw, ch);
+  }
+
+  function applySharpen(ctx, w, h, amount){
+    if (w * h > 20000000) return; // skip on very large exports, still fast enough elsewhere
+    var src = ctx.getImageData(0, 0, w, h);
+    var d = src.data, out = ctx.createImageData(w, h), o = out.data;
+    var c = 1 + 4 * amount, n = -amount;
+    var idx = function(x, y){ return (y * w + x) * 4; };
+    for (var y = 0; y < h; y++){
+      for (var x = 0; x < w; x++){
+        for (var k = 0; k < 3; k++){
+          var v = d[idx(x,y)+k] * c;
+          if (x > 0) v += d[idx(x-1,y)+k] * n;
+          if (x < w-1) v += d[idx(x+1,y)+k] * n;
+          if (y > 0) v += d[idx(x,y-1)+k] * n;
+          if (y < h-1) v += d[idx(x,y+1)+k] * n;
+          o[idx(x,y)+k] = v < 0 ? 0 : v > 255 ? 255 : v;
+        }
+        o[idx(x,y)+3] = d[idx(x,y)+3];
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+  }
+
+  // Text overlay, drawn last so it stays crisp and is included in the download.
+  // Position and size are fractions of the canvas, so they scale to any output size.
+  function drawText(ctx, cw, ch){
+    var px = Math.max(8, Math.round(ch * textState.sizePct / 100));
+    ctx.save();
+    ctx.font = '700 ' + px + 'px "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = textState.color;
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = Math.max(2, Math.round(px * 0.12));
+    ctx.shadowOffsetY = Math.max(1, Math.round(px * 0.04));
+    ctx.fillText(textState.text, textState.x * cw, textState.y * ch);
+    ctx.restore();
+  }
+
+  // Render the edited photo into a canvas sized to fit maxDim (keeping aspect).
+  // Uses the chosen output size, so the preview matches the download.
+  function renderTo(canvas, maxDim){
+    var b = outDims();
+    var scale = Math.min(1, maxDim / Math.max(b.w, b.h));
+    var cw = Math.max(1, Math.round(b.w * scale));
+    var ch = Math.max(1, Math.round(b.h * scale));
+    canvas.width = cw; canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    drawEdited(ctx, cw, ch);
+    return { w:cw, h:ch };
+  }
+
+  function renderOriginal(canvas, maxDim){
+    var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+    var cw = Math.max(1, Math.round(img.naturalWidth * scale));
+    var ch = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.width = cw; canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, cw, ch);
+  }
+
+  function renderPreview(){
+    if (!img) return;
+    if (showingOriginal) renderOriginal(previewCanvas, PREVIEW_MAX);
+    else renderTo(previewCanvas, PREVIEW_MAX);
+    var d = outDims();
+    dimBadge.textContent = d.w + " × " + d.h + " px";
+    scheduleEstimate();
+  }
+
+  function requestPreview(){
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function(){ rafPending = false; renderPreview(); });
+  }
+
+  function scheduleEstimate(){
+    if (estimateTimer) clearTimeout(estimateTimer);
+    estimateTimer = setTimeout(updateEstimate, 500);
+  }
+
+  function updateEstimate(){
+    if (!img || showingOriginal) return;
+    var c = document.createElement('canvas');
+    var d = renderTo(c, 1200);
+    var type = fmtSelect.value === 'png' ? 'image/png' : 'image/' + fmtSelect.value;
+    var q = fmtSelect.value === 'png' ? undefined : parseFloat(qualityRange.value);
+    c.toBlob(function(blob){
+      if (!blob) return;
+      editSizeVal.textContent = "~" + fmtBytes(blob.size);
+      if (file && blob.size > file.size){
+        saveBadge.textContent = "Edited file would be bigger than the original — download the original instead, or pick a lower quality.";
+        saveBadge.classList.add('pe-on'); saveBadge.classList.add('pe-neg');
+        origDl.classList.add('pe-on');
+      } else {
+        saveBadge.classList.remove('pe-on'); saveBadge.classList.remove('pe-neg');
+        origDl.classList.remove('pe-on');
+      }
+    }, type, q);
+  }
+
+  /* ---------- controls ---------- */
+
+  var sliders = [
+    { id:'pe-slBrightness', out:'pe-outBrightness', key:'brightness', fmt:function(v){ return v + '%'; } },
+    { id:'pe-slContrast', out:'pe-outContrast', key:'contrast', fmt:function(v){ return v + '%'; } },
+    { id:'pe-slSaturation', out:'pe-outSaturation', key:'saturation', fmt:function(v){ return v + '%'; } },
+    { id:'pe-slWarmth', out:'pe-outWarmth', key:'warmth', fmt:function(v){ return (v > 0 ? '+' : '') + v; } },
+    { id:'pe-slSharpness', out:'pe-outSharpness', key:'sharpness', fmt:function(v){ return v + '%'; } }
+  ];
+
+  function syncSliders(){
+    sliders.forEach(function(s){
+      var el = document.getElementById(s.id);
+      el.value = adj[s.key];
+      document.getElementById(s.out).textContent = s.fmt(adj[s.key]);
+    });
+  }
+
+  sliders.forEach(function(s){
+    var el = document.getElementById(s.id);
+    el.addEventListener('input', function(){
+      adj[s.key] = parseInt(el.value, 10);
+      document.getElementById(s.out).textContent = s.fmt(adj[s.key]);
+      clearActiveFilter();
+      requestPreview();
+    });
+  });
+
+  document.getElementById('pe-resetAdjustBtn').addEventListener('click', function(){
+    adj = defaults(); syncSliders(); clearActiveFilter(); markFilter('original'); requestPreview();
+  });
+
+  var FILTERS = {
+    original:  { brightness:100, contrast:100, saturation:100, warmth:0,  sharpness:0,  grayscale:0,   sepia:0,  hue:0 },
+    grayscale: { brightness:100, contrast:100, saturation:0,   warmth:0,  sharpness:0,  grayscale:100, sepia:0,  hue:0 },
+    sepia:     { brightness:100, contrast:100, saturation:90,  warmth:10, sharpness:0,  grayscale:0,   sepia:80, hue:0 },
+    vivid:     { brightness:102, contrast:112, saturation:160, warmth:0,  sharpness:0,  grayscale:0,   sepia:0,  hue:0 },
+    warm:      { brightness:100, contrast:100, saturation:110, warmth:30, sharpness:0,  grayscale:0,   sepia:0,  hue:0 },
+    cool:      { brightness:102, contrast:100, saturation:100, warmth:-30,sharpness:0,  grayscale:0,   sepia:0,  hue:0 },
+    bw:        { brightness:100, contrast:115, saturation:0,   warmth:0,  sharpness:0,  grayscale:100, sepia:0,  hue:0 },
+    enhance:   { brightness:104, contrast:112, saturation:112, warmth:4,  sharpness:40, grayscale:0,   sepia:0,  hue:0 }
+  };
+
+  function clearActiveFilter(){
+    document.querySelectorAll('#pe-filterGrid .pe-filter-btn').forEach(function(b){ b.classList.remove('pe-active'); });
+  }
+  function markFilter(name){
+    clearActiveFilter();
+    var b = document.querySelector('#pe-filterGrid .pe-filter-btn[data-filter="' + name + '"]');
+    if (b) b.classList.add('pe-active');
+  }
+
+  document.getElementById('pe-filterGrid').addEventListener('click', function(e){
+    var b = e.target.closest('.pe-filter-btn');
+    if (!b || !img) return;
+    if (b.classList.contains('pe-active')) return;
+    var preset = FILTERS[b.getAttribute('data-filter')];
+    if (!preset) return;
+    var base = defaults();
+    var sliderByKey = {};
+    sliders.forEach(function(s){ sliderByKey[s.key] = s; });
+    Object.keys(base).forEach(function(k){
+      if (sliderByKey[k]) {
+        var el = document.getElementById(sliderByKey[k].id);
+        var lo = parseInt(el.min, 10); if (isNaN(lo)) lo = 0;
+        var hi = parseInt(el.max, 10); if (isNaN(hi)) hi = 200;
+        adj[k] = Math.max(lo, Math.min(hi, adj[k] + (preset[k] - base[k])));
+      } else {
+        adj[k] = preset[k];
+      }
+    });
+    syncSliders(); markFilter(b.getAttribute('data-filter')); requestPreview();
+  });
+
+  /* Crop, rotate, flip */
+  document.getElementById('pe-cropRow').addEventListener('click', function(e){
+    var b = e.target.closest('.pe-seg-btn');
+    if (!b || !img) return;
+    document.querySelectorAll('#pe-cropRow .pe-seg-btn').forEach(function(x){ x.classList.remove('pe-active'); });
+    b.classList.add('pe-active');
+    cropRatio = b.getAttribute('data-crop') === 'free' ? null : parseFloat(b.getAttribute('data-crop'));
+    resetOutSize(); applyOutSize(); requestPreview();
+  });
+
+  document.getElementById('pe-rotateLeftBtn').addEventListener('click', function(){
+    rotateDeg = (rotateDeg + 270) % 360; resetOutSize(); applyOutSize(); requestPreview();
+  });
+  document.getElementById('pe-rotateRightBtn').addEventListener('click', function(){
+    rotateDeg = (rotateDeg + 90) % 360; resetOutSize(); applyOutSize(); requestPreview();
+  });
+  document.getElementById('pe-flipHBtn').addEventListener('click', function(){
+    flipH = !flipH; this.classList.toggle('pe-active', flipH); requestPreview();
+  });
+  document.getElementById('pe-flipVBtn').addEventListener('click', function(){
+    flipV = !flipV; this.classList.toggle('pe-active', flipV); requestPreview();
+  });
+
+  /* Resize */
+  function applyOutSize(){
+    var b = baseDims();
+    outWidthEl.value = outW;
+    outHeightEl.value = outH;
+    var pct = Math.round(outW / b.w * 100);
+    resizeNote.textContent = (pct === 100 && outH === b.h) ? 'Full size' : pct + '% of the edited photo';
+  }
+
+  function setScale(pct){
+    var b = baseDims();
+    outScale = pct;
+    outW = Math.max(16, Math.round(b.w * pct / 100));
+    outH = Math.max(16, Math.round(b.h * pct / 100));
+    document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){
+      x.classList.toggle('pe-active', parseInt(x.getAttribute('data-pct'), 10) === pct);
+    });
+    applyOutSize(); requestPreview();
+  }
+
+  document.getElementById('pe-pctRow').addEventListener('click', function(e){
+    var b = e.target.closest('.pe-seg-btn');
+    if (!b || !img) return;
+    setScale(parseInt(b.getAttribute('data-pct'), 10));
+  });
+
+  outWidthEl.addEventListener('change', function(){
+    var b = baseDims();
+    outW = Math.max(16, Math.min(8000, parseInt(outWidthEl.value, 10) || b.w));
+    if (lockAspect) outH = Math.max(16, Math.round(outW * b.h / b.w));
+    outScale = Math.round(outW / b.w * 100);
+    document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){ x.classList.remove('pe-active'); });
+    applyOutSize(); requestPreview();
+  });
+  outHeightEl.addEventListener('change', function(){
+    var b = baseDims();
+    outH = Math.max(16, Math.min(8000, parseInt(outHeightEl.value, 10) || b.h));
+    if (lockAspect) outW = Math.max(16, Math.round(outH * b.w / b.h));
+    outScale = Math.round(outH / b.h * 100);
+    document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){ x.classList.remove('pe-active'); });
+    applyOutSize(); requestPreview();
+  });
+
+  lockBtn.addEventListener('click', function(){
+    lockAspect = !lockAspect;
+    lockBtn.classList.toggle('pe-locked', lockAspect);
+    lockBtn.textContent = lockAspect ? '🔒' : '🔓';
+  });
+
+  /* ---------- add text ---------- */
+
+  var textInput = document.getElementById('pe-textInput');
+  var slTextSize = document.getElementById('pe-slTextSize');
+  var outTextSize = document.getElementById('pe-outTextSize');
+  var textColor = document.getElementById('pe-textColor');
+  var removeTextBtn = document.getElementById('pe-removeTextBtn');
+
+  function clearText(){
+    textState.text = ''; textState.sizePct = 6; textState.color = '#ffffff';
+    textState.x = 0.5; textState.y = 0.5;
+    textInput.value = ''; slTextSize.value = 6; outTextSize.textContent = '6%';
+    textColor.value = '#ffffff';
+    document.querySelectorAll('#pe-textPosRow .pe-seg-btn').forEach(function(x){
+      x.classList.toggle('pe-active', x.getAttribute('data-pos') === 'centre');
+    });
+    previewCanvas.style.cursor = '';
+  }
+  function syncTextCursor(){
+    previewCanvas.style.cursor = textState.text ? 'move' : '';
+  }
+
+  textInput.addEventListener('input', function(){
+    textState.text = textInput.value.trim();
+    syncTextCursor();
+    requestPreview();
+  });
+  slTextSize.addEventListener('input', function(){
+    textState.sizePct = parseInt(slTextSize.value, 10);
+    outTextSize.textContent = textState.sizePct + '%';
+    requestPreview();
+  });
+  textColor.addEventListener('input', function(){
+    textState.color = textColor.value;
+    requestPreview();
+  });
+  removeTextBtn.addEventListener('click', function(){
+    clearText(); requestPreview();
+  });
+  document.getElementById('pe-textPosRow').addEventListener('click', function(e){
+    var b = e.target.closest('.pe-seg-btn');
+    if (!b || !img) return;
+    document.querySelectorAll('#pe-textPosRow .pe-seg-btn').forEach(function(x){ x.classList.remove('pe-active'); });
+    b.classList.add('pe-active');
+    var pos = b.getAttribute('data-pos');
+    textState.y = pos === 'top' ? 0.12 : pos === 'bottom' ? 0.88 : 0.5;
+    textState.x = 0.5;
+    requestPreview();
+  });
+  function canvasTextPos(e){
+    var r = previewCanvas.getBoundingClientRect();
+    return { x:(e.clientX - r.left) / r.width, y:(e.clientY - r.top) / r.height };
+  }
+  previewCanvas.addEventListener('pointerdown', function(e){
+    if (!img || !textState.text) return;
+    var p = canvasTextPos(e);
+    textState.x = Math.min(0.98, Math.max(0.02, p.x));
+    textState.y = Math.min(0.98, Math.max(0.02, p.y));
+    draggingText = true;
+    try { previewCanvas.setPointerCapture(e.pointerId); } catch(err){}
+    requestPreview();
+  });
+  previewCanvas.addEventListener('pointermove', function(e){
+    if (!draggingText || !img) return;
+    var p = canvasTextPos(e);
+    textState.x = Math.min(0.98, Math.max(0.02, p.x));
+    textState.y = Math.min(0.98, Math.max(0.02, p.y));
+    requestPreview();
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    previewCanvas.addEventListener(ev, function(){ draggingText = false; });
+  });
+
+  /* Format */
+  fmtSelect.addEventListener('change', function(){
+    qualityField.style.display = fmtSelect.value === 'png' ? 'none' : '';
+    dlNote.textContent = fmtSelect.value === 'png'
+      ? 'PNG keeps full quality and transparency, but the file is bigger.'
+      : 'JPG does not keep transparency. Pick PNG if your photo has a transparent background.';
+    requestPreview();
+  });
+  qualityRange.addEventListener('change', requestPreview);
+
+  /* Hold to see original */
+  function holdStart(e){ if (!img) return; e.preventDefault(); showingOriginal = true; holdBtn.classList.add('pe-holding'); holdBtn.textContent = 'Showing original'; renderPreview(); }
+  function holdEnd(){ if (!img) return; showingOriginal = false; holdBtn.classList.remove('pe-holding'); holdBtn.textContent = 'Hold to see original'; renderPreview(); }
+  holdBtn.addEventListener('pointerdown', holdStart);
+  holdBtn.addEventListener('pointerup', holdEnd);
+  holdBtn.addEventListener('pointerleave', holdEnd);
+  holdBtn.addEventListener('pointercancel', holdEnd);
+
+  /* ---------- download ---------- */
+
+  function triggerDownload(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
+  }
+
+  function baseName(){
+    var n = (file && file.name ? file.name : 'photo').replace(/\.[^.]+$/, '');
+    return n.replace(/[^\w\-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'photo';
+  }
+
+  downloadBtn.addEventListener('click', function(){
+    if (!img) return;
+    downloadBtn.disabled = true;
+    downloadBtn.textContent = 'Working…';
+    var d = outDims();
+    var c = document.createElement('canvas');
+    c.width = d.w; c.height = d.h;
+    drawEdited(c.getContext('2d'), d.w, d.h);
+    var type = fmtSelect.value === 'png' ? 'image/png' : 'image/' + fmtSelect.value;
+    var q = fmtSelect.value === 'png' ? undefined : parseFloat(qualityRange.value);
+    var ext = fmtSelect.value === 'jpeg' ? 'jpg' : fmtSelect.value;
+    c.toBlob(function(blob){
+      downloadBtn.disabled = false;
+      downloadBtn.textContent = 'Download edited photo';
+      if (!blob){ showError('Download failed — try another format.'); return; }
+      if (file && blob.size > file.size){
+        saveBadge.textContent = "Edited file (" + fmtBytes(blob.size) + ") is bigger than the original (" + fmtBytes(file.size) + ") — the original is offered below instead.";
+        saveBadge.classList.add('pe-on'); saveBadge.classList.add('pe-neg');
+        origDl.classList.add('pe-on');
+      } else {
+        saveBadge.textContent = "Downloaded — " + fmtBytes(blob.size) + ", " + d.w + " × " + d.h + " px.";
+        saveBadge.classList.add('pe-on'); saveBadge.classList.remove('pe-neg');
+        origDl.classList.remove('pe-on');
+      }
+      triggerDownload(blob, baseName() + '-edited.' + ext);
+    }, type, q);
+  });
+
+  downloadOrigBtn.addEventListener('click', function(){
+    if (!file) return;
+    triggerDownload(file, file.name);
+  });
+
+  /* ---------- upload ---------- */
+
+  function loadFile(f){
+    if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)){ showError('Please add a JPG, PNG or WebP photo.'); return; }
+    if (f.size > MAX_FILE){ showError('That photo is over 25 MB. Please add a smaller one.'); return; }
+    hideError();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    file = f;
+    objectUrl = URL.createObjectURL(f);
+    var next = new Image();
+    next.onload = function(){
+      img = next;
+      adj = defaults(); rotateDeg = 0; flipH = false; flipV = false;
+      cropRatio = null; outScale = 100; lockAspect = true;
+      syncSliders(); markFilter('original');
+      document.querySelectorAll('#pe-cropRow .pe-seg-btn').forEach(function(x){
+        x.classList.toggle('pe-active', x.getAttribute('data-crop') === 'free');
+      });
+      document.querySelectorAll('#pe-pctRow .pe-seg-btn').forEach(function(x){
+        x.classList.toggle('pe-active', x.getAttribute('data-pct') === '100');
+      });
+      document.getElementById('pe-flipHBtn').classList.remove('pe-active');
+      document.getElementById('pe-flipVBtn').classList.remove('pe-active');
+      lockBtn.classList.add('pe-locked'); lockBtn.textContent = '🔒';
+      clearText();
+      fileNameEl.textContent = f.name;
+      fileMetaEl.textContent = img.naturalWidth + " × " + img.naturalHeight + " px · " + fmtBytes(f.size);
+      origSizeVal.textContent = fmtBytes(f.size);
+      editSizeVal.textContent = "—";
+      saveBadge.classList.remove('pe-on'); origDl.classList.remove('pe-on');
+      dropzone.style.display = 'none';
+      editor.classList.add('pe-on');
+      resetOutSize(); applyOutSize();
+      renderPreview();
+    };
+    next.onerror = function(){ showError('That file could not be opened as a photo.'); };
+    next.src = objectUrl;
+  }
+
+  browseBtn.addEventListener('click', function(e){ e.stopPropagation(); fileInput.click(); });
+  dropzone.addEventListener('click', function(){ fileInput.click(); });
+  dropzone.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener('change', function(){ loadFile(fileInput.files[0]); fileInput.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('pe-dragging'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('pe-dragging'); });
+  });
+  dropzone.addEventListener('drop', function(e){
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+  });
+  document.addEventListener('paste', function(e){
+    if (!e.clipboardData) return;
+    for (var i = 0; i < e.clipboardData.items.length; i++){
+      var item = e.clipboardData.items[i];
+      if (item.type && item.type.indexOf('image/') === 0){ loadFile(item.getAsFile()); return; }
+    }
+  });
+
+  newPhotoBtn.addEventListener('click', function(){
+    editor.classList.remove('pe-on');
+    dropzone.style.display = '';
+    img = null; file = null;
+    if (objectUrl){ URL.revokeObjectURL(objectUrl); objectUrl = null; }
+  });
+
+  resetBtn.addEventListener('click', function(){
+    if (!img) return;
+    adj = defaults(); rotateDeg = 0; flipH = false; flipV = false; cropRatio = null; outScale = 100;
+    syncSliders(); markFilter('original');
+    document.querySelectorAll('#pe-cropRow .pe-seg-btn').forEach(function(x){
+      x.classList.toggle('pe-active', x.getAttribute('data-crop') === 'free');
+    });
+    document.getElementById('pe-flipHBtn').classList.remove('pe-active');
+    document.getElementById('pe-flipVBtn').classList.remove('pe-active');
+    clearText();
+    resetOutSize(); applyOutSize(); requestPreview();
+  });
+
+  syncSliders();
+})();
+
+    </script>
+  </body>
+</html>
