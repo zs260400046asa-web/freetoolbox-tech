@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Zakat Calculator Online Free — 2.5% Zakat in PKR | FreeToolBox</title>
+    <meta name="description" content="Free Zakat calculator. Add your cash, gold, silver and business stock, subtract your debts, and get your 2.5% Zakat in PKR with the gold and silver nisab from today's rates. No signup." />
+    <meta name="keywords" content="zakat calculator, zakat calculator pakistan, zakat nisab, zakat on gold, zakat on cash" />
+    <link rel="canonical" href="https://freetoolbox.tech/zakat-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeToolBox" />
+    <meta property="og:title" content="Zakat Calculator Online Free — 2.5% Zakat in PKR | FreeToolBox" />
+    <meta property="og:description" content="Free Zakat calculator. Add your cash, gold, silver and business stock, subtract your debts, and get your 2.5% Zakat in PKR with the gold and silver nisab from today's rates. No signup." />
+    <meta property="og:url" content="https://freetoolbox.tech/zakat-calculator/" />
+    <meta property="og:image" content="https://freetoolbox.tech/assets/freetoolbox-screenshot.png" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Zakat Calculator",
+  "url": "https://freetoolbox.tech/zakat-calculator/",
+  "description": "A free Zakat calculator that works out 2.5% Zakat in PKR from cash, gold, silver and business stock, minus debts, using the gold and silver nisab. Runs in your browser with no signup and no download.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "FreeToolBox",
+    "url": "https://freetoolbox.tech"
+  }
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-2: #efede7;
+        --ink: #17140f;
+        --ink-soft: #45403a;
+        --muted: #7a7468;
+        --line: #ddd9cf;
+        --accent: #ff4b1f;
+        --accent-deep: #d93a12;
+        --accent-soft: #ffe9e2;
+        --ok: #1d7a4f;
+        --shadow: 0 18px 44px rgba(23, 20, 15, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1d1b18;
+          --surface-2: #262320;
+          --ink: #f3f0e9;
+          --ink-soft: #cfc9bd;
+          --muted: #9a937f;
+          --line: #35312b;
+          --accent: #ff5a2a;
+          --accent-deep: #ff6c40;
+          --accent-soft: #3a211a;
+          --ok: #4cc084;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- brand header ---------- */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 0 2px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 46px; height: 46px; flex: none; display: block; border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(255, 75, 31, 0.30);
+      }
+      .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+      .brand-name .box { color: var(--accent-deep); }
+      .header-tool {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        background: var(--surface); white-space: nowrap;
+      }
+      .header-tool b { color: var(--accent-deep); font-weight: 600; }
+      @media (max-width: 560px) {
+        .header-tool { display: none; }
+        .brand-mark { width: 40px; height: 40px; }
+        .brand-name { font-size: 19px; }
+      }
+
+      /* ---------- header nav ---------- */
+      .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-nav a {
+        font-size: 14px; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+        padding: 8px 12px; border-radius: 999px;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .site-nav a.nav-blog { background: var(--ink); color: var(--bg); }
+      .site-nav a.nav-blog:hover { background: var(--accent); color: #fff; }
+      @media (max-width: 700px) { .site-nav a:not(.nav-blog) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        background: var(--surface);
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+      h1 {
+        font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 900;
+        letter-spacing: -0.025em; margin: 20px 0 14px; max-width: 12.5em;
+      }
+      h1 .hl {
+        background-image: linear-gradient(var(--accent), var(--accent));
+        background-repeat: no-repeat; background-size: 100% 0.14em;
+        background-position: 0 96%; padding-bottom: 0.04em;
+      }
+      .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 56ch; margin: 0; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(255, 75, 31, 0.32); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+
+      /* ---------- zakat calculator tool ---------- */
+      .tool { padding: 26px 0 10px; }
+      .zk-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px;
+      }
+      .zk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .zk-col h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+      .zk-col .zk-sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
+      .zk-field { margin-bottom: 14px; }
+      .zk-field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+      .zk-field label .unit { color: var(--muted); font-weight: 600; }
+      .zk-field .hint { font-size: 12.5px; color: var(--muted); margin: 5px 0 0; }
+      .zk-input {
+        width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .zk-input:focus { border-color: var(--accent); background: var(--surface); }
+      .zk-rate-note { font-size: 13px; color: var(--ink-soft); margin: 4px 0 0; line-height: 1.5; }
+      .zk-rate-note b { color: var(--ink); }
+      .zk-nisab {
+        margin-top: 18px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface-2); padding: 14px 16px;
+      }
+      .zk-nisab h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+      .zk-nisab .row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 3px 0; }
+      .zk-nisab .row b { font-weight: 800; }
+      .zk-nisab .row.used b { color: var(--accent-deep); }
+      .zk-result { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 22px; text-align: center; }
+      .zk-verdict { font-size: clamp(28px, 5vw, 40px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+      .zk-verdict small { font-size: 18px; font-weight: 800; color: var(--muted); letter-spacing: 0; }
+      .zk-verdict.due { color: var(--ok); }
+      .zk-verdict.notdue { color: var(--ink); }
+      .zk-verdict-sub { color: var(--ink-soft); margin: 10px auto 0; max-width: 56ch; font-size: 15px; }
+      .zk-breakdown { margin: 20px auto 0; max-width: 560px; text-align: left; }
+      .zk-breakdown .row {
+        display: flex; justify-content: space-between; gap: 12px;
+        padding: 8px 2px; border-bottom: 1px solid var(--line); font-size: 15px;
+      }
+      .zk-breakdown .row .k { color: var(--ink-soft); }
+      .zk-breakdown .row .v { font-weight: 700; white-space: nowrap; }
+      .zk-breakdown .row.total { font-weight: 800; border-bottom-width: 2px; }
+      .zk-breakdown .row.total .k { color: var(--ink); }
+      .zk-breakdown .row.zakat { font-weight: 900; border-bottom: 0; }
+      .zk-breakdown .row.zakat .k { color: var(--ink); }
+      .zk-breakdown .row.zakat .v { color: var(--accent-deep); }
+      .zk-actions { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .zk-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+      .zk-warn { display: none; margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--accent-deep); }
+      .zk-warn.show { display: block; }
+
+      /* ---------- info sections ---------- */
+      section.info { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n {
+        font-size: 40px; font-weight: 900; line-height: 1; color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .card p, .card li { color: var(--ink-soft); font-size: 15px; }
+      .card p { margin: 0 0 10px; }
+      .card ul { margin: 0; padding-left: 20px; }
+      .card li { margin-bottom: 7px; }
+      .card li::marker { color: var(--accent); }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; margin-bottom: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { color: var(--ink-soft); margin: 10px 0 2px; font-size: 15px; }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .foot-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .foot-brand .fb-name { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+      .foot-brand .fb-name .box { color: var(--accent-deep); }
+      .foot-brand .fb-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+      .foot-row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+      .foot-row p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+      .soon { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
+      .soon b { color: var(--accent-deep); }
+
+      @media (max-width: 860px) {
+        .steps, .two-col, .zk-grid { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      /* ---------- mobile hamburger menu ---------- */
+      .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+      .nav-burger { display: none; }
+      @media (max-width: 720px) {
+        .site-header { flex-wrap: wrap; position: relative; }
+        .nav-burger {
+          display: inline-flex; align-items: center; justify-content: center; flex: none;
+          margin-left: auto; width: 42px; height: 42px; border-radius: 12px;
+          border: 1px solid var(--line); background: var(--surface-2);
+          color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .site-nav { display: none; }
+        .nav-toggle:checked ~ .site-nav {
+          display: flex; flex-direction: column; align-items: stretch;
+          flex: 0 0 100%; gap: 4px; padding: 12px 0 6px;
+        }
+        .nav-toggle:checked ~ .site-nav a { display: block; }
+        .site-nav details.nav-drop { width: 100%; }
+        .site-nav details.nav-drop .drop-menu {
+          position: static; min-width: 0; box-shadow: none; border: 0;
+          padding: 2px 0 2px 12px; background: transparent;
+        }
+        .header-tool { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="FreeToolBox — home">
+          <img class="brand-mark" src="/assets/logo.svg" alt="" width="46" height="46" />
+          <span>
+            <span class="brand-name">FreeTool<span class="box">Box</span></span>
+          </span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu">☰</label>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/blog/" class="nav-blog">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <span class="header-tool">Tool 08 — <b>Zakat Calculator</b></span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="kicker"><span class="dot"></span> Free · No sign-up · Runs in your browser</span>
+        <h1>Zakat Calculator: Work Out Your <span class="hl">2.5%</span> in PKR</h1>
+        <p class="sub">Add your cash, gold, silver and business stock, subtract what you owe, and get your <strong>Zakat in rupees</strong>. The gold and silver nisab is worked out from today's rates, and nothing you type ever leaves your device.</p>
+      </section>
+
+      <section class="tool" aria-label="Zakat calculator tool">
+        <div class="zk-panel" id="zakat-calculator-tool">
+          <div class="zk-grid">
+            <div class="zk-col">
+              <h2>Your wealth</h2>
+              <p class="zk-sub">Enter what you own on your Zakat date. Leave anything you do not have at zero.</p>
+              <div class="zk-field">
+                <label for="zkCashHand">Cash in hand <span class="unit">(PKR)</span></label>
+                <input class="zk-input" id="zkCashHand" type="number" inputmode="decimal" min="0" step="any" value="0" />
+              </div>
+              <div class="zk-field">
+                <label for="zkCashBank">Cash in the bank <span class="unit">(PKR)</span></label>
+                <input class="zk-input" id="zkCashBank" type="number" inputmode="decimal" min="0" step="any" value="0" />
+              </div>
+              <div class="zk-field">
+                <label for="zkGoldG">Gold <span class="unit">(grams)</span></label>
+                <input class="zk-input" id="zkGoldG" type="number" inputmode="decimal" min="0" step="any" value="0" />
+                <p class="hint">1 tola = 11.66 grams. Enter all your gold, including jewellery.</p>
+              </div>
+              <div class="zk-field">
+                <label for="zkSilverG">Silver <span class="unit">(grams)</span></label>
+                <input class="zk-input" id="zkSilverG" type="number" inputmode="decimal" min="0" step="any" value="0" />
+                <p class="hint">1 tola = 11.66 grams.</p>
+              </div>
+              <div class="zk-field">
+                <label for="zkStock">Business stock and goods for trade <span class="unit">(PKR)</span></label>
+                <input class="zk-input" id="zkStock" type="number" inputmode="decimal" min="0" step="any" value="0" />
+              </div>
+              <div class="zk-field">
+                <label for="zkRecv">Money people owe you <span class="unit">(PKR)</span></label>
+                <input class="zk-input" id="zkRecv" type="number" inputmode="decimal" min="0" step="any" value="0" />
+              </div>
+              <div class="zk-field">
+                <label for="zkDebts">Debts you owe <span class="unit">(PKR)</span></label>
+                <input class="zk-input" id="zkDebts" type="number" inputmode="decimal" min="0" step="any" value="0" />
+                <p class="hint">Loans and bills due now. These are subtracted from your wealth.</p>
+              </div>
+            </div>
+            <div class="zk-col">
+              <h2>Today's rates</h2>
+              <p class="zk-sub">The nisab is worked out from these rates. Change them if your local rate is different.</p>
+              <div class="zk-field">
+                <label for="zkGoldRate">Gold price per gram <span class="unit">(PKR)</span></label>
+                <input class="zk-input" id="zkGoldRate" type="number" inputmode="decimal" min="0" step="any" value="33690" />
+              </div>
+              <div class="zk-field">
+                <label for="zkSilverRate">Silver price per gram <span class="unit">(PKR)</span></label>
+                <input class="zk-input" id="zkSilverRate" type="number" inputmode="decimal" min="0" step="any" value="411.30" />
+              </div>
+              <p class="zk-rate-note"><b>Rates as of 6 Dec 2026.</b> Gold PKR 33,690 per gram and silver PKR 411.30 per gram, from world spot prices converted to PKR (gold: goldup2date.com; silver: meltvalue.com). Shop rates can be a little higher, and rates change daily, so check your local rate before you rely on the result.</p>
+              <div class="zk-nisab" aria-label="Nisab today">
+                <h3>Nisab today</h3>
+                <div class="row"><span>Gold nisab (87.48 g)</span><b id="zkGoldNisab">—</b></div>
+                <div class="row used"><span>Silver nisab (612.36 g) — used</span><b id="zkSilverNisab">—</b></div>
+                <div class="row"><span>Nisab used</span><b id="zkNisabUsed">—</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zk-result" aria-live="polite">
+            <p class="zk-verdict notdue" id="zkVerdict">Enter your wealth to work out your Zakat</p>
+            <p class="zk-verdict-sub" id="zkVerdictSub">Zakat is 2.5% of your net zakatable wealth, due when it reaches the nisab.</p>
+            <div class="zk-breakdown" id="zkBreakdown"></div>
+            <p class="zk-warn" id="zkWarn">Enter gold and silver rates above zero to work out the nisab.</p>
+            <div class="zk-actions">
+              <button class="btn btn-ghost" id="zkReset" type="button">Start over</button>
+            </div>
+            <p class="zk-note">This calculator is a guide, not a fatwa. Zakat rules vary by school of thought, so check with a scholar for complex cases. Everything runs on this page, on your device. Nothing is uploaded or stored.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="zk-how-h">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="zk-how-h">How to use the Zakat calculator</h2></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Enter your wealth</h3><p>Add your cash in hand and in the bank, your gold and silver in grams, your business stock, and money people owe you. Then subtract the debts you owe.</p></div>
+          <div class="step"><div class="n">2</div><h3>Check today's rates</h3><p>Gold and silver rates are prefilled from 6 Dec 2026. If your local shop rate is different, change the two rate fields and the nisab updates at once.</p></div>
+          <div class="step"><div class="n">3</div><h3>Read your result</h3><p>If your net wealth reaches the nisab, your Zakat is 2.5% of it. If it does not, the calculator tells you how far below the nisab you are.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="zk-know-h">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="zk-know-h">Good to know</h2></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>What counts as zakatable wealth</h3>
+            <p>Cash in hand and in the bank, gold and silver, goods bought to sell, and money people owe you. Your home, car, clothes and furniture do not count, because they are for personal use.</p>
+            <p>Debts you owe are subtracted first. Zakat is worked out on what is left.</p>
+          </div>
+          <div class="card">
+            <h3>Nisab, in plain words</h3>
+            <p>Nisab is the minimum wealth that makes Zakat due: 87.48 grams of gold or 612.36 grams of silver, the Hanafi standard. This calculator uses the lower of the two values, the silver nisab, and shows both, so you can compare with the gold figure if you follow it.</p>
+          </div>
+          <div class="card">
+            <h3>Hawl and 2.5%</h3>
+            <p>Zakat is 2.5% of your net zakatable wealth, paid once a year after the wealth has been held for a full lunar year, called hawl. Pick one date each year and work it out on that date.</p>
+          </div>
+          <div class="card">
+            <h3>Rates change daily</h3>
+            <p>Gold and silver prices move every day. The rates here are from 6 Dec 2026. Update the two rate fields with your local rate for an exact result on the day you pay.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info" id="faq" aria-labelledby="zk-faq-h">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="zk-faq-h">Zakat calculator FAQ</h2></div>
+        <details class="faq">
+          <summary>Is Zakat due on the gold jewellery I wear?</summary>
+          <p>In the Hanafi school, yes: all gold and silver counts, worn or not, once your total wealth reaches nisab. Some other scholars do not count jewellery worn daily. This calculator counts the gold you enter, so if you follow the other view, leave worn jewellery out.</p>
+        </details>
+        <details class="faq">
+          <summary>Do I pay Zakat on my house or car?</summary>
+          <p>No. Your home, car, clothes and furniture are for personal use and are not zakatable. Only cash, gold, silver, trade goods and money owed to you count.</p>
+        </details>
+        <details class="faq">
+          <summary>What if my wealth is exactly at the nisab?</summary>
+          <p>Zakat is due. Reaching the nisab is enough; you do not need to be above it.</p>
+        </details>
+        <details class="faq">
+          <summary>Why does the calculator use the silver nisab?</summary>
+          <p>The silver nisab is lower, so more people qualify, which is the common practice for Zakat calculators and benefits those who receive Zakat. Both values are shown, so you can compare your wealth with the gold figure if you follow it instead.</p>
+        </details>
+        <details class="faq">
+          <summary>Are the gold and silver rates live?</summary>
+          <p>They are prefilled from 6 Dec 2026: gold PKR 33,690 per gram and silver PKR 411.30 per gram, from world spot prices converted to PKR. Rates change daily, so check your local rate and edit the fields.</p>
+        </details>
+        <details class="faq">
+          <summary>Is what I type private?</summary>
+          <p>Yes. The calculation runs on this page, on your device. Nothing is uploaded, stored or shared, and closing the tab leaves nothing behind.</p>
+        </details>
+      </section>
+
+      <nav aria-label="More tools" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
+        <span style="color:var(--muted);font-weight:600">More tools:</span>
+        <a href="/" style="color:var(--ink-soft)">Background Remover</a><a href="/image-compressor/" style="color:var(--ink-soft)">Image Compressor</a><a href="/image-resizer/" style="color:var(--ink-soft)">Image Resizer</a><a href="/image-upscaler/" style="color:var(--ink-soft)">Image Upscaler</a><a href="/photo-editor/" style="color:var(--ink-soft)">Photo Editor</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter</a><a href="/click-test/" style="color:var(--ink-soft)">Click Test</a><a href="/zakat-calculator/" style="color:var(--ink-soft)">Zakat Calculator</a>
+      </nav>
+
+      <footer>
+        <div class="foot-brand">
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
+          <span class="fb-name">FreeTool<span class="box">Box</span></span>
+          <span class="fb-sub">freetoolbox.tech</span>
+        </div>
+        <nav aria-label="Blog guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">Blog:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG alternative</a>
+          <a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make logo transparent</a>
+          <a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to make a transparent PNG</a>
+          <a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP</a>
+          <a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove background from product photos</a>
+          <a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove background from photo</a>
+          <a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix rough edges after background removal</a>
+          <a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo editor online</a>
+          <a href="/make-image-transparent/" style="color:var(--ink-soft)">Make image transparent</a>
+          <a href="/image-resizer-free/" style="color:var(--ink-soft)">Image resizer free</a>
+          <a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to fix grainy photos</a>
+          <a href="/erase-background/" style="color:var(--ink-soft)">Erase background</a>
+          <a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI upscale image</a>
+          <a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free photo enhancer</a>
+          <a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent background maker</a>
+          <a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI image enhancer</a>
+          <a href="/image-converter/" style="color:var(--ink-soft)">Image converter</a>
+          <a href="/ai-editor/" style="color:var(--ink-soft)">AI editor</a>
+          <a href="/best-free-editing-software/" style="color:var(--ink-soft)">Best free editing software</a>
+          <a href="/crop-images/" style="color:var(--ink-soft)">Crop images</a>
+          <a href="/unblur-photo/" style="color:var(--ink-soft)">Unblur photo</a>
+          <a href="/youtube-thumbnail-resizer/" style="color:var(--ink-soft)">YouTube thumbnail resizer</a>
+          <a href="/pfp-cropper/" style="color:var(--ink-soft)">PFP cropper</a>
+          <a href="/shrink-image-size/" style="color:var(--ink-soft)">Shrink image size</a>
+        </nav>
+        <div class="foot-row">
+          <p>FreeToolBox makes free tools that run in your browser. No accounts, no uploads, no watermarks — open a tool and use it.</p>
+          <span class="soon">MORE FREE TOOLS COMING — <b>QR GENERATOR</b></span>
+        </div>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var GOLD_NISAB_GRAMS = 87.48;
+        var SILVER_NISAB_GRAMS = 612.36;
+        var ZAKAT_RATE = 0.025;
+
+        function calcZakat(inp) {
+          var goldValue = inp.goldG * inp.goldRate;
+          var silverValue = inp.silverG * inp.silverRate;
+          var totalAssets = inp.cashHand + inp.cashBank + goldValue + silverValue + inp.stock + inp.recv;
+          var netWealth = Math.max(0, totalAssets - inp.debts);
+          var goldNisab = GOLD_NISAB_GRAMS * inp.goldRate;
+          var silverNisab = SILVER_NISAB_GRAMS * inp.silverRate;
+          var nisab = Math.min(goldNisab, silverNisab);
+          var ratesOk = inp.goldRate > 0 && inp.silverRate > 0;
+          var due = ratesOk && nisab > 0 && netWealth >= nisab;
+          var zakat = due ? netWealth * ZAKAT_RATE : 0;
+          return {
+            goldValue: goldValue,
+            silverValue: silverValue,
+            totalAssets: totalAssets,
+            netWealth: netWealth,
+            goldNisab: goldNisab,
+            silverNisab: silverNisab,
+            nisab: nisab,
+            ratesOk: ratesOk,
+            due: due,
+            zakat: zakat,
+            shortBy: due ? 0 : nisab - netWealth
+          };
+        }
+
+        var ids = ['zkCashHand', 'zkCashBank', 'zkGoldG', 'zkSilverG', 'zkStock', 'zkRecv', 'zkDebts', 'zkGoldRate', 'zkSilverRate'];
+        var els = {};
+        ids.forEach(function (id) { els[id] = document.getElementById(id); });
+        var verdictEl = document.getElementById('zkVerdict');
+        var verdictSubEl = document.getElementById('zkVerdictSub');
+        var breakdownEl = document.getElementById('zkBreakdown');
+        var warnEl = document.getElementById('zkWarn');
+        var goldNisabEl = document.getElementById('zkGoldNisab');
+        var silverNisabEl = document.getElementById('zkSilverNisab');
+        var nisabUsedEl = document.getElementById('zkNisabUsed');
+        var resetBtn = document.getElementById('zkReset');
+
+        function num(el) {
+          var v = parseFloat(el.value);
+          if (isNaN(v) || v < 0) return 0;
+          return v;
+        }
+
+        function fmt(n) {
+          return 'PKR ' + Math.round(n).toLocaleString('en-US');
+        }
+
+        function row(k, v, cls) {
+          return '<div class="row' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+        }
+
+        function render() {
+          var inp = {
+            cashHand: num(els.zkCashHand),
+            cashBank: num(els.zkCashBank),
+            goldG: num(els.zkGoldG),
+            silverG: num(els.zkSilverG),
+            stock: num(els.zkStock),
+            recv: num(els.zkRecv),
+            debts: num(els.zkDebts),
+            goldRate: num(els.zkGoldRate),
+            silverRate: num(els.zkSilverRate)
+          };
+          var r = calcZakat(inp);
+          goldNisabEl.textContent = fmt(r.goldNisab);
+          silverNisabEl.textContent = fmt(r.silverNisab);
+          nisabUsedEl.textContent = fmt(r.nisab) + ' (silver nisab)';
+          warnEl.classList.toggle('show', !r.ratesOk);
+          var html = '';
+          html += row('Cash in hand', fmt(inp.cashHand));
+          html += row('Cash in the bank', fmt(inp.cashBank));
+          html += row('Gold (' + inp.goldG + ' g)', fmt(r.goldValue));
+          html += row('Silver (' + inp.silverG + ' g)', fmt(r.silverValue));
+          html += row('Business stock', fmt(inp.stock));
+          html += row('Money owed to you', fmt(inp.recv));
+          html += row('Total assets', fmt(r.totalAssets), 'total');
+          html += row('Less: debts you owe', '− ' + fmt(inp.debts));
+          html += row('Net zakatable wealth', fmt(r.netWealth), 'total');
+          html += row('Nisab (silver nisab used)', fmt(r.nisab));
+          if (r.ratesOk) {
+            html += row('Zakat at 2.5%', r.due ? fmt(r.zakat) : 'PKR 0', 'zakat');
+          }
+          breakdownEl.innerHTML = html;
+          if (!r.ratesOk) {
+            verdictEl.textContent = 'Enter gold and silver rates to work out your Zakat';
+            verdictEl.className = 'zk-verdict notdue';
+            verdictSubEl.textContent = 'The nisab needs a gold and a silver rate above zero.';
+            return;
+          }
+          if (r.netWealth <= 0) {
+            verdictEl.textContent = 'Enter your wealth to work out your Zakat';
+            verdictEl.className = 'zk-verdict notdue';
+            verdictSubEl.textContent = 'Zakat is 2.5% of your net zakatable wealth, due when it reaches the nisab of ' + fmt(r.nisab) + '.';
+            return;
+          }
+          if (r.due) {
+            verdictEl.innerHTML = 'Your Zakat is <small>' + fmt(r.zakat) + '</small>';
+            verdictEl.className = 'zk-verdict due';
+            verdictSubEl.textContent = 'Your net wealth of ' + fmt(r.netWealth) + ' reaches the nisab of ' + fmt(r.nisab) + ', so 2.5% is due.';
+          } else {
+            verdictEl.textContent = 'Zakat is not due';
+            verdictEl.className = 'zk-verdict notdue';
+            verdictSubEl.textContent = 'Your net wealth of ' + fmt(r.netWealth) + ' is ' + fmt(r.shortBy) + ' below the nisab of ' + fmt(r.nisab) + '.';
+          }
+        }
+
+        ids.forEach(function (id) {
+          els[id].addEventListener('input', render);
+        });
+        resetBtn.addEventListener('click', function () {
+          els.zkCashHand.value = '0';
+          els.zkCashBank.value = '0';
+          els.zkGoldG.value = '0';
+          els.zkSilverG.value = '0';
+          els.zkStock.value = '0';
+          els.zkRecv.value = '0';
+          els.zkDebts.value = '0';
+          els.zkGoldRate.value = '33690';
+          els.zkSilverRate.value = '411.30';
+          render();
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
