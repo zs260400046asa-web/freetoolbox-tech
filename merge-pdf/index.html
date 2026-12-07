@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Merge PDF Online Free — Combine PDF Files | FreeToolBox</title>
+    <meta name="description" content="Merge PDF files free in your browser. Combine NADRA, visa and job documents and JPG photos into one PDF. No signup, no watermark, no daily limit." />
+    <meta name="keywords" content="merge pdf, merge pdf online free, combine pdf files, merge pdf files, jpg to pdf, pdf merger" />
+    <link rel="canonical" href="https://freetoolbox.tech/merge-pdf/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeToolBox" />
+    <meta property="og:title" content="Merge PDF Online Free — Combine PDF Files | FreeToolBox" />
+    <meta property="og:description" content="Merge PDF files free in your browser. Combine NADRA, visa and job documents and JPG photos into one PDF. No signup, no watermark, no daily limit." />
+    <meta property="og:url" content="https://freetoolbox.tech/merge-pdf/" />
+    <meta property="og:image" content="https://freetoolbox.tech/assets/freetoolbox-screenshot.png" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Merge PDF",
+  "url": "https://freetoolbox.tech/merge-pdf/",
+  "description": "A free PDF merger that combines PDF files and JPG photos into one PDF in your browser. Made for NADRA, visa and job application documents. No signup, no watermark and no daily limit.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "FreeToolBox",
+    "url": "https://freetoolbox.tech"
+  }
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-2: #efede7;
+        --ink: #17140f;
+        --ink-soft: #45403a;
+        --muted: #7a7468;
+        --line: #ddd9cf;
+        --accent: #ff4b1f;
+        --accent-deep: #d93a12;
+        --accent-soft: #ffe9e2;
+        --ok: #1d7a4f;
+        --shadow: 0 18px 44px rgba(23, 20, 15, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1d1b18;
+          --surface-2: #262320;
+          --ink: #f3f0e9;
+          --ink-soft: #cfc9bd;
+          --muted: #9a937f;
+          --line: #35312b;
+          --accent: #ff5a2a;
+          --accent-deep: #ff6c40;
+          --accent-soft: #3a211a;
+          --ok: #4cc084;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- brand header ---------- */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 0 2px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 46px; height: 46px; flex: none; display: block; border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(255, 75, 31, 0.30);
+      }
+      .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+      .brand-name .box { color: var(--accent-deep); }
+      .header-tool {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        background: var(--surface); white-space: nowrap;
+      }
+      .header-tool b { color: var(--accent-deep); font-weight: 600; }
+      @media (max-width: 560px) {
+        .header-tool { display: none; }
+        .brand-mark { width: 40px; height: 40px; }
+        .brand-name { font-size: 19px; }
+      }
+
+      /* ---------- header nav ---------- */
+      .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-nav a {
+        font-size: 14px; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+        padding: 8px 12px; border-radius: 999px;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .site-nav a.nav-blog { background: var(--ink); color: var(--bg); }
+      .site-nav a.nav-blog:hover { background: var(--accent); color: #fff; }
+      @media (max-width: 700px) { .site-nav a:not(.nav-blog) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        background: var(--surface);
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+      h1 {
+        font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 900;
+        letter-spacing: -0.025em; margin: 20px 0 14px; max-width: 12.5em;
+      }
+      h1 .hl {
+        background-image: linear-gradient(var(--accent), var(--accent));
+        background-repeat: no-repeat; background-size: 100% 0.14em;
+        background-position: 0 96%; padding-bottom: 0.04em;
+      }
+      .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 56ch; margin: 0; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(255, 75, 31, 0.32); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+
+      /* ---------- merge pdf tool ---------- */
+      .tool { padding: 26px 0 10px; }
+      .mp-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px;
+      }
+      .mp-panel h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+      .mp-sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
+      .mp-dropzone {
+        border: 2px dashed var(--line); border-radius: 14px; background: var(--surface-2);
+        padding: 28px 20px; text-align: center; cursor: pointer;
+      }
+      .mp-dropzone.over { border-color: var(--accent); background: var(--accent-soft); }
+      .mp-dropzone .dz-title { font-size: 18px; font-weight: 800; margin: 0 0 4px; }
+      .mp-dropzone .dz-note { color: var(--ink-soft); font-size: 14px; margin: 0 0 14px; }
+      .mp-dropzone .dz-meta { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; }
+      .mp-list-head { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 10px; }
+      .mp-list-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+      .mp-list-head .count { font-size: 13px; color: var(--muted); font-weight: 600; }
+      .mp-empty {
+        border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-align: center;
+        color: var(--muted); font-size: 14.5px; margin: 0;
+      }
+      .mp-file {
+        display: flex; align-items: center; gap: 12px;
+        border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+        background: var(--surface);
+      }
+      .mp-file .num {
+        flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+      }
+      .mp-file .info { flex: 1; min-width: 0; }
+      .mp-file .name { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mp-file .meta { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+      .mp-file .badge {
+        flex: none; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+        letter-spacing: .06em; color: var(--accent-deep); background: var(--accent-soft);
+        border-radius: 999px; padding: 3px 9px;
+      }
+      .mp-file .move {
+        flex: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink); font-size: 16px; line-height: 1; cursor: pointer;
+      }
+      .mp-file .move:hover:not([disabled]) { border-color: var(--ink); }
+      .mp-file .move[disabled] { opacity: .35; cursor: default; }
+      .mp-file .rm {
+        flex: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--accent-deep); font-size: 18px; line-height: 1; cursor: pointer;
+      }
+      .mp-file .rm:hover { border-color: var(--accent-deep); }
+      .mp-out { margin-top: 18px; }
+      .mp-out label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+      .mp-input {
+        width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .mp-input:focus { border-color: var(--accent); background: var(--surface); }
+      .mp-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .mp-status { margin-top: 14px; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); min-height: 22px; }
+      .mp-status.err { color: var(--accent-deep); }
+      .mp-status.ok { color: var(--ok); }
+      .mp-result {
+        display: none; margin-top: 16px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface-2); padding: 16px 18px; text-align: center;
+      }
+      .mp-result.show { display: block; }
+      .mp-result p { margin: 0 0 12px; font-size: 15px; }
+      .mp-result p b { color: var(--ok); }
+      .mp-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+
+      /* ---------- info sections ---------- */
+      section.info { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n {
+        font-size: 40px; font-weight: 900; line-height: 1; color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .card p, .card li { color: var(--ink-soft); font-size: 15px; }
+      .card p { margin: 0 0 10px; }
+      .card ul { margin: 0; padding-left: 20px; }
+      .card li { margin-bottom: 7px; }
+      .card li::marker { color: var(--accent); }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; margin-bottom: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { color: var(--ink-soft); margin: 10px 0 2px; font-size: 15px; }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .foot-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .foot-brand .fb-name { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+      .foot-brand .fb-name .box { color: var(--accent-deep); }
+      .foot-brand .fb-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+      .foot-row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+      .foot-row p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+      .soon { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
+      .soon b { color: var(--accent-deep); }
+
+      @media (max-width: 860px) {
+        .steps, .two-col { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      /* ---------- mobile hamburger menu ---------- */
+      .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+      .nav-burger { display: none; }
+      @media (max-width: 720px) {
+        .site-header { flex-wrap: wrap; position: relative; }
+        .nav-burger {
+          display: inline-flex; align-items: center; justify-content: center; flex: none;
+          margin-left: auto; width: 42px; height: 42px; border-radius: 12px;
+          border: 1px solid var(--line); background: var(--surface-2);
+          color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .site-nav { display: none; }
+        .nav-toggle:checked ~ .site-nav {
+          display: flex; flex-direction: column; align-items: stretch;
+          flex: 0 0 100%; gap: 4px; padding: 12px 0 6px;
+        }
+        .nav-toggle:checked ~ .site-nav a { display: block; }
+        .site-nav details.nav-drop { width: 100%; }
+        .site-nav details.nav-drop .drop-menu {
+          position: static; min-width: 0; box-shadow: none; border: 0;
+          padding: 2px 0 2px 12px; background: transparent;
+        }
+        .header-tool { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="FreeToolBox — home">
+          <img class="brand-mark" src="/assets/logo.svg" alt="" width="46" height="46" />
+          <span>
+            <span class="brand-name">FreeTool<span class="box">Box</span></span>
+          </span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu">☰</label>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/blog/" class="nav-blog">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <span class="header-tool">Tool 09 — <b>Merge PDF</b></span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="kicker"><span class="dot"></span> Free · No sign-up · Runs in your browser</span>
+        <h1>Merge PDF Files Into <span class="hl">One PDF</span> — Free</h1>
+        <p class="sub">Combine your NADRA, visa and job documents into a single PDF, right in your browser. Add PDF files and JPG photos, arrange them in any order, and download one merged file. <strong>No signup, no watermark and no daily limit.</strong></p>
+      </section>
+
+      <section class="tool" aria-label="Merge PDF tool">
+        <div class="mp-panel" id="merge-pdf-tool">
+          <h2>Your files</h2>
+          <p class="mp-sub">Add PDF files and JPG photos. Drag files onto the box, or browse. Nothing is uploaded.</p>
+          <div class="mp-dropzone" id="mpDropzone" role="button" tabindex="0" aria-label="Add PDF and JPG files to merge">
+            <p class="dz-title">Drop PDF and JPG files here</p>
+            <p class="dz-note">…or click to browse your files.</p>
+            <button class="btn btn-accent" id="mpBrowseBtn" type="button">Choose files</button>
+            <p class="dz-meta mono">PDF · JPG — merged on your device, nothing is sent to a server</p>
+            <input type="file" id="mpFileInput" accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg" multiple hidden />
+          </div>
+
+          <div class="mp-list-head">
+            <h3>Files to merge</h3>
+            <span class="count" id="mpCount">0 files · 0 pages</span>
+          </div>
+          <p class="mp-empty" id="mpEmpty">No files yet. Add at least one PDF or JPG file to start.</p>
+          <div id="mpList"></div>
+
+          <div class="mp-out">
+            <label for="mpFileName">Merged file name</label>
+            <input class="mp-input" id="mpFileName" type="text" value="merged.pdf" maxlength="80" />
+          </div>
+          <div class="mp-actions">
+            <button class="btn btn-accent" id="mpMergeBtn" type="button" disabled>Merge into one PDF</button>
+            <button class="btn btn-ghost" id="mpClearBtn" type="button">Clear all files</button>
+          </div>
+          <p class="mp-status" id="mpStatus" aria-live="polite"></p>
+          <div class="mp-result" id="mpResult">
+            <p id="mpResultInfo"></p>
+            <div class="mp-actions" style="margin-top:0;justify-content:center">
+              <button class="btn btn-accent" id="mpDownloadBtn" type="button">Download merged PDF</button>
+              <button class="btn btn-ghost" id="mpAgainBtn" type="button">Merge another set</button>
+            </div>
+          </div>
+          <p class="mp-note">Everything runs on this page, on your device. Your files are never uploaded or stored, and closing the tab leaves nothing behind.</p>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="mp-how-h">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="mp-how-h">How to merge PDF files</h2></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Add your files</h3><p>Drop PDF files and JPG photos onto the box, or click to browse. Add as many as you like, in any order.</p></div>
+          <div class="step"><div class="n">2</div><h3>Arrange the order</h3><p>Use the up and down arrows to set the page order, or remove a file you do not need. The merged PDF keeps the order you set.</p></div>
+          <div class="step"><div class="n">3</div><h3>Merge and download</h3><p>Press Merge into one PDF, then download the single file. Each JPG becomes a full page in the merged PDF.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="mp-know-h">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="mp-know-h">Good to know</h2></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Made for Pakistani documents</h3>
+            <p>Visa applications, NADRA records and job applications often ask for one PDF. Merge your CNIC scan, photos and certificates into a single file that is ready to upload or print.</p>
+          </div>
+          <div class="card">
+            <h3>JPG photos become PDF pages</h3>
+            <p>Add JPG photos next to your PDFs. Each photo becomes a full page in the merged file, sized to fit an A4 page, so scanned pages and phone photos join the same document.</p>
+          </div>
+          <div class="card">
+            <h3>Your order, your file</h3>
+            <p>Move files up or down to set the exact page order, and remove any file before you merge. The merged PDF keeps the order you set, page by page.</p>
+          </div>
+          <div class="card">
+            <h3>Free, with no limits</h3>
+            <p>No signup, no watermark and no daily limit. Merge as many files as you like, as often as you like. The tool runs in your browser, so there is no upload queue and no waiting for a server.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info" id="faq" aria-labelledby="mp-faq-h">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="mp-faq-h">Merge PDF FAQ</h2></div>
+        <details class="faq">
+          <summary>Is merging PDF files free?</summary>
+          <p>Yes. The tool is free, with no signup, no watermark and no daily limit. You can merge as many files as you like.</p>
+        </details>
+        <details class="faq">
+          <summary>Are my files uploaded anywhere?</summary>
+          <p>No. The merge runs on this page, on your device. Your files never leave your computer or phone, and closing the tab leaves nothing behind.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I merge JPG photos with PDF files?</summary>
+          <p>Yes. Add JPG photos together with your PDF files. Each JPG becomes a full page in the merged PDF, sized to fit an A4 page.</p>
+        </details>
+        <details class="faq">
+          <summary>What is the largest file I can merge?</summary>
+          <p>There is no set limit. Very large files take longer and use more memory, so merging a few dozen pages at a time works best on older phones.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I change the page order?</summary>
+          <p>Yes. Use the up and down arrows next to each file to move it, and the cross to remove a file before you merge.</p>
+        </details>
+        <details class="faq">
+          <summary>Does the merged PDF keep the original quality?</summary>
+          <p>Yes. PDF pages are copied without recompression, and JPG photos are placed at full quality, so text stays sharp.</p>
+        </details>
+        <details class="faq">
+          <summary>What if my PDF is locked with a password?</summary>
+          <p>Locked PDFs cannot be merged, because the tool cannot open them without the password. Unlock the file first, then add it here.</p>
+        </details>
+      </section>
+
+      <nav aria-label="More tools" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
+        <span style="color:var(--muted);font-weight:600">More tools:</span>
+        <a href="/" style="color:var(--ink-soft)">Background Remover</a><a href="/image-compressor/" style="color:var(--ink-soft)">Image Compressor</a><a href="/image-resizer/" style="color:var(--ink-soft)">Image Resizer</a><a href="/image-upscaler/" style="color:var(--ink-soft)">Image Upscaler</a><a href="/photo-editor/" style="color:var(--ink-soft)">Photo Editor</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter</a><a href="/click-test/" style="color:var(--ink-soft)">Click Test</a><a href="/zakat-calculator/" style="color:var(--ink-soft)">Zakat Calculator</a><a href="/merge-pdf/" style="color:var(--ink-soft)">Merge PDF</a>
+      </nav>
+
+      <footer>
+        <div class="foot-brand">
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
+          <span class="fb-name">FreeTool<span class="box">Box</span></span>
+          <span class="fb-sub">freetoolbox.tech</span>
+        </div>
+        <nav aria-label="Blog guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">Blog:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG alternative</a>
+          <a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make logo transparent</a>
+          <a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to make a transparent PNG</a>
+          <a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP</a>
+          <a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove background from product photos</a>
+          <a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove background from photo</a>
+          <a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix rough edges after background removal</a>
+          <a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo editor online</a>
+          <a href="/make-image-transparent/" style="color:var(--ink-soft)">Make image transparent</a>
+          <a href="/image-resizer-free/" style="color:var(--ink-soft)">Image resizer free</a>
+          <a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to fix grainy photos</a>
+          <a href="/erase-background/" style="color:var(--ink-soft)">Erase background</a>
+          <a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI upscale image</a>
+          <a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free photo enhancer</a>
+          <a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent background maker</a>
+          <a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI image enhancer</a>
+          <a href="/image-converter/" style="color:var(--ink-soft)">Image converter</a>
+          <a href="/ai-editor/" style="color:var(--ink-soft)">AI editor</a>
+          <a href="/best-free-editing-software/" style="color:var(--ink-soft)">Best free editing software</a>
+          <a href="/crop-images/" style="color:var(--ink-soft)">Crop images</a>
+          <a href="/unblur-photo/" style="color:var(--ink-soft)">Unblur photo</a>
+          <a href="/youtube-thumbnail-resizer/" style="color:var(--ink-soft)">YouTube thumbnail resizer</a>
+          <a href="/pfp-cropper/" style="color:var(--ink-soft)">PFP cropper</a>
+          <a href="/shrink-image-size/" style="color:var(--ink-soft)">Shrink image size</a>
+          <a href="/remove-background-from-product-photo/" style="color:var(--ink-soft)">Remove background from product photo</a>
+          <a href="/how-to-calculate-zakat/" style="color:var(--ink-soft)">How to calculate Zakat</a>
+        </nav>
+        <div class="foot-row">
+          <p>FreeToolBox makes free tools that run in your browser. No accounts, no uploads, no watermarks — open a tool and use it.</p>
+          <span class="soon">MORE FREE TOOLS COMING — <b>QR GENERATOR</b></span>
+        </div>
+      </footer>
+    </main>
+    <script src="/assets/pdf-lib.min.js"></script>
+    <script>
+      (function () {
+        var A4_W = 595.28;
+        var A4_H = 841.89;
+
+        var files = [];
+        var nextId = 1;
+        var resultUrl = null;
+        var resultBytes = null;
+
+        var dropzone = document.getElementById('mpDropzone');
+        var fileInput = document.getElementById('mpFileInput');
+        var browseBtn = document.getElementById('mpBrowseBtn');
+        var listEl = document.getElementById('mpList');
+        var emptyEl = document.getElementById('mpEmpty');
+        var countEl = document.getElementById('mpCount');
+        var mergeBtn = document.getElementById('mpMergeBtn');
+        var clearBtn = document.getElementById('mpClearBtn');
+        var nameInput = document.getElementById('mpFileName');
+        var statusEl = document.getElementById('mpStatus');
+        var resultEl = document.getElementById('mpResult');
+        var resultInfoEl = document.getElementById('mpResultInfo');
+        var downloadBtn = document.getElementById('mpDownloadBtn');
+        var againBtn = document.getElementById('mpAgainBtn');
+
+        function setStatus(msg, kind) {
+          statusEl.textContent = msg || '';
+          statusEl.className = 'mp-status' + (kind ? ' ' + kind : '');
+        }
+
+        function fmtSize(bytes) {
+          if (bytes < 1024) return bytes + ' B';
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+          return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function kindOf(file) {
+          var name = (file.name || '').toLowerCase();
+          if (name.endsWith('.pdf') || file.type === 'application/pdf') return 'pdf';
+          if (name.endsWith('.jpg') || name.endsWith('.jpeg') || file.type === 'image/jpeg') return 'jpg';
+          return null;
+        }
+
+        function totalPages() {
+          var n = 0;
+          files.forEach(function (f) { n += f.pages; });
+          return n;
+        }
+
+        function render() {
+          var html = '';
+          files.forEach(function (f, i) {
+            html += '<div class="mp-file" data-id="' + f.id + '">'
+              + '<span class="num">' + (i + 1) + '</span>'
+              + '<span class="badge">' + (f.kind === 'pdf' ? 'PDF' : 'JPG') + '</span>'
+              + '<div class="info"><div class="name">' + escapeHtml(f.file.name) + '</div>'
+              + '<div class="meta">' + (f.kind === 'pdf' ? f.pages + (f.pages === 1 ? ' page' : ' pages') : '1 page') + ' · ' + fmtSize(f.file.size) + '</div></div>'
+              + '<button type="button" class="move" data-act="up" data-id="' + f.id + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Move up">↑</button>'
+              + '<button type="button" class="move" data-act="down" data-id="' + f.id + '"' + (i === files.length - 1 ? ' disabled' : '') + ' aria-label="Move down">↓</button>'
+              + '<button type="button" class="rm" data-act="remove" data-id="' + f.id + '" aria-label="Remove file">×</button>'
+              + '</div>';
+          });
+          listEl.innerHTML = html;
+          emptyEl.style.display = files.length ? 'none' : '';
+          countEl.textContent = files.length + (files.length === 1 ? ' file' : ' files') + ' · ' + totalPages() + (totalPages() === 1 ? ' page' : ' pages');
+          mergeBtn.disabled = files.length === 0;
+        }
+
+        function escapeHtml(s) {
+          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function findById(id) {
+          for (var i = 0; i < files.length; i++) {
+            if (files[i].id === id) return i;
+          }
+          return -1;
+        }
+
+        listEl.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-act]');
+          if (!btn) return;
+          var id = parseInt(btn.getAttribute('data-id'), 10);
+          var idx = findById(id);
+          if (idx < 0) return;
+          var act = btn.getAttribute('data-act');
+          if (act === 'remove') {
+            files.splice(idx, 1);
+          } else if (act === 'up' && idx > 0) {
+            var t = files[idx - 1]; files[idx - 1] = files[idx]; files[idx] = t;
+          } else if (act === 'down' && idx < files.length - 1) {
+            var t2 = files[idx + 1]; files[idx + 1] = files[idx]; files[idx] = t2;
+          }
+          hideResult();
+          render();
+        });
+
+        function readFileBytes(file) {
+          if (file.arrayBuffer) return file.arrayBuffer();
+          return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function () { resolve(reader.result); };
+            reader.onerror = function () { reject(reader.error || new Error('read failed')); };
+            reader.readAsArrayBuffer(file);
+          });
+        }
+
+        async function addFiles(list) {
+          var added = 0;
+          var skipped = [];
+          for (var i = 0; i < list.length; i++) {
+            var file = list[i];
+            var kind = kindOf(file);
+            if (!kind) {
+              skipped.push(file.name + ' (only PDF and JPG files are accepted)');
+              continue;
+            }
+            try {
+              var buf = await readFileBytes(file);
+              var pages = 1;
+              if (kind === 'pdf') {
+                var src = await PDFLib.PDFDocument.load(buf);
+                pages = src.getPageCount();
+                if (pages < 1) throw new Error('empty PDF');
+              }
+              files.push({ id: nextId++, file: file, kind: kind, pages: pages });
+              added++;
+            } catch (err) {
+              skipped.push(file.name + ' (could not be opened — it may be locked or damaged)');
+            }
+          }
+          hideResult();
+          render();
+          if (added && skipped.length) {
+            setStatus(added + (added === 1 ? ' file' : ' files') + ' added. Skipped: ' + skipped.join('; '), 'err');
+          } else if (added) {
+            setStatus(added + (added === 1 ? ' file' : ' files') + ' added. Arrange the order, then merge.', 'ok');
+          } else if (skipped.length) {
+            setStatus('Skipped: ' + skipped.join('; '), 'err');
+          }
+        }
+
+        function hideResult() {
+          resultEl.classList.remove('show');
+          if (resultUrl) { URL.revokeObjectURL(resultUrl); resultUrl = null; }
+          resultBytes = null;
+        }
+
+        function fitToA4(w, h) {
+          var scale = Math.min(A4_W / w, A4_H / h, 1);
+          return { width: Math.round(w * scale * 100) / 100, height: Math.round(h * scale * 100) / 100 };
+        }
+
+        function cleanFileName(raw) {
+          var name = (raw || '').trim().replace(/[^A-Za-z0-9._\- ]/g, '').replace(/\s+/g, '-');
+          if (!name) name = 'merged';
+          if (!/\.pdf$/i.test(name)) name += '.pdf';
+          return name;
+        }
+
+        async function merge() {
+          if (!files.length) return;
+          mergeBtn.disabled = true;
+          setStatus('Merging ' + files.length + (files.length === 1 ? ' file' : ' files') + '…');
+          try {
+            var merged = await PDFLib.PDFDocument.create();
+            for (var i = 0; i < files.length; i++) {
+              var f = files[i];
+              var buf = await readFileBytes(f.file);
+              if (f.kind === 'pdf') {
+                var src = await PDFLib.PDFDocument.load(buf);
+                var pages = await merged.copyPages(src, src.getPageIndices());
+                pages.forEach(function (p) { merged.addPage(p); });
+              } else {
+                var img;
+                try {
+                  img = await merged.embedJpg(buf);
+                } catch (e) {
+                  throw new Error(f.file.name + ' is not a valid JPG file.');
+                }
+                var size = fitToA4(img.width, img.height);
+                var page = merged.addPage([size.width, size.height]);
+                page.drawImage(img, { x: 0, y: 0, width: size.width, height: size.height });
+              }
+            }
+            merged.setTitle(cleanFileName(nameInput.value));
+            merged.setCreator('FreeToolBox');
+            var bytes = await merged.save();
+            resultBytes = bytes;
+            if (resultUrl) URL.revokeObjectURL(resultUrl);
+            resultUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+            var pageCount = merged.getPageCount();
+            resultInfoEl.innerHTML = '<b>Your merged PDF is ready</b> — ' + pageCount + (pageCount === 1 ? ' page' : ' pages') + ', ' + fmtSize(bytes.length) + ', from ' + files.length + (files.length === 1 ? ' file' : ' files') + '.';
+            resultEl.classList.add('show');
+            setStatus('Done. Download your merged PDF below.', 'ok');
+          } catch (err) {
+            setStatus('Merge failed: ' + (err && err.message ? err.message : 'unknown error'), 'err');
+          }
+          mergeBtn.disabled = files.length === 0;
+        }
+
+        function download() {
+          if (!resultUrl) return;
+          var a = document.createElement('a');
+          a.href = resultUrl;
+          a.download = cleanFileName(nameInput.value);
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+
+        function resetAll() {
+          hideResult();
+          files = [];
+          nameInput.value = 'merged.pdf';
+          setStatus('');
+          render();
+        }
+
+        browseBtn.addEventListener('click', function (e) { e.stopPropagation(); fileInput.click(); });
+        dropzone.addEventListener('click', function (e) {
+          if (e.target === dropzone || e.target.classList.contains('dz-title') || e.target.classList.contains('dz-note') || e.target.classList.contains('dz-meta')) fileInput.click();
+        });
+        dropzone.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+        });
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files.length) addFiles(fileInput.files);
+          fileInput.value = '';
+        });
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add('over'); });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove('over'); });
+        });
+        dropzone.addEventListener('drop', function (e) {
+          if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+        });
+        mergeBtn.addEventListener('click', merge);
+        downloadBtn.addEventListener('click', download);
+        againBtn.addEventListener('click', resetAll);
+        clearBtn.addEventListener('click', function () {
+          hideResult();
+          files = [];
+          setStatus('');
+          render();
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
