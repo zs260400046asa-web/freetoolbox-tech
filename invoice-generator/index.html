@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Invoice Generator — Free, No Signup | FreeToolBox</title>
+    <meta name="description" content="Make a clean invoice free in your browser. PKR or USD, GST field, download as PDF or share on WhatsApp. No signup, no watermark." />
+    <meta name="keywords" content="invoice generator, free invoice generator, make invoice online, invoice maker, pkr invoice" />
+    <link rel="canonical" href="https://freetoolbox.tech/invoice-generator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeToolBox" />
+    <meta property="og:title" content="Invoice Generator — Free, No Signup | FreeToolBox" />
+    <meta property="og:description" content="Make a clean invoice free in your browser. PKR or USD, GST field, download as PDF or share on WhatsApp. No signup, no watermark." />
+    <meta property="og:url" content="https://freetoolbox.tech/invoice-generator/" />
+    <meta property="og:image" content="https://freetoolbox.tech/assets/freetoolbox-screenshot.png" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Invoice Generator",
+  "url": "https://freetoolbox.tech/invoice-generator/",
+  "description": "A free invoice generator that runs in your browser. Make PKR or USD invoices for clients, add items, download a PDF or share on WhatsApp. No signup, no watermark and no daily limit.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "FreeToolBox",
+    "url": "https://freetoolbox.tech"
+  }
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-2: #efede7;
+        --ink: #17140f;
+        --ink-soft: #45403a;
+        --muted: #7a7468;
+        --line: #ddd9cf;
+        --accent: #ff4b1f;
+        --accent-deep: #d93a12;
+        --accent-soft: #ffe9e2;
+        --ok: #1d7a4f;
+        --shadow: 0 18px 44px rgba(23, 20, 15, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1d1b18;
+          --surface-2: #262320;
+          --ink: #f3f0e9;
+          --ink-soft: #cfc9bd;
+          --muted: #9a937f;
+          --line: #35312b;
+          --accent: #ff5a2a;
+          --accent-deep: #ff6c40;
+          --accent-soft: #3a211a;
+          --ok: #4cc084;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- brand header ---------- */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 0 2px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 46px; height: 46px; flex: none; display: block; border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(255, 75, 31, 0.30);
+      }
+      .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+      .brand-name .box { color: var(--accent-deep); }
+      .header-tool {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        background: var(--surface); white-space: nowrap;
+      }
+      .header-tool b { color: var(--accent-deep); font-weight: 600; }
+      @media (max-width: 560px) {
+        .header-tool { display: none; }
+        .brand-mark { width: 40px; height: 40px; }
+        .brand-name { font-size: 19px; }
+      }
+
+      /* ---------- header nav ---------- */
+      .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-nav a {
+        font-size: 14px; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+        padding: 8px 12px; border-radius: 999px;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .site-nav a.nav-blog { background: var(--ink); color: var(--bg); }
+      .site-nav a.nav-blog:hover { background: var(--accent); color: #fff; }
+      @media (max-width: 700px) { .site-nav a:not(.nav-blog) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        background: var(--surface);
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+      h1 {
+        font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 900;
+        letter-spacing: -0.025em; margin: 20px 0 14px; max-width: 12.5em;
+      }
+      h1 .hl {
+        background-image: linear-gradient(var(--accent), var(--accent));
+        background-repeat: no-repeat; background-size: 100% 0.14em;
+        background-position: 0 96%; padding-bottom: 0.04em;
+      }
+      .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 56ch; margin: 0; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(255, 75, 31, 0.32); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+
+      /* ---------- merge pdf tool ---------- */
+      .tool { padding: 26px 0 10px; }
+      .mp-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px;
+      }
+      .mp-panel h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+      .mp-sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
+      .mp-dropzone {
+        border: 2px dashed var(--line); border-radius: 14px; background: var(--surface-2);
+        padding: 28px 20px; text-align: center; cursor: pointer;
+      }
+      .mp-dropzone.over { border-color: var(--accent); background: var(--accent-soft); }
+      .mp-dropzone .dz-title { font-size: 18px; font-weight: 800; margin: 0 0 4px; }
+      .mp-dropzone .dz-note { color: var(--ink-soft); font-size: 14px; margin: 0 0 14px; }
+      .mp-dropzone .dz-meta { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; }
+      .mp-list-head { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 10px; }
+      .mp-list-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+      .mp-list-head .count { font-size: 13px; color: var(--muted); font-weight: 600; }
+      .mp-empty {
+        border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-align: center;
+        color: var(--muted); font-size: 14.5px; margin: 0;
+      }
+      .mp-file {
+        display: flex; align-items: center; gap: 12px;
+        border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+        background: var(--surface);
+      }
+      .mp-file .num {
+        flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+      }
+      .mp-file .info { flex: 1; min-width: 0; }
+      .mp-file .name { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mp-file .meta { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+      .mp-file .badge {
+        flex: none; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+        letter-spacing: .06em; color: var(--accent-deep); background: var(--accent-soft);
+        border-radius: 999px; padding: 3px 9px;
+      }
+      .mp-file .move {
+        flex: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink); font-size: 16px; line-height: 1; cursor: pointer;
+      }
+      .mp-file .move:hover:not([disabled]) { border-color: var(--ink); }
+      .mp-file .move[disabled] { opacity: .35; cursor: default; }
+      .mp-file .rm {
+        flex: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--accent-deep); font-size: 18px; line-height: 1; cursor: pointer;
+      }
+      .mp-file .rm:hover { border-color: var(--accent-deep); }
+      .mp-out { margin-top: 18px; }
+      .mp-out label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+      .mp-input {
+        width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .mp-input:focus { border-color: var(--accent); background: var(--surface); }
+      .mp-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .mp-status { margin-top: 14px; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); min-height: 22px; }
+      .mp-status.err { color: var(--accent-deep); }
+      .mp-status.ok { color: var(--ok); }
+      .mp-result {
+        display: none; margin-top: 16px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface-2); padding: 16px 18px; text-align: center;
+      }
+      .mp-result.show { display: block; }
+      .mp-result p { margin: 0 0 12px; font-size: 15px; }
+      .mp-result p b { color: var(--ok); }
+      .mp-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+      /* ---------- invoice tool ---------- */
+      .iv-field { margin-bottom: 12px; }
+      .iv-field > label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+      .iv-hint { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+      .iv-input, .iv-select, .iv-textarea {
+        width: 100%; font: inherit; font-size: 15.5px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 10px 13px; outline: none;
+      }
+      .iv-input:focus, .iv-select:focus, .iv-textarea:focus { border-color: var(--accent); background: var(--surface); }
+      .iv-textarea { min-height: 64px; resize: vertical; }
+      .iv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+      .iv-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 14px; }
+      .iv-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .iv-toggle button {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800;
+        font-size: 14.5px; padding: 9px 20px; background: var(--surface); color: var(--ink-soft);
+      }
+      .iv-toggle button.on { background: var(--ink); color: var(--bg); }
+      .iv-items { margin-top: 6px; }
+      .iv-row { display: grid; grid-template-columns: 1fr 76px 110px 110px 38px; gap: 8px; align-items: center; margin-bottom: 8px; }
+      .iv-row .iv-head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+      .iv-amt { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; text-align: right; padding-right: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .iv-rm {
+        width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--accent-deep); font-size: 18px; line-height: 1; cursor: pointer;
+      }
+      .iv-rm:hover { border-color: var(--accent-deep); }
+      .iv-rm[disabled] { opacity: .3; cursor: default; }
+      .iv-totals { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 16px 18px; }
+      .iv-totals .trow { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 4px 0; }
+      .iv-totals .trow span:first-child { color: var(--ink-soft); font-weight: 600; }
+      .iv-totals .trow span:last-child { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .iv-totals .grand { border-top: 1.5px solid var(--line); margin-top: 8px; padding-top: 10px; }
+      .iv-totals .grand span { font-size: 19px; font-weight: 800; color: var(--ink); }
+      .iv-totals .grand span:last-child { font-size: 19px; }
+      .iv-preview { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 22px; }
+      .iv-preview h3 { margin: 0 0 2px; font-size: 22px; font-weight: 900; letter-spacing: .02em; }
+      .iv-preview .pv-meta { color: var(--ink-soft); font-size: 14px; margin: 0 0 14px; }
+      .iv-preview .pv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+      .iv-preview .pv-cols b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 2px; }
+      .iv-preview .pv-cols p { margin: 0; font-size: 14.5px; font-weight: 600; }
+      .iv-preview table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-bottom: 12px; }
+      .iv-preview th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 1.5px solid var(--line); padding: 6px 4px; }
+      .iv-preview td { border-bottom: 1px solid var(--line); padding: 7px 4px; vertical-align: top; }
+      .iv-preview th.num, .iv-preview td.num { text-align: right; font-family: "IBM Plex Mono", monospace; }
+      .iv-preview .pv-tot { text-align: right; font-size: 14.5px; }
+      .iv-preview .pv-tot div { padding: 2px 0; }
+      .iv-preview .pv-tot .grand { font-size: 17px; font-weight: 800; border-top: 1.5px solid var(--line); margin-top: 6px; padding-top: 8px; }
+      .iv-preview .pv-note { font-size: 13.5px; color: var(--ink-soft); margin: 12px 0 0; white-space: pre-line; }
+      .iv-preview .pv-foot { font-size: 12px; color: var(--muted); margin: 14px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
+      @media (max-width: 640px) {
+        .iv-grid, .iv-grid3 { grid-template-columns: 1fr; }
+        .iv-row { grid-template-columns: 1fr 64px 92px 34px; grid-template-areas: "desc desc desc desc" "qty rate amt rm"; }
+        .iv-row .iv-desc { grid-area: desc; }
+        .iv-row .iv-qty { grid-area: qty; }
+        .iv-row .iv-rate { grid-area: rate; }
+        .iv-row .iv-amt { grid-area: amt; }
+        .iv-row .iv-rm { grid-area: rm; }
+        .iv-headrow { display: none; }
+        .iv-preview .pv-cols { grid-template-columns: 1fr; }
+      }
+      @media print {
+        body { background: #fff; }
+        .site-header, .hero, section.info, nav, footer, .iv-form, .iv-totals, .mp-actions, .mp-status, .mp-note { display: none !important; }
+        .tool { padding: 0; }
+        .mp-panel { border: 0; box-shadow: none; padding: 0; }
+        .mp-panel h2, .mp-panel .mp-sub { display: none; }
+        .iv-preview { border: 0; margin: 0; padding: 0; }
+      }
+
+
+      /* ---------- info sections ---------- */
+      section.info { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n {
+        font-size: 40px; font-weight: 900; line-height: 1; color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .card p, .card li { color: var(--ink-soft); font-size: 15px; }
+      .card p { margin: 0 0 10px; }
+      .card ul { margin: 0; padding-left: 20px; }
+      .card li { margin-bottom: 7px; }
+      .card li::marker { color: var(--accent); }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; margin-bottom: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { color: var(--ink-soft); margin: 10px 0 2px; font-size: 15px; }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .foot-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .foot-brand .fb-name { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+      .foot-brand .fb-name .box { color: var(--accent-deep); }
+      .foot-brand .fb-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+      .foot-row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+      .foot-row p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+      .soon { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
+      .soon b { color: var(--accent-deep); }
+
+      @media (max-width: 860px) {
+        .steps, .two-col { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      /* ---------- mobile hamburger menu ---------- */
+      .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+      .nav-burger { display: none; }
+      @media (max-width: 720px) {
+        .site-header { flex-wrap: wrap; position: relative; }
+        .nav-burger {
+          display: inline-flex; align-items: center; justify-content: center; flex: none;
+          margin-left: auto; width: 42px; height: 42px; border-radius: 12px;
+          border: 1px solid var(--line); background: var(--surface-2);
+          color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .site-nav { display: none; }
+        .nav-toggle:checked ~ .site-nav {
+          display: flex; flex-direction: column; align-items: stretch;
+          flex: 0 0 100%; gap: 4px; padding: 12px 0 6px;
+        }
+        .nav-toggle:checked ~ .site-nav a { display: block; }
+        .site-nav details.nav-drop { width: 100%; }
+        .site-nav details.nav-drop .drop-menu {
+          position: static; min-width: 0; box-shadow: none; border: 0;
+          padding: 2px 0 2px 12px; background: transparent;
+        }
+        .header-tool { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="FreeToolBox — home">
+          <img class="brand-mark" src="/assets/logo.svg" alt="" width="46" height="46" />
+          <span>
+            <span class="brand-name">FreeTool<span class="box">Box</span></span>
+          </span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu">☰</label>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/blog/" class="nav-blog">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <span class="header-tool">Tool 10 — <b>Invoice Generator</b></span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="kicker"><span class="dot"></span> Free · No sign-up · Runs in your browser</span>
+        <h1>Invoice Generator — <span class="hl">Free, No Signup</span></h1>
+        <p class="sub">Make a clean invoice in your browser — PKR for Pakistani clients or USD for Fiverr and Upwork work. Add your items, download a PDF or share it on WhatsApp. No signup, no watermark and no daily limit.</p>
+      </section>
+
+      <section class="tool" aria-label="Invoice Generator tool">
+        <div class="mp-panel" id="invoice-tool">
+          <h2>Make your invoice</h2>
+          <p class="mp-sub">Fill in the details below. Totals update as you type, and nothing is uploaded.</p>
+          <div class="iv-form">
+            <div class="iv-field">
+              <label>Currency</label>
+              <div class="iv-toggle" role="group" aria-label="Currency">
+                <button type="button" id="ivCurPkr" class="on">PKR — Pakistani rupees</button>
+                <button type="button" id="ivCurUsd">USD — US dollars</button>
+              </div>
+            </div>
+            <div class="iv-grid">
+              <div>
+                <div class="iv-field"><label for="ivBizName">Your business name</label><input class="iv-input" id="ivBizName" type="text" placeholder="e.g. Ahad Studio" maxlength="80" /></div>
+                <div class="iv-field"><label for="ivBizContact">Your contact (phone or email)</label><input class="iv-input" id="ivBizContact" type="text" placeholder="e.g. 0300 1234567" maxlength="120" /></div>
+              </div>
+              <div>
+                <div class="iv-field"><label for="ivClientName">Bill to — client name</label><input class="iv-input" id="ivClientName" type="text" placeholder="e.g. Ali Traders" maxlength="80" /></div>
+                <div class="iv-field"><label for="ivClientContact">Client contact (phone or email)</label><input class="iv-input" id="ivClientContact" type="text" placeholder="e.g. client@example.com" maxlength="120" /></div>
+              </div>
+            </div>
+            <div class="iv-grid3">
+              <div class="iv-field"><label for="ivInvNo">Invoice number</label><input class="iv-input" id="ivInvNo" type="text" value="INV-20261210-001" maxlength="40" /></div>
+              <div class="iv-field"><label for="ivInvDate">Invoice date</label><input class="iv-input" id="ivInvDate" type="date" /></div>
+              <div class="iv-field"><label for="ivDueDate">Due date</label><input class="iv-input" id="ivDueDate" type="date" /></div>
+            </div>
+            <div class="iv-items">
+              <div class="iv-row iv-headrow" aria-hidden="true">
+                <span class="iv-head">Description</span><span class="iv-head">Qty</span><span class="iv-head">Rate</span><span class="iv-head" style="text-align:right">Amount</span><span></span>
+              </div>
+              <div id="ivItemList"></div>
+              <button class="btn btn-ghost" id="ivAddItem" type="button">+ Add item</button>
+            </div>
+            <div class="iv-grid" style="margin-top:14px">
+              <div class="iv-field">
+                <label for="ivDiscType">Discount</label>
+                <div style="display:flex;gap:8px">
+                  <select class="iv-select" id="ivDiscType" style="max-width:150px">
+                    <option value="none">None</option>
+                    <option value="percent">Percent %</option>
+                    <option value="fixed">Fixed amount</option>
+                  </select>
+                  <input class="iv-input" id="ivDiscVal" type="number" min="0" step="any" placeholder="0" disabled />
+                </div>
+              </div>
+              <div class="iv-field">
+                <label for="ivGst">GST / tax % (optional)</label>
+                <input class="iv-input" id="ivGst" type="number" min="0" max="100" step="any" placeholder="0" />
+                <p class="iv-hint">Enter your own rate. This tool does not calculate a legal tax rate.</p>
+              </div>
+            </div>
+            <div class="iv-field"><label for="ivNotes">Notes</label><textarea class="iv-textarea" id="ivNotes" placeholder="e.g. Thank you for your business. Payment within 14 days." maxlength="500"></textarea></div>
+            <div class="iv-field">
+              <label>Payment details (optional — shown on the invoice)</label>
+              <div class="iv-grid3">
+                <input class="iv-input" id="ivPayBank" type="text" placeholder="Bank account" maxlength="80" aria-label="Bank account" />
+                <input class="iv-input" id="ivPayJazz" type="text" placeholder="JazzCash number" maxlength="40" aria-label="JazzCash number" />
+                <input class="iv-input" id="ivPayEasy" type="text" placeholder="EasyPaisa number" maxlength="40" aria-label="EasyPaisa number" />
+              </div>
+            </div>
+          </div>
+          <div class="iv-totals" aria-live="polite">
+            <div class="trow"><span>Subtotal</span><span id="ivSubtotal">PKR 0</span></div>
+            <div class="trow"><span id="ivDiscLabel">Discount</span><span id="ivDiscount">PKR 0</span></div>
+            <div class="trow"><span id="ivGstLabel">GST / tax (0%)</span><span id="ivTax">PKR 0</span></div>
+            <div class="trow grand"><span>Grand total</span><span id="ivGrand">PKR 0</span></div>
+          </div>
+          <div class="mp-actions">
+            <button class="btn btn-accent" id="ivPdfBtn" type="button">Download PDF</button>
+            <button class="btn btn-ghost" id="ivPrintBtn" type="button">Print</button>
+            <button class="btn btn-ghost" id="ivWaBtn" type="button">Share on WhatsApp</button>
+          </div>
+          <p class="mp-status" id="ivStatus" aria-live="polite"></p>
+          <div class="iv-preview" id="ivPreview" aria-label="Invoice preview"></div>
+          <p class="mp-note">Everything runs on this page, on your device. Your invoice details are never uploaded or stored, and closing the tab leaves nothing behind. This makes a free invoice document — it is not tax advice, and it does not promise tax compliance.</p>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="iv-how-h">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="iv-how-h">How to make an invoice</h2></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Fill in your details</h3><p>Add your business name and contact, your client, and the invoice number and dates. PKR is the default currency — switch to USD for international clients.</p></div>
+          <div class="step"><div class="n">2</div><h3>Add your items</h3><p>Write each item with its quantity and rate. The amount, subtotal, discount, GST and grand total all update as you type, and the preview shows the finished invoice.</p></div>
+          <div class="step"><div class="n">3</div><h3>Download or share</h3><p>Download the invoice as a PDF, print it, or share the summary on WhatsApp straight to your client. Attach the PDF in the chat yourself.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="iv-know-h">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="iv-know-h">Good to know</h2></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Made for Pakistani freelancers</h3>
+            <p>PKR is the default currency, and the payment fields cover what local clients actually use — bank account, JazzCash and EasyPaisa. Add a due date so the client knows when to pay.</p>
+          </div>
+          <div class="card">
+            <h3>USD for Fiverr and Upwork</h3>
+            <p>Switch to USD for international clients. It is the same invoice and the same PDF, only the currency changes, so one tool covers local and overseas work.</p>
+          </div>
+          <div class="card">
+            <h3>Your data stays in your browser</h3>
+            <p>Nothing is uploaded or stored. Your client names, rates and totals live only on this page, on your device, and closing the tab leaves nothing behind.</p>
+          </div>
+          <div class="card">
+            <h3>GST is your number</h3>
+            <p>The GST field takes whatever rate you enter. It is not a legal rate, and this invoice is not tax advice — if you need a tax invoice, check your local rules or ask an accountant.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info" id="faq" aria-labelledby="iv-faq-h">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="iv-faq-h">Invoice Generator FAQ</h2></div>
+        <details class="faq">
+          <summary>Is the invoice generator free?</summary>
+          <p>Yes. No signup, no watermark and no daily limit. Make as many invoices as you like, for as many clients as you like.</p>
+        </details>
+        <details class="faq">
+          <summary>Are my invoice details uploaded anywhere?</summary>
+          <p>No. The invoice is built on this page, on your device. Your business and client details never leave your computer or phone, and closing the tab leaves nothing behind.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I make an invoice in PKR?</summary>
+          <p>Yes. PKR is the default currency, made for Pakistani clients, with JazzCash and EasyPaisa payment fields. Switch to USD any time for Fiverr, Upwork or other international clients.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I share the invoice on WhatsApp?</summary>
+          <p>Yes. The WhatsApp button opens a message with the invoice number, client, total and due date. The PDF itself is not attached automatically — download it and attach it in the chat yourself.</p>
+        </details>
+        <details class="faq">
+          <summary>Is this invoice tax-compliant?</summary>
+          <p>No promise is made here. This tool makes a free invoice document. It does not check tax rules, and it is not tax advice. If you need a tax invoice, check your local rules or ask an accountant.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I change the invoice number and dates?</summary>
+          <p>Yes. The invoice number, invoice date and due date are all editable. The number is filled in for you when the page loads, and the due date starts 14 days after the invoice date.</p>
+        </details>
+        <details class="faq">
+          <summary>What payment details can I add?</summary>
+          <p>Three fields are built in: bank account, JazzCash number and EasyPaisa number. Fill in whichever ones your client will use, and leave the rest blank — blank fields do not show on the invoice.</p>
+        </details>
+      </section>
+
+      <nav aria-label="More tools" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
+        <span style="color:var(--muted);font-weight:600">More tools:</span>
+        <a href="/" style="color:var(--ink-soft)">Background Remover</a><a href="/image-compressor/" style="color:var(--ink-soft)">Image Compressor</a><a href="/image-resizer/" style="color:var(--ink-soft)">Image Resizer</a><a href="/image-upscaler/" style="color:var(--ink-soft)">Image Upscaler</a><a href="/photo-editor/" style="color:var(--ink-soft)">Photo Editor</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter</a><a href="/click-test/" style="color:var(--ink-soft)">Click Test</a><a href="/zakat-calculator/" style="color:var(--ink-soft)">Zakat Calculator</a><a href="/merge-pdf/" style="color:var(--ink-soft)">Merge PDF</a><a href="/invoice-generator/" style="color:var(--ink-soft)">Invoice Generator</a>
+      </nav>
+
+      <footer>
+        <div class="foot-brand">
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
+          <span class="fb-name">FreeTool<span class="box">Box</span></span>
+          <span class="fb-sub">freetoolbox.tech</span>
+        </div>
+        <nav aria-label="Blog guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">Blog:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG alternative</a>
+          <a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make logo transparent</a>
+          <a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to make a transparent PNG</a>
+          <a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP</a>
+          <a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove background from product photos</a>
+          <a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove background from photo</a>
+          <a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix rough edges after background removal</a>
+          <a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo editor online</a>
+          <a href="/make-image-transparent/" style="color:var(--ink-soft)">Make image transparent</a>
+          <a href="/image-resizer-free/" style="color:var(--ink-soft)">Image resizer free</a>
+          <a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to fix grainy photos</a>
+          <a href="/erase-background/" style="color:var(--ink-soft)">Erase background</a>
+          <a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI upscale image</a>
+          <a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free photo enhancer</a>
+          <a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent background maker</a>
+          <a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI image enhancer</a>
+          <a href="/image-converter/" style="color:var(--ink-soft)">Image converter</a>
+          <a href="/ai-editor/" style="color:var(--ink-soft)">AI editor</a>
+          <a href="/best-free-editing-software/" style="color:var(--ink-soft)">Best free editing software</a>
+          <a href="/crop-images/" style="color:var(--ink-soft)">Crop images</a>
+          <a href="/unblur-photo/" style="color:var(--ink-soft)">Unblur photo</a>
+          <a href="/youtube-thumbnail-resizer/" style="color:var(--ink-soft)">YouTube thumbnail resizer</a>
+          <a href="/pfp-cropper/" style="color:var(--ink-soft)">PFP cropper</a>
+          <a href="/shrink-image-size/" style="color:var(--ink-soft)">Shrink image size</a>
+          <a href="/remove-background-from-product-photo/" style="color:var(--ink-soft)">Remove background from product photo</a>
+          <a href="/how-to-calculate-zakat/" style="color:var(--ink-soft)">How to calculate Zakat</a>
+        </nav>
+        <div class="foot-row">
+          <p>FreeToolBox makes free tools that run in your browser. No accounts, no uploads, no watermarks — open a tool and use it.</p>
+          <span class="soon">MORE FREE TOOLS COMING — <b>TIP CALCULATOR</b></span>
+        </div>
+      </footer>
+    </main>
+    <script src="/assets/pdf-lib.min.js"></script>
+    <script>
+      (function () {
+        /* PURE-LOGIC-START */
+        function clampNum(v, min, max) {
+          var n = parseFloat(v);
+          if (!isFinite(n)) return min;
+          if (n < min) return min;
+          if (n > max) return max;
+          return n;
+        }
+        function round2(x) {
+          return Math.round((x + Number.EPSILON) * 100) / 100;
+        }
+        function calcTotals(items, discount, gstPct) {
+          var subtotal = 0;
+          (items || []).forEach(function (it) {
+            var q = clampNum(it.qty, 0, 1000000);
+            var r = clampNum(it.rate, 0, 1000000000);
+            subtotal += q * r;
+          });
+          subtotal = round2(subtotal);
+          var disc = 0;
+          if (discount && discount.type === 'percent') {
+            disc = round2(subtotal * clampNum(discount.value, 0, 100) / 100);
+          } else if (discount && discount.type === 'fixed') {
+            disc = Math.min(round2(clampNum(discount.value, 0, 1000000000)), subtotal);
+          }
+          var taxable = round2(subtotal - disc);
+          var tax = round2(taxable * clampNum(gstPct, 0, 100) / 100);
+          var total = round2(taxable + tax);
+          return { subtotal: subtotal, discount: disc, taxable: taxable, tax: tax, total: total };
+        }
+        function fmtMoney(amount, currency) {
+          var n = round2(amount);
+          var s = n.toLocaleString('en-US', { minimumFractionDigits: (n % 1 === 0 ? 0 : 2), maximumFractionDigits: 2 });
+          return currency === 'USD' ? '$' + s : 'PKR ' + s;
+        }
+        function truncate(s, n) {
+          s = String(s == null ? '' : s);
+          return s.length > n ? s.slice(0, n - 1) + '…' : s;
+        }
+        function cleanFileName(raw) {
+          var name = (raw || '').trim().replace(/[^A-Za-z0-9._\- ]/g, '').replace(/\s+/g, '-');
+          if (!name) name = 'invoice';
+          return name;
+        }
+        function invoiceFileName(invNo) {
+          var n = cleanFileName(invNo || 'invoice');
+          if (!/\.pdf$/i.test(n)) n += '.pdf';
+          return n;
+        }
+        function defaultInvNo(dateObj) {
+          var d = dateObj || new Date();
+          var y = d.getFullYear();
+          var m = ('0' + (d.getMonth() + 1)).slice(-2);
+          var day = ('0' + d.getDate()).slice(-2);
+          return 'INV-' + y + m + day + '-001';
+        }
+        function buildWhatsAppText(d) {
+          var lines = [];
+          lines.push('Invoice ' + (d.invNo || '-') + ' — ' + (d.bizName || 'FreeToolBox invoice'));
+          lines.push('Bill to: ' + (d.clientName || '-'));
+          lines.push('Total: ' + fmtMoney(d.totals.total, d.currency) + ' — due ' + (d.dueDate || '-'));
+          var named = (d.items || []).filter(function (it) { return (it.desc || '').trim(); });
+          if (named.length) {
+            lines.push('Items: ' + named.map(function (it) { return it.desc.trim() + ' x' + it.qty; }).join(', '));
+          }
+          if (d.paySummary) lines.push('Pay: ' + d.paySummary);
+          lines.push('Made with FreeToolBox — free invoice generator, no signup.');
+          return lines.join('\n');
+        }
+        async function buildInvoicePdf(PDFLib, d) {
+          var doc = await PDFLib.PDFDocument.create();
+          var helv = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+          var bold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+          var W = 595.28, H = 841.89, M = 50;
+          var ink = PDFLib.rgb(0.09, 0.08, 0.06);
+          var soft = PDFLib.rgb(0.27, 0.25, 0.23);
+          var muted = PDFLib.rgb(0.48, 0.45, 0.41);
+          var lineC = PDFLib.rgb(0.87, 0.85, 0.81);
+          var accent = PDFLib.rgb(0.85, 0.23, 0.07);
+          var page = doc.addPage([W, H]);
+          var y = H - M;
+          function text(str, x, yy, size, font, color) {
+            page.drawText(String(str == null ? '' : str), { x: x, y: yy, size: size, font: font || helv, color: color || ink });
+          }
+          function right(str, xRight, yy, size, font, color) {
+            var w = (font || helv).widthOfTextAtSize(String(str), size);
+            text(str, xRight - w, yy, size, font, color);
+          }
+          function hline(yy) {
+            page.drawLine({ start: { x: M, y: yy }, end: { x: W - M, y: yy }, thickness: 0.75, color: lineC });
+          }
+          function drawItemsHeader() {
+            text('Description', M, y, 11, bold);
+            text('Qty', 340, y, 11, bold);
+            text('Rate', 400, y, 11, bold);
+            right('Amount', W - M, y, 11, bold);
+            y -= 8;
+            hline(y);
+            y -= 18;
+          }
+          text('INVOICE', M, y - 24, 26, bold, accent);
+          y -= 40;
+          text('Invoice no: ' + (d.invNo || ''), M, y, 11, bold); y -= 16;
+          text('Invoice date: ' + (d.invDate || ''), M, y, 11, helv, soft); y -= 16;
+          text('Due date: ' + (d.dueDate || ''), M, y, 11, helv, soft); y -= 24;
+          hline(y); y -= 24;
+          text('From', M, y, 11, bold, muted); text('Bill to', W / 2, y, 11, bold, muted); y -= 16;
+          text(truncate(d.bizName || '-', 40), M, y, 11); text(truncate(d.clientName || '-', 40), W / 2, y, 11); y -= 16;
+          text(truncate(d.bizContact || '', 48), M, y, 10, helv, soft); text(truncate(d.clientContact || '', 48), W / 2, y, 10, helv, soft); y -= 26;
+          drawItemsHeader();
+          (d.items || []).forEach(function (it) {
+            if (y < 170) {
+              page = doc.addPage([W, H]);
+              y = H - M;
+              drawItemsHeader();
+            }
+            var amt = round2(clampNum(it.qty, 0, 1000000) * clampNum(it.rate, 0, 1000000000));
+            text(truncate(it.desc || 'Item', 46), M, y, 11);
+            text(String(clampNum(it.qty, 0, 1000000)), 340, y, 11);
+            text(fmtMoney(it.rate, d.currency), 400, y, 11);
+            right(fmtMoney(amt, d.currency), W - M, y, 11);
+            y -= 18;
+          });
+          y += 8;
+          hline(y); y -= 22;
+          function totalRow(label, val, big) {
+            var size = big ? 14 : 11;
+            var f = big ? bold : helv;
+            text(label, 340, y, size, f);
+            right(fmtMoney(val, d.currency), W - M, y, size, f);
+            y -= big ? 22 : 18;
+          }
+          totalRow('Subtotal', d.totals.subtotal, false);
+          if (d.totals.discount > 0) totalRow('Discount', -d.totals.discount, false);
+          if (d.totals.tax > 0) totalRow('GST / tax (' + d.gstLabel + ')', d.totals.tax, false);
+          totalRow('Grand total', d.totals.total, true);
+          y -= 6;
+          if (d.notes) {
+            if (y < 150) { page = doc.addPage([W, H]); y = H - M; }
+            text('Notes', M, y, 11, bold, muted); y -= 16;
+            text(truncate(d.notes, 200), M, y, 10, helv, soft); y -= 22;
+          }
+          if (d.paySummary) {
+            if (y < 130) { page = doc.addPage([W, H]); y = H - M; }
+            text('Payment details', M, y, 11, bold, muted); y -= 16;
+            text(truncate(d.paySummary, 200), M, y, 10, helv, soft); y -= 22;
+          }
+          y -= 8;
+          hline(y); y -= 18;
+          text('Made with FreeToolBox — free invoice generator, no signup.', M, y, 9, helv, muted); y -= 14;
+          text('This is a free invoice document, not tax advice.', M, y, 9, helv, muted);
+          doc.setTitle('Invoice ' + (d.invNo || ''));
+          doc.setCreator('FreeToolBox');
+          return await doc.save();
+        }
+        /* PURE-LOGIC-END */
+
+        var currency = 'PKR';
+        var items = [{ desc: '', qty: 1, rate: 0 }, { desc: '', qty: 1, rate: 0 }];
+
+        var curPkr = document.getElementById('ivCurPkr');
+        var curUsd = document.getElementById('ivCurUsd');
+        var bizName = document.getElementById('ivBizName');
+        var bizContact = document.getElementById('ivBizContact');
+        var clientName = document.getElementById('ivClientName');
+        var clientContact = document.getElementById('ivClientContact');
+        var invNo = document.getElementById('ivInvNo');
+        var invDate = document.getElementById('ivInvDate');
+        var dueDate = document.getElementById('ivDueDate');
+        var itemList = document.getElementById('ivItemList');
+        var addItemBtn = document.getElementById('ivAddItem');
+        var discType = document.getElementById('ivDiscType');
+        var discVal = document.getElementById('ivDiscVal');
+        var gstInput = document.getElementById('ivGst');
+        var notesInput = document.getElementById('ivNotes');
+        var payBank = document.getElementById('ivPayBank');
+        var payJazz = document.getElementById('ivPayJazz');
+        var payEasy = document.getElementById('ivPayEasy');
+        var subtotalEl = document.getElementById('ivSubtotal');
+        var discountEl = document.getElementById('ivDiscount');
+        var taxEl = document.getElementById('ivTax');
+        var grandEl = document.getElementById('ivGrand');
+        var discLabelEl = document.getElementById('ivDiscLabel');
+        var gstLabelEl = document.getElementById('ivGstLabel');
+        var pdfBtn = document.getElementById('ivPdfBtn');
+        var printBtn = document.getElementById('ivPrintBtn');
+        var waBtn = document.getElementById('ivWaBtn');
+        var statusEl = document.getElementById('ivStatus');
+        var previewEl = document.getElementById('ivPreview');
+
+        function setStatus(msg, kind) {
+          statusEl.textContent = msg || '';
+          statusEl.className = 'mp-status' + (kind ? ' ' + kind : '');
+        }
+        function escapeHtml(s) {
+          return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function localDateStr(d) {
+          var y = d.getFullYear();
+          var m = ('0' + (d.getMonth() + 1)).slice(-2);
+          var day = ('0' + d.getDate()).slice(-2);
+          return y + '-' + m + '-' + day;
+        }
+        function readDiscount() {
+          if (discType.value === 'percent') return { type: 'percent', value: clampNum(discVal.value, 0, 100) };
+          if (discType.value === 'fixed') return { type: 'fixed', value: clampNum(discVal.value, 0, 1000000000) };
+          return { type: 'none', value: 0 };
+        }
+        function readGst() { return clampNum(gstInput.value, 0, 100); }
+        function gatherData() {
+          var discount = readDiscount();
+          var gst = readGst();
+          var totals = calcTotals(items, discount, gst);
+          var payParts = [];
+          if (payBank.value.trim()) payParts.push('Bank: ' + payBank.value.trim());
+          if (payJazz.value.trim()) payParts.push('JazzCash: ' + payJazz.value.trim());
+          if (payEasy.value.trim()) payParts.push('EasyPaisa: ' + payEasy.value.trim());
+          return {
+            currency: currency,
+            bizName: bizName.value.trim(),
+            bizContact: bizContact.value.trim(),
+            clientName: clientName.value.trim(),
+            clientContact: clientContact.value.trim(),
+            invNo: invNo.value.trim(),
+            invDate: invDate.value,
+            dueDate: dueDate.value,
+            items: items.map(function (it) { return { desc: it.desc, qty: it.qty, rate: it.rate }; }),
+            discount: discount,
+            gstPct: gst,
+            gstLabel: (gst % 1 === 0 ? String(gst) : String(gst)) + '%',
+            totals: totals,
+            notes: notesInput.value.trim(),
+            paySummary: payParts.join(' · ')
+          };
+        }
+        function renderItems() {
+          var html = '';
+          items.forEach(function (it, i) {
+            var amt = round2(clampNum(it.qty, 0, 1000000) * clampNum(it.rate, 0, 1000000000));
+            html += '<div class="iv-row" data-i="' + i + '">'
+              + '<input class="iv-input iv-desc" type="text" placeholder="Item description" maxlength="120" value="' + escapeHtml(it.desc) + '" aria-label="Item description" />'
+              + '<input class="iv-input iv-qty" type="number" min="0" step="any" placeholder="1" value="' + (it.qty === 0 ? '' : it.qty) + '" aria-label="Quantity" />'
+              + '<input class="iv-input iv-rate" type="number" min="0" step="any" placeholder="0" value="' + (it.rate === 0 ? '' : it.rate) + '" aria-label="Rate" />'
+              + '<span class="iv-amt" data-amt="' + i + '">' + escapeHtml(fmtMoney(amt, currency)) + '</span>'
+              + '<button type="button" class="iv-rm" data-rm="' + i + '"' + (items.length === 1 ? ' disabled' : '') + ' aria-label="Remove item">×</button>'
+              + '</div>';
+          });
+          itemList.innerHTML = html;
+        }
+        function renderPreview(d) {
+          var rows = '';
+          d.items.forEach(function (it) {
+            var amt = round2(clampNum(it.qty, 0, 1000000) * clampNum(it.rate, 0, 1000000000));
+            rows += '<tr><td>' + escapeHtml(it.desc || 'Item') + '</td><td class="num">' + escapeHtml(String(clampNum(it.qty, 0, 1000000))) + '</td><td class="num">' + escapeHtml(fmtMoney(it.rate, d.currency)) + '</td><td class="num">' + escapeHtml(fmtMoney(amt, d.currency)) + '</td></tr>';
+          });
+          var pay = d.paySummary ? '<p class="pv-note"><b>Payment details:</b> ' + escapeHtml(d.paySummary) + '</p>' : '';
+          var notes = d.notes ? '<p class="pv-note">' + escapeHtml(d.notes) + '</p>' : '';
+          previewEl.innerHTML = '<h3>INVOICE</h3>'
+            + '<p class="pv-meta">Invoice no: <b>' + escapeHtml(d.invNo || '-') + '</b> &nbsp;·&nbsp; Invoice date: ' + escapeHtml(d.invDate || '-') + ' &nbsp;·&nbsp; Due date: ' + escapeHtml(d.dueDate || '-') + '</p>'
+            + '<div class="pv-cols"><div><b>From</b><p>' + escapeHtml(d.bizName || '-') + '<br />' + escapeHtml(d.bizContact || '') + '</p></div>'
+            + '<div><b>Bill to</b><p>' + escapeHtml(d.clientName || '-') + '<br />' + escapeHtml(d.clientContact || '') + '</p></div></div>'
+            + '<table><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>' + rows + '</table>'
+            + '<div class="pv-tot"><div>Subtotal: ' + escapeHtml(fmtMoney(d.totals.subtotal, d.currency)) + '</div>'
+            + (d.totals.discount > 0 ? '<div>Discount: −' + escapeHtml(fmtMoney(d.totals.discount, d.currency)) + '</div>' : '')
+            + (d.totals.tax > 0 ? '<div>GST / tax (' + escapeHtml(d.gstLabel) + '): ' + escapeHtml(fmtMoney(d.totals.tax, d.currency)) + '</div>' : '')
+            + '<div class="grand">Grand total: ' + escapeHtml(fmtMoney(d.totals.total, d.currency)) + '</div></div>'
+            + notes + pay
+            + '<p class="pv-foot">Made with FreeToolBox — free invoice generator, no signup. This is a free invoice document, not tax advice.</p>';
+        }
+        function recalc() {
+          var d = gatherData();
+          subtotalEl.textContent = fmtMoney(d.totals.subtotal, currency);
+          discountEl.textContent = fmtMoney(d.totals.discount, currency);
+          taxEl.textContent = fmtMoney(d.totals.tax, currency);
+          grandEl.textContent = fmtMoney(d.totals.total, currency);
+          discLabelEl.textContent = d.discount.type === 'percent' ? 'Discount (' + d.discount.value + '%)' : (d.discount.type === 'fixed' ? 'Discount (fixed)' : 'Discount');
+          gstLabelEl.textContent = 'GST / tax (' + d.gstLabel + ')';
+          renderPreview(d);
+          return d;
+        }
+        function updateRowAmounts() {
+          items.forEach(function (it, i) {
+            var amt = round2(clampNum(it.qty, 0, 1000000) * clampNum(it.rate, 0, 1000000000));
+            var el = itemList.querySelector('[data-amt="' + i + '"]');
+            if (el) el.textContent = fmtMoney(amt, currency);
+          });
+        }
+        itemList.addEventListener('input', function (e) {
+          var row = e.target.closest('.iv-row');
+          if (!row) return;
+          var i = parseInt(row.getAttribute('data-i'), 10);
+          if (e.target.classList.contains('iv-desc')) items[i].desc = e.target.value;
+          else if (e.target.classList.contains('iv-qty')) items[i].qty = e.target.value;
+          else if (e.target.classList.contains('iv-rate')) items[i].rate = e.target.value;
+          updateRowAmounts();
+          recalc();
+        });
+        itemList.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-rm]');
+          if (!btn || btn.disabled) return;
+          var i = parseInt(btn.getAttribute('data-rm'), 10);
+          items.splice(i, 1);
+          renderItems();
+          recalc();
+        });
+        addItemBtn.addEventListener('click', function () {
+          items.push({ desc: '', qty: 1, rate: 0 });
+          renderItems();
+          recalc();
+        });
+        [bizName, bizContact, clientName, clientContact, invNo, invDate, dueDate, discVal, gstInput, notesInput, payBank, payJazz, payEasy].forEach(function (el) {
+          el.addEventListener('input', recalc);
+        });
+        discType.addEventListener('change', function () {
+          discVal.disabled = discType.value === 'none';
+          if (discType.value === 'none') discVal.value = '';
+          recalc();
+        });
+        function setCurrency(c) {
+          currency = c;
+          curPkr.classList.toggle('on', c === 'PKR');
+          curUsd.classList.toggle('on', c === 'USD');
+          renderItems();
+          recalc();
+        }
+        curPkr.addEventListener('click', function () { setCurrency('PKR'); });
+        curUsd.addEventListener('click', function () { setCurrency('USD'); });
+        pdfBtn.addEventListener('click', async function () {
+          if (typeof window.PDFLib === 'undefined') {
+            setStatus('PDF library could not load. Reload the page and try again.', 'err');
+            return;
+          }
+          pdfBtn.disabled = true;
+          setStatus('Making your PDF…');
+          try {
+            var d = recalc();
+            var bytes = await buildInvoicePdf(window.PDFLib, d);
+            var url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = invoiceFileName(d.invNo);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+            setStatus('Done. Your invoice PDF is downloading.', 'ok');
+          } catch (err) {
+            setStatus('PDF failed: ' + (err && err.message ? err.message : 'unknown error'), 'err');
+          }
+          pdfBtn.disabled = false;
+        });
+        printBtn.addEventListener('click', function () { window.print(); });
+        waBtn.addEventListener('click', function () {
+          var d = recalc();
+          var url = 'https://wa.me/?text=' + encodeURIComponent(buildWhatsAppText(d));
+          window.open(url, '_blank');
+          setStatus('WhatsApp opened with your invoice summary. Attach the downloaded PDF in the chat yourself.', 'ok');
+        });
+        if (!invNo.value) invNo.value = defaultInvNo(new Date());
+        if (!invDate.value) invDate.value = localDateStr(new Date());
+        if (!dueDate.value) {
+          var due = new Date();
+          due.setDate(due.getDate() + 14);
+          dueDate.value = localDateStr(due);
+        }
+        renderItems();
+        recalc();
+      })();
+    </script>
+  </body>
+</html>
+</html>
