@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Percentage Calculator — Free, No Signup | FreeToolBox</title>
+    <meta name="description" content="Free percentage calculator with four modes: percentage of a number, discount, marks percentage, increase or decrease, and add or remove GST or tax. Plain answer sentence with a copy button. No signup." />
+    <meta name="keywords" content="percentage calculator, percent calculator, discount calculator, marks percentage calculator, percentage increase calculator, add gst calculator, remove tax percentage" />
+    <link rel="canonical" href="https://freetoolbox.tech/percentage-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeToolBox" />
+    <meta property="og:title" content="Percentage Calculator — Free, No Signup | FreeToolBox" />
+    <meta property="og:description" content="Four everyday percentage jobs on one page: discount, marks, salary increase and add or remove tax — each answered in a plain sentence. Free, no signup." />
+    <meta property="og:url" content="https://freetoolbox.tech/percentage-calculator/" />
+    <meta property="og:image" content="https://freetoolbox.tech/assets/freetoolbox-screenshot.png" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Percentage Calculator",
+  "url": "https://freetoolbox.tech/percentage-calculator/",
+  "description": "A free percentage calculator that runs in your browser. Percentage of a number with discount final price, marks percentage, percentage increase or decrease, and add or remove a percentage for GST or tax — each result as a plain sentence with a copy button. No signup and no daily limit.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "FreeToolBox",
+    "url": "https://freetoolbox.tech"
+  }
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-2: #efede7;
+        --ink: #17140f;
+        --ink-soft: #45403a;
+        --muted: #7a7468;
+        --line: #ddd9cf;
+        --accent: #ff4b1f;
+        --accent-deep: #d93a12;
+        --accent-soft: #ffe9e2;
+        --ok: #1d7a4f;
+        --shadow: 0 18px 44px rgba(23, 20, 15, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1d1b18;
+          --surface-2: #262320;
+          --ink: #f3f0e9;
+          --ink-soft: #cfc9bd;
+          --muted: #9a937f;
+          --line: #35312b;
+          --accent: #ff5a2a;
+          --accent-deep: #ff6c40;
+          --accent-soft: #3a211a;
+          --ok: #4cc084;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- brand header ---------- */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 0 2px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 46px; height: 46px; flex: none; display: block; border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(255, 75, 31, 0.30);
+      }
+      .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+      .brand-name .box { color: var(--accent-deep); }
+      .header-tool {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        background: var(--surface); white-space: nowrap;
+      }
+      .header-tool b { color: var(--accent-deep); font-weight: 600; }
+      @media (max-width: 560px) {
+        .header-tool { display: none; }
+        .brand-mark { width: 40px; height: 40px; }
+        .brand-name { font-size: 19px; }
+      }
+
+      /* ---------- header nav ---------- */
+      .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-nav a {
+        font-size: 14px; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+        padding: 8px 12px; border-radius: 999px;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .site-nav a.nav-blog { background: var(--ink); color: var(--bg); }
+      .site-nav a.nav-blog:hover { background: var(--accent); color: #fff; }
+      @media (max-width: 700px) { .site-nav a:not(.nav-blog) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        background: var(--surface);
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+      h1 {
+        font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 900;
+        letter-spacing: -0.025em; margin: 20px 0 14px; max-width: 12.5em;
+      }
+      h1 .hl {
+        background-image: linear-gradient(var(--accent), var(--accent));
+        background-repeat: no-repeat; background-size: 100% 0.14em;
+        background-position: 0 96%; padding-bottom: 0.04em;
+      }
+      .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 56ch; margin: 0; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(255, 75, 31, 0.32); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+
+      /* ---------- tool panel ---------- */
+      .tool { padding: 26px 0 10px; }
+      .mp-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px;
+      }
+      .mp-panel h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+      .mp-sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
+      .mp-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .mp-status { margin-top: 14px; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); min-height: 22px; }
+      .mp-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+      /* ---------- tip calculator ---------- */
+      .tc-field { margin-bottom: 14px; }
+      .tc-field > label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+      .tc-hint { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+      .tc-input {
+        width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .tc-input:focus { border-color: var(--accent); background: var(--surface); }
+      .tc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+      .tc-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .tc-toggle button {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800;
+        font-size: 14.5px; padding: 9px 20px; background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-toggle button.on { background: var(--ink); color: var(--bg); }
+      .tc-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tc-preset {
+        appearance: none; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px;
+        padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-preset:hover { border-color: var(--ink); color: var(--ink); }
+      .tc-preset.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .tc-custom { display: flex; align-items: center; gap: 8px; }
+      .tc-custom .tc-input { max-width: 130px; }
+      .tc-custom span { font-weight: 700; color: var(--ink-soft); }
+      .tc-totals { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 16px 18px; }
+      .tc-totals .trow { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 4px 0; }
+      .tc-totals .trow span:first-child { color: var(--ink-soft); font-weight: 600; }
+      .tc-totals .trow span:last-child { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .tc-totals .grand { border-top: 1.5px solid var(--line); margin-top: 8px; padding-top: 10px; }
+      .tc-totals .grand span { font-size: 19px; font-weight: 800; color: var(--ink); }
+      .tc-totals .grand span:last-child { font-size: 19px; }
+      .tc-round-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-soft); font-weight: 600; min-height: 20px; }
+      @media (max-width: 640px) {
+        .tc-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- info sections ---------- */
+      section.info { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n {
+        font-size: 40px; font-weight: 900; line-height: 1; color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .card p, .card li { color: var(--ink-soft); font-size: 15px; }
+      .card p { margin: 0 0 10px; }
+      .card ul { margin: 0; padding-left: 20px; }
+      .card li { margin-bottom: 7px; }
+      .card li::marker { color: var(--accent); }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; margin-bottom: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { color: var(--ink-soft); margin: 10px 0 2px; font-size: 15px; }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .foot-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .foot-brand .fb-name { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+      .foot-brand .fb-name .box { color: var(--accent-deep); }
+      .foot-brand .fb-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+      .foot-row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+      .foot-row p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+      .soon { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
+      .soon b { color: var(--accent-deep); }
+
+      @media (max-width: 860px) {
+        .steps, .two-col { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      /* ---------- mobile hamburger menu ---------- */
+      .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+      .nav-burger { display: none; }
+      @media (max-width: 720px) {
+        .site-header { flex-wrap: wrap; position: relative; }
+        .nav-burger {
+          display: inline-flex; align-items: center; justify-content: center; flex: none;
+          margin-left: auto; width: 42px; height: 42px; border-radius: 12px;
+          border: 1px solid var(--line); background: var(--surface-2);
+          color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .site-nav { display: none; }
+        .nav-toggle:checked ~ .site-nav {
+          display: flex; flex-direction: column; align-items: stretch;
+          flex: 0 0 100%; gap: 4px; padding: 12px 0 6px;
+        }
+        .nav-toggle:checked ~ .site-nav a { display: block; }
+        .site-nav details.nav-drop { width: 100%; }
+        .site-nav details.nav-drop .drop-menu {
+          position: static; min-width: 0; box-shadow: none; border: 0;
+          padding: 2px 0 2px 12px; background: transparent;
+        }
+        .header-tool { display: none; }
+      }
+
+      /* ---------- percentage calculator ---------- */
+      .pc-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+      .pc-tab {
+        appearance: none; cursor: pointer; font: inherit; font-weight: 800; font-size: 14.5px;
+        padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .pc-tab:hover { border-color: var(--ink); color: var(--ink); }
+      .pc-tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .pc-panel[hidden] { display: none; }
+      .pc-field { margin-bottom: 14px; }
+      .pc-field > label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+      .pc-hint { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+      .pc-input {
+        width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .pc-input:focus { border-color: var(--accent); background: var(--surface); }
+      .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+      .pc-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .pc-toggle button {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800;
+        font-size: 14.5px; padding: 9px 20px; background: var(--surface); color: var(--ink-soft);
+      }
+      .pc-toggle button.on { background: var(--ink); color: var(--bg); }
+      .pc-result {
+        margin-top: 18px; border: 1px solid var(--line); border-radius: 14px;
+        background: var(--surface-2); padding: 18px;
+      }
+      .pc-sentence { margin: 0; font-size: clamp(17px, 2.4vw, 21px); font-weight: 700; line-height: 1.45; }
+      .pc-sentence b { color: var(--accent-deep); }
+      .pc-result .mp-actions { margin-top: 14px; }
+      .pc-copy[disabled] { opacity: .5; cursor: default; box-shadow: none; }
+      @media (max-width: 640px) {
+        .pc-grid { grid-template-columns: 1fr; }
+        .pc-tab { flex: 1 1 42%; text-align: center; padding: 10px 8px; }
+        .mp-panel { padding: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="FreeToolBox — home">
+          <img class="brand-mark" src="/assets/logo.svg" alt="" width="46" height="46" />
+          <span>
+            <span class="brand-name">FreeTool<span class="box">Box</span></span>
+          </span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu">☰</label>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/blog/" class="nav-blog">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <span class="header-tool">Tool 13 — <b>Percentage Calculator</b></span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="kicker"><span class="dot"></span> Free · No sign-up · Runs in your browser</span>
+        <h1>Percentage Calculator — <span class="hl">Free, No Signup</span></h1>
+        <p class="sub">Four everyday percentage jobs on one page: <strong>discounts, exam marks, salary increase, and adding or removing GST or tax</strong>. Every answer comes as a plain sentence you can copy. No signup, no watermark and no daily limit.</p>
+      </section>
+
+      <section class="tool" aria-label="Percentage Calculator tool">
+        <div class="mp-panel" id="percentage-tool">
+          <h2>Work out your percentage</h2>
+          <p class="mp-sub">Pick a mode, type your numbers, and the answer updates as you type. Nothing is uploaded.</p>
+          <div class="pc-tabs" role="tablist" aria-label="Percentage modes">
+            <button type="button" class="pc-tab on" data-mode="of" role="tab" aria-selected="true">% of a number</button>
+            <button type="button" class="pc-tab" data-mode="what" role="tab" aria-selected="false">What percent?</button>
+            <button type="button" class="pc-tab" data-mode="change" role="tab" aria-selected="false">Increase / decrease</button>
+            <button type="button" class="pc-tab" data-mode="tax" role="tab" aria-selected="false">Add / remove %</button>
+          </div>
+
+          <div class="pc-panel" data-panel="of">
+            <div class="pc-grid">
+              <div class="pc-field">
+                <label for="pcOfPct">Percentage (%)</label>
+                <input class="pc-input" id="pcOfPct" type="number" min="0" step="any" placeholder="e.g. 20" inputmode="decimal" />
+              </div>
+              <div class="pc-field">
+                <label for="pcOfAmount">Of this amount</label>
+                <input class="pc-input" id="pcOfAmount" type="number" min="0" step="any" placeholder="e.g. 4840" inputmode="decimal" />
+                <p class="pc-hint">For a discount, this is the original price — you also get the price after discount.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-panel" data-panel="what" hidden>
+            <div class="pc-grid">
+              <div class="pc-field">
+                <label for="pcWhatPart">Obtained / part</label>
+                <input class="pc-input" id="pcWhatPart" type="number" min="0" step="any" placeholder="e.g. 450 marks" inputmode="decimal" />
+              </div>
+              <div class="pc-field">
+                <label for="pcWhatTotal">Total</label>
+                <input class="pc-input" id="pcWhatTotal" type="number" min="0" step="any" placeholder="e.g. 600 total marks" inputmode="decimal" />
+                <p class="pc-hint">Made for exam marks, but it works for any part of a whole.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-panel" data-panel="change" hidden>
+            <div class="pc-grid">
+              <div class="pc-field">
+                <label for="pcOldVal">Old value</label>
+                <input class="pc-input" id="pcOldVal" type="number" min="0" step="any" placeholder="e.g. 50000 old salary" inputmode="decimal" />
+              </div>
+              <div class="pc-field">
+                <label for="pcNewVal">New value</label>
+                <input class="pc-input" id="pcNewVal" type="number" min="0" step="any" placeholder="e.g. 55000 new salary" inputmode="decimal" />
+                <p class="pc-hint">Salary increase, price change — the result is signed: + for increase, − for decrease.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-panel" data-panel="tax" hidden>
+            <div class="pc-field">
+              <label>Add or remove?</label>
+              <div class="pc-toggle" role="group" aria-label="Add or remove percentage">
+                <button type="button" id="pcTaxAdd" class="on">Add %</button>
+                <button type="button" id="pcTaxRemove">Remove %</button>
+              </div>
+              <p class="pc-hint">GST or tax style. You enter the rate yourself — this tool does not claim any country's current tax rate.</p>
+            </div>
+            <div class="pc-grid">
+              <div class="pc-field">
+                <label for="pcTaxAmount">Amount</label>
+                <input class="pc-input" id="pcTaxAmount" type="number" min="0" step="any" placeholder="e.g. 4840" inputmode="decimal" />
+              </div>
+              <div class="pc-field">
+                <label for="pcTaxPct">Percentage (%)</label>
+                <input class="pc-input" id="pcTaxPct" type="number" min="0" step="any" placeholder="e.g. 18" inputmode="decimal" />
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-result" aria-live="polite">
+            <p class="pc-sentence" id="pcSentence">Type your numbers above and the answer will appear here as a plain sentence.</p>
+            <div class="mp-actions">
+              <button class="btn btn-accent pc-copy" id="pcCopyBtn" type="button" disabled>Copy answer</button>
+              <button class="btn btn-ghost" id="pcResetBtn" type="button">Reset</button>
+            </div>
+          </div>
+          <p class="mp-status" id="pcStatus" aria-live="polite"></p>
+          <p class="mp-note">Everything runs on this page, on your device. Your numbers are never uploaded or stored, and closing the tab leaves nothing behind. Results are rounded to 2 decimal places. The tool calculates — for tax, you enter the rate that applies to you.</p>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="pc-how-h">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="pc-how-h">How to use the four modes</h2></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Pick your job</h3><p>Discount, marks, salary change, or GST and tax — tap the tab that matches what you are working out. Each mode asks only for the numbers it needs.</p></div>
+          <div class="step"><div class="n">2</div><h3>Type the numbers</h3><p>Decimals are fine, like 12.5%. The answer updates as you type, rounded to 2 decimal places with trailing zeros trimmed.</p></div>
+          <div class="step"><div class="n">3</div><h3>Copy the sentence</h3><p>Every result is a full plain sentence, not just a number. Tap Copy answer and paste it into WhatsApp, a message or your notes.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="pc-examples-h">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="pc-examples-h">Worked examples</h2></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Discount: 20% off Rs 4,840</h3>
+            <p>20 ÷ 100 × 4,840 = 968. So 20% of 4,840 is <strong>968</strong>, and the price after a 20% discount is 4,840 − 968 = <strong>3,872</strong>.</p>
+          </div>
+          <div class="card">
+            <h3>Marks: 450 out of 600</h3>
+            <p>450 ÷ 600 × 100 = 75. So 450 out of 600 marks is <strong>75%</strong>.</p>
+          </div>
+          <div class="card">
+            <h3>Salary increase: 50,000 to 55,000</h3>
+            <p>(55,000 − 50,000) ÷ 50,000 × 100 = 10. Going from 50,000 to 55,000 is a <strong>+10%</strong> increase.</p>
+          </div>
+          <div class="card">
+            <h3>Adding tax: 18% on 1,000</h3>
+            <p>18 ÷ 100 × 1,000 = 180. Adding 18% to 1,000 gives a tax amount of <strong>180</strong> and a final amount of <strong>1,180</strong>. Removing 18% from 1,180 takes you back to 1,000 — the rate is one you enter, not a claim about any country's tax.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="pc-know-h">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="pc-know-h">Good to know</h2></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>One page, four jobs</h3>
+            <p>Most percentage calculators are a single bare form. This one covers the jobs people actually bring — discount, marks, salary change and tax — without hunting for a different tool each time.</p>
+          </div>
+          <div class="card">
+            <h3>Answers in plain sentences</h3>
+            <p>A bare number is easy to misread. Each mode answers in a full sentence with the numbers in it, so you can copy it and send it as it is.</p>
+          </div>
+          <div class="card">
+            <h3>Removing a percentage is not subtracting it</h3>
+            <p>If 1,180 already includes 18% tax, removing the tax means dividing by 1.18 — that gives 1,000. Subtracting 18% of 1,180 would give the wrong answer. The Remove mode does the division for you.</p>
+          </div>
+          <div class="card">
+            <h3>Private by design</h3>
+            <p>The maths happens on this page, on your device. No signup, no uploads, no stored numbers — close the tab and nothing remains.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info" id="faq" aria-labelledby="pc-faq-h">
+        <div class="sec-head"><span class="sec-num">04</span><h2 id="pc-faq-h">Percentage Calculator FAQ</h2></div>
+        <details class="faq">
+          <summary>Is the percentage calculator free?</summary>
+          <p>Yes. No signup, no watermark and no daily limit. Use all four modes as often as you like.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I calculate a discount?</summary>
+          <p>Use the % of a number mode: enter the discount percentage and the original price. You get the amount off and the final price after discount, in one sentence. For example, 20% off 4,840 is 968 off, so you pay 3,872.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I calculate my marks percentage?</summary>
+          <p>Use the What percent mode: enter your obtained marks and the total marks. 450 out of 600 is 75%. The formula is obtained ÷ total × 100.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I work out a salary increase percentage?</summary>
+          <p>Use the Increase / decrease mode: enter the old salary and the new salary. From 50,000 to 55,000 is +10%. A drop shows with a minus sign, so 100 down to 80 is −20%.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I add or remove GST or tax?</summary>
+          <p>Use the Add / remove % mode and enter the rate that applies to you — the tool does not hard-code any country's tax rate. Add shows the tax amount and the final amount. Remove works backwards from a tax-inclusive amount: removing 18% from 1,180 gives 1,000.</p>
+        </details>
+        <details class="faq">
+          <summary>Are my numbers uploaded anywhere?</summary>
+          <p>No. The calculation happens on this page, on your device. Your numbers never leave your computer or phone, and closing the tab leaves nothing behind.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I use decimal percentages?</summary>
+          <p>Yes. Percentages like 12.5% work in every mode, and results are rounded to 2 decimal places with trailing zeros trimmed.</p>
+        </details>
+      </section>
+
+      <nav aria-label="More tools" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
+        <span style="color:var(--muted);font-weight:600">More tools:</span>
+        <a href="/" style="color:var(--ink-soft)">Background Remover</a><a href="/image-compressor/" style="color:var(--ink-soft)">Image Compressor</a><a href="/image-resizer/" style="color:var(--ink-soft)">Image Resizer</a><a href="/image-upscaler/" style="color:var(--ink-soft)">Image Upscaler</a><a href="/photo-editor/" style="color:var(--ink-soft)">Photo Editor</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter</a><a href="/click-test/" style="color:var(--ink-soft)">Click Test</a><a href="/zakat-calculator/" style="color:var(--ink-soft)">Zakat Calculator</a><a href="/merge-pdf/" style="color:var(--ink-soft)">Merge PDF</a><a href="/invoice-generator/" style="color:var(--ink-soft)">Invoice Generator</a><a href="/tip-calculator/" style="color:var(--ink-soft)">Tip Calculator</a><a href="/scientific-calculator/" style="color:var(--ink-soft)">Scientific Calculator</a><a href="/percentage-calculator/" style="color:var(--ink-soft)">Percentage Calculator</a>
+      </nav>
+
+      <footer>
+        <div class="foot-brand">
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
+          <span class="fb-name">FreeTool<span class="box">Box</span></span>
+          <span class="fb-sub">freetoolbox.tech</span>
+        </div>
+        <nav aria-label="Blog guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">Blog:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG alternative</a>
+          <a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make logo transparent</a>
+          <a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to make a transparent PNG</a>
+          <a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP</a>
+          <a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove background from product photos</a>
+          <a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove background from photo</a>
+          <a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix rough edges after background removal</a>
+          <a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo editor online</a>
+          <a href="/make-image-transparent/" style="color:var(--ink-soft)">Make image transparent</a>
+          <a href="/image-resizer-free/" style="color:var(--ink-soft)">Image resizer free</a>
+          <a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to fix grainy photos</a>
+          <a href="/erase-background/" style="color:var(--ink-soft)">Erase background</a>
+          <a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI upscale image</a>
+          <a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free photo enhancer</a>
+          <a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent background maker</a>
+          <a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI image enhancer</a>
+          <a href="/image-converter/" style="color:var(--ink-soft)">Image converter</a>
+          <a href="/ai-editor/" style="color:var(--ink-soft)">AI editor</a>
+          <a href="/best-free-editing-software/" style="color:var(--ink-soft)">Best free editing software</a>
+          <a href="/crop-images/" style="color:var(--ink-soft)">Crop images</a>
+          <a href="/unblur-photo/" style="color:var(--ink-soft)">Unblur photo</a>
+          <a href="/youtube-thumbnail-resizer/" style="color:var(--ink-soft)">YouTube thumbnail resizer</a>
+          <a href="/pfp-cropper/" style="color:var(--ink-soft)">PFP cropper</a>
+          <a href="/shrink-image-size/" style="color:var(--ink-soft)">Shrink image size</a>
+          <a href="/remove-background-from-product-photo/" style="color:var(--ink-soft)">Remove background from product photo</a>
+          <a href="/how-to-calculate-zakat/" style="color:var(--ink-soft)">How to calculate Zakat</a>
+        </nav>
+        <div class="foot-row">
+          <p>FreeToolBox makes free tools that run in your browser. No accounts, no uploads, no watermarks — open a tool and use it.</p>
+          <span class="soon">MORE FREE TOOLS COMING — <b>WORD COUNTER</b></span>
+        </div>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        /* PURE-LOGIC-START */
+        function round2(x) {
+          var r = Math.round((x + (x >= 0 ? Number.EPSILON : -Number.EPSILON)) * 100) / 100;
+          return r === 0 ? 0 : r;
+        }
+        function fmt(n) {
+          var r = round2(n);
+          var neg = r < 0;
+          var s = Math.abs(r).toLocaleString('en-US', {
+            minimumFractionDigits: (Math.abs(r) % 1 === 0 ? 0 : 2),
+            maximumFractionDigits: 2
+          });
+          if (s.indexOf('.') !== -1) s = s.replace(/0+$/, '').replace(/\.$/, '');
+          return (neg ? '-' : '') + s;
+        }
+        function parseInput(v) {
+          if (v === null || v === undefined) return null;
+          var t = String(v).trim();
+          if (t === '') return null;
+          var n = parseFloat(t);
+          if (!isFinite(n)) return null;
+          return n;
+        }
+        function bad(label) {
+          return { ok: false, error: label + ' cannot be negative. Enter 0 or a positive number.' };
+        }
+        function pctOf(pctRaw, amountRaw) {
+          var pct = parseInput(pctRaw), amount = parseInput(amountRaw);
+          if (pct === null || amount === null) return { ok: false, empty: true };
+          if (pct < 0) return bad('Percentage');
+          if (amount < 0) return bad('Amount');
+          var value = round2(amount * pct / 100);
+          var after = round2(amount - value);
+          return {
+            ok: true, pct: pct, amount: amount, value: value, after: after,
+            sentence: fmt(pct) + '% of ' + fmt(amount) + ' is ' + fmt(value) +
+              '. With a ' + fmt(pct) + '% discount on ' + fmt(amount) +
+              ', you save ' + fmt(value) + ' and pay ' + fmt(after) + '.'
+          };
+        }
+        function whatPercent(partRaw, totalRaw) {
+          var part = parseInput(partRaw), total = parseInput(totalRaw);
+          if (part === null || total === null) return { ok: false, empty: true };
+          if (part < 0) return bad('Obtained marks');
+          if (total < 0) return bad('Total');
+          if (total === 0) return { ok: false, error: 'Total cannot be 0 — a percentage of nothing is not defined. Enter a total above 0.' };
+          var pct = round2(part / total * 100);
+          return {
+            ok: true, part: part, total: total, pct: pct,
+            sentence: fmt(part) + ' out of ' + fmt(total) + ' is ' + fmt(pct) + '%.'
+          };
+        }
+        function pctChange(oldRaw, newRaw) {
+          var oldV = parseInput(oldRaw), newV = parseInput(newRaw);
+          if (oldV === null || newV === null) return { ok: false, empty: true };
+          if (oldV < 0) return bad('Old value');
+          if (newV < 0) return bad('New value');
+          if (oldV === 0 && newV === 0) {
+            return { ok: true, oldV: 0, newV: 0, pct: 0, sentence: 'From 0 to 0 is no change: 0%.' };
+          }
+          if (oldV === 0) return { ok: false, error: 'Old value cannot be 0 — percentage change from 0 is not defined. Enter the starting value.' };
+          var pct = round2((newV - oldV) / oldV * 100);
+          var signed = (pct > 0 ? '+' : '') + fmt(pct).replace('-', '−');
+          var word = pct > 0 ? 'increase' : (pct < 0 ? 'decrease' : 'change');
+          return {
+            ok: true, oldV: oldV, newV: newV, pct: pct,
+            sentence: 'From ' + fmt(oldV) + ' to ' + fmt(newV) + ' is a ' + signed + '% ' + word + '.'
+          };
+        }
+        function addRemove(amountRaw, pctRaw, mode) {
+          var amount = parseInput(amountRaw), pct = parseInput(pctRaw);
+          if (amount === null || pct === null) return { ok: false, empty: true };
+          if (amount < 0) return bad('Amount');
+          if (pct < 0) return bad('Percentage');
+          if (mode === 'remove') {
+            var base = round2(amount / (1 + pct / 100));
+            var taxOut = round2(amount - base);
+            return {
+              ok: true, amount: amount, pct: pct, mode: 'remove', tax: taxOut, final: base,
+              sentence: fmt(amount) + ' with ' + fmt(pct) + '% removed is ' + fmt(base) +
+                ' (the ' + fmt(pct) + '% part inside it is ' + fmt(taxOut) + ').'
+            };
+          }
+          var tax = round2(amount * pct / 100);
+          var final = round2(amount + tax);
+          return {
+            ok: true, amount: amount, pct: pct, mode: 'add', tax: tax, final: final,
+            sentence: fmt(amount) + ' with ' + fmt(pct) + '% added is ' + fmt(final) +
+              ' (the ' + fmt(pct) + '% part is ' + fmt(tax) + ').'
+          };
+        }
+        /* PURE-LOGIC-END */
+
+        var mode = 'of';
+        var taxMode = 'add';
+        var currentSentence = '';
+
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.pc-tab'));
+        var panels = Array.prototype.slice.call(document.querySelectorAll('.pc-panel'));
+        var sentenceEl = document.getElementById('pcSentence');
+        var statusEl = document.getElementById('pcStatus');
+        var copyBtn = document.getElementById('pcCopyBtn');
+        var resetBtn = document.getElementById('pcResetBtn');
+        var taxAddBtn = document.getElementById('pcTaxAdd');
+        var taxRemoveBtn = document.getElementById('pcTaxRemove');
+        var inputs = {
+          ofPct: document.getElementById('pcOfPct'),
+          ofAmount: document.getElementById('pcOfAmount'),
+          whatPart: document.getElementById('pcWhatPart'),
+          whatTotal: document.getElementById('pcWhatTotal'),
+          oldVal: document.getElementById('pcOldVal'),
+          newVal: document.getElementById('pcNewVal'),
+          taxAmount: document.getElementById('pcTaxAmount'),
+          taxPct: document.getElementById('pcTaxPct')
+        };
+        var prompts = {
+          of: 'Enter a percentage and an amount — for example, 20% of 4,840 for a discount.',
+          what: 'Enter obtained marks and total marks — for example, 450 out of 600.',
+          change: 'Enter the old value and the new value — for example, salary 50,000 to 55,000.',
+          tax: 'Enter an amount and a percentage — for example, add 18% to 4,840.'
+        };
+
+        function setStatus(msg) { statusEl.textContent = msg || ''; }
+        function compute() {
+          if (mode === 'of') return pctOf(inputs.ofPct.value, inputs.ofAmount.value);
+          if (mode === 'what') return whatPercent(inputs.whatPart.value, inputs.whatTotal.value);
+          if (mode === 'change') return pctChange(inputs.oldVal.value, inputs.newVal.value);
+          return addRemove(inputs.taxAmount.value, inputs.taxPct.value, taxMode);
+        }
+        function recalc() {
+          var r = compute();
+          if (r.ok) {
+            currentSentence = r.sentence;
+            sentenceEl.textContent = r.sentence;
+            copyBtn.disabled = false;
+          } else if (r.empty) {
+            currentSentence = '';
+            sentenceEl.textContent = prompts[mode];
+            copyBtn.disabled = true;
+          } else {
+            currentSentence = '';
+            sentenceEl.textContent = r.error;
+            copyBtn.disabled = true;
+          }
+          return r;
+        }
+        function setMode(m) {
+          mode = m;
+          tabs.forEach(function (t) {
+            var on = t.getAttribute('data-mode') === m;
+            t.classList.toggle('on', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== m; });
+          setStatus('');
+          recalc();
+        }
+        tabs.forEach(function (t) {
+          t.addEventListener('click', function () { setMode(t.getAttribute('data-mode')); });
+        });
+        function setTaxMode(m) {
+          taxMode = m;
+          taxAddBtn.classList.toggle('on', m === 'add');
+          taxRemoveBtn.classList.toggle('on', m === 'remove');
+          recalc();
+        }
+        taxAddBtn.addEventListener('click', function () { setTaxMode('add'); });
+        taxRemoveBtn.addEventListener('click', function () { setTaxMode('remove'); });
+        Object.keys(inputs).forEach(function (k) {
+          inputs[k].addEventListener('input', function () { setStatus(''); recalc(); });
+        });
+        copyBtn.addEventListener('click', function () {
+          if (!currentSentence) return;
+          function done() { setStatus('Copied: ' + currentSentence); }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = currentSentence;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); }
+            catch (e) { setStatus('Copy did not work here — select the answer sentence and copy it manually.'); }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(currentSentence).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+        resetBtn.addEventListener('click', function () {
+          Object.keys(inputs).forEach(function (k) { inputs[k].value = ''; });
+          setTaxMode('add');
+          setMode('of');
+          setStatus('Reset. All four modes are clear.');
+        });
+        recalc();
+      })();
+    </script>
+  </body>
+</html>
