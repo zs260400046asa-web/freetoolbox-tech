@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Word Counter — Free, No Signup | FreeToolBox</title>
+    <meta name="description" content="Free word counter with character counter and case converter on one page. Live word, character, sentence and paragraph counts, reading and speaking time, keyword density and a character limit helper. No signup." />
+    <meta name="keywords" content="word counter, character counter, case converter, count words online, word count tool, sentence counter, paragraph counter, keyword density checker" />
+    <link rel="canonical" href="https://freetoolbox.tech/word-counter/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeToolBox" />
+    <meta property="og:title" content="Word Counter — Free, No Signup | FreeToolBox" />
+    <meta property="og:description" content="Word counter, character counter and case converter in one place. Counts update as you type, with reading time, keyword density and a character limit helper. Free, no signup." />
+    <meta property="og:url" content="https://freetoolbox.tech/word-counter/" />
+    <meta property="og:image" content="https://freetoolbox.tech/assets/freetoolbox-screenshot.png" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Word Counter",
+  "url": "https://freetoolbox.tech/word-counter/",
+  "description": "A free word counter that runs in your browser, bundled with a character counter and a case converter. Live counts for words, characters with and without spaces, sentences, paragraphs and lines, plus reading time at 200 words per minute, speaking time at 130 words per minute, keyword density and a character limit helper. No signup and no daily limit.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "FreeToolBox",
+    "url": "https://freetoolbox.tech"
+  }
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-2: #efede7;
+        --ink: #17140f;
+        --ink-soft: #45403a;
+        --muted: #7a7468;
+        --line: #ddd9cf;
+        --accent: #ff4b1f;
+        --accent-deep: #d93a12;
+        --accent-soft: #ffe9e2;
+        --ok: #1d7a4f;
+        --shadow: 0 18px 44px rgba(23, 20, 15, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1d1b18;
+          --surface-2: #262320;
+          --ink: #f3f0e9;
+          --ink-soft: #cfc9bd;
+          --muted: #9a937f;
+          --line: #35312b;
+          --accent: #ff5a2a;
+          --accent-deep: #ff6c40;
+          --accent-soft: #3a211a;
+          --ok: #4cc084;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- brand header ---------- */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 0 2px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 46px; height: 46px; flex: none; display: block; border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(255, 75, 31, 0.30);
+      }
+      .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+      .brand-name .box { color: var(--accent-deep); }
+      .header-tool {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        background: var(--surface); white-space: nowrap;
+      }
+      .header-tool b { color: var(--accent-deep); font-weight: 600; }
+      @media (max-width: 560px) {
+        .header-tool { display: none; }
+        .brand-mark { width: 40px; height: 40px; }
+        .brand-name { font-size: 19px; }
+      }
+
+      /* ---------- header nav ---------- */
+      .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-nav a {
+        font-size: 14px; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+        padding: 8px 12px; border-radius: 999px;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .site-nav a.nav-blog { background: var(--ink); color: var(--bg); }
+      .site-nav a.nav-blog:hover { background: var(--accent); color: #fff; }
+      @media (max-width: 700px) { .site-nav a:not(.nav-blog) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        background: var(--surface);
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+      h1 {
+        font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 900;
+        letter-spacing: -0.025em; margin: 20px 0 14px; max-width: 12.5em;
+      }
+      h1 .hl {
+        background-image: linear-gradient(var(--accent), var(--accent));
+        background-repeat: no-repeat; background-size: 100% 0.14em;
+        background-position: 0 96%; padding-bottom: 0.04em;
+      }
+      .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 56ch; margin: 0; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(255, 75, 31, 0.32); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+
+      /* ---------- tool panel ---------- */
+      .tool { padding: 26px 0 10px; }
+      .mp-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px;
+      }
+      .mp-panel h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+      .mp-sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
+      .mp-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .mp-status { margin-top: 14px; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); min-height: 22px; }
+      .mp-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+      /* ---------- tip calculator ---------- */
+      .tc-field { margin-bottom: 14px; }
+      .tc-field > label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+      .tc-hint { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+      .tc-input {
+        width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .tc-input:focus { border-color: var(--accent); background: var(--surface); }
+      .tc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+      .tc-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .tc-toggle button {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800;
+        font-size: 14.5px; padding: 9px 20px; background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-toggle button.on { background: var(--ink); color: var(--bg); }
+      .tc-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tc-preset {
+        appearance: none; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px;
+        padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-preset:hover { border-color: var(--ink); color: var(--ink); }
+      .tc-preset.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .tc-custom { display: flex; align-items: center; gap: 8px; }
+      .tc-custom .tc-input { max-width: 130px; }
+      .tc-custom span { font-weight: 700; color: var(--ink-soft); }
+      .tc-totals { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 16px 18px; }
+      .tc-totals .trow { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 4px 0; }
+      .tc-totals .trow span:first-child { color: var(--ink-soft); font-weight: 600; }
+      .tc-totals .trow span:last-child { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .tc-totals .grand { border-top: 1.5px solid var(--line); margin-top: 8px; padding-top: 10px; }
+      .tc-totals .grand span { font-size: 19px; font-weight: 800; color: var(--ink); }
+      .tc-totals .grand span:last-child { font-size: 19px; }
+      .tc-round-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-soft); font-weight: 600; min-height: 20px; }
+      @media (max-width: 640px) {
+        .tc-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- info sections ---------- */
+      section.info { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n {
+        font-size: 40px; font-weight: 900; line-height: 1; color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .card p, .card li { color: var(--ink-soft); font-size: 15px; }
+      .card p { margin: 0 0 10px; }
+      .card ul { margin: 0; padding-left: 20px; }
+      .card li { margin-bottom: 7px; }
+      .card li::marker { color: var(--accent); }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; margin-bottom: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { color: var(--ink-soft); margin: 10px 0 2px; font-size: 15px; }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .foot-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .foot-brand .fb-name { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+      .foot-brand .fb-name .box { color: var(--accent-deep); }
+      .foot-brand .fb-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+      .foot-row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+      .foot-row p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+      .soon { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
+      .soon b { color: var(--accent-deep); }
+
+      @media (max-width: 860px) {
+        .steps, .two-col { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      /* ---------- mobile hamburger menu ---------- */
+      .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+      .nav-burger { display: none; }
+      @media (max-width: 720px) {
+        .site-header { flex-wrap: wrap; position: relative; }
+        .nav-burger {
+          display: inline-flex; align-items: center; justify-content: center; flex: none;
+          margin-left: auto; width: 42px; height: 42px; border-radius: 12px;
+          border: 1px solid var(--line); background: var(--surface-2);
+          color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .site-nav { display: none; }
+        .nav-toggle:checked ~ .site-nav {
+          display: flex; flex-direction: column; align-items: stretch;
+          flex: 0 0 100%; gap: 4px; padding: 12px 0 6px;
+        }
+        .nav-toggle:checked ~ .site-nav a { display: block; }
+        .site-nav details.nav-drop { width: 100%; }
+        .site-nav details.nav-drop .drop-menu {
+          position: static; min-width: 0; box-shadow: none; border: 0;
+          padding: 2px 0 2px 12px; background: transparent;
+        }
+        .header-tool { display: none; }
+      }
+
+
+      /* ---------- word counter ---------- */
+      .wc-text {
+        width: 100%; min-height: 220px; resize: vertical; font: inherit;
+        font-size: 16.5px; line-height: 1.6; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 14px; padding: 16px; outline: none;
+      }
+      .wc-text:focus { border-color: var(--accent); background: var(--surface); }
+      .wc-stats {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+        margin-top: 18px;
+      }
+      .wc-stat {
+        border: 1px solid var(--line); border-radius: 14px;
+        background: var(--surface-2); padding: 14px 16px; text-align: center;
+      }
+      .wc-stat .v {
+        display: block; font-size: clamp(22px, 3.4vw, 30px); font-weight: 900;
+        letter-spacing: -0.02em; line-height: 1.1; color: var(--ink);
+        font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+      }
+      .wc-stat .k {
+        display: block; margin-top: 4px; font-size: 12px; font-weight: 700;
+        letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+      }
+      .wc-label { display: block; font-size: 13.5px; font-weight: 700; margin: 20px 0 8px; }
+      .wc-case-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+      .wc-case-btn {
+        appearance: none; cursor: pointer; font: inherit; font-weight: 800;
+        font-size: 14.5px; padding: 10px 18px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-soft);
+      }
+      .wc-case-btn:hover { border-color: var(--ink); color: var(--ink); }
+      .wc-limit-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .wc-limit-input {
+        width: 160px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .wc-limit-input:focus { border-color: var(--accent); background: var(--surface); }
+      .wc-limit-status { font-size: 14.5px; font-weight: 700; color: var(--ink-soft); }
+      .wc-limit-status.over { color: var(--accent-deep); }
+      .wc-density { margin-top: 6px; }
+      .wc-density ol { margin: 0; padding: 0; list-style: none; }
+      .wc-density li {
+        display: flex; justify-content: space-between; gap: 12px;
+        padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 15px;
+      }
+      .wc-density li:last-child { border-bottom: 0; }
+      .wc-density .w { font-weight: 700; overflow-wrap: anywhere; }
+      .wc-density .c { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+      .wc-density-empty { color: var(--muted); font-size: 14.5px; margin: 0; }
+      @media (max-width: 640px) {
+        .wc-stats { grid-template-columns: repeat(2, 1fr); }
+        .wc-text { min-height: 180px; }
+        .mp-panel { padding: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="FreeToolBox — home">
+          <img class="brand-mark" src="/assets/logo.svg" alt="" width="46" height="46" />
+          <span>
+            <span class="brand-name">FreeTool<span class="box">Box</span></span>
+          </span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu">☰</label>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/blog/" class="nav-blog">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <span class="header-tool">Tool 14 — <b>Word Counter</b></span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="kicker"><span class="dot"></span> Free · No sign-up · Runs in your browser</span>
+        <h1>Word Counter — <span class="hl">Free, No Signup</span></h1>
+        <p class="sub">Three writing tools on one page: a <strong>word counter, a character counter and a case converter</strong>. Paste or type your text and every count updates as you type — plus reading time, keyword density and a character limit helper. No signup, no watermark and no daily limit.</p>
+      </section>
+
+      <section class="tool" aria-label="Word Counter tool">
+        <div class="mp-panel" id="word-tool">
+          <h2>Count your words</h2>
+          <p class="mp-sub">Type or paste your text below. Counts update live on every keystroke, and nothing is uploaded or stored.</p>
+          <label class="wc-label" for="wcText" style="margin-top:0">Your text</label>
+          <textarea class="wc-text" id="wcText" placeholder="Paste your essay, post or message here and watch the counts update…" aria-describedby="wcHowNote"></textarea>
+
+          <div class="wc-stats" aria-live="polite">
+            <div class="wc-stat"><span class="v" id="wcWords">0</span><span class="k">Words</span></div>
+            <div class="wc-stat"><span class="v" id="wcChars">0</span><span class="k">Characters</span></div>
+            <div class="wc-stat"><span class="v" id="wcCharsNoSpaces">0</span><span class="k">Characters, no spaces</span></div>
+            <div class="wc-stat"><span class="v" id="wcSentences">0</span><span class="k">Sentences</span></div>
+            <div class="wc-stat"><span class="v" id="wcParagraphs">0</span><span class="k">Paragraphs</span></div>
+            <div class="wc-stat"><span class="v" id="wcLines">0</span><span class="k">Lines</span></div>
+            <div class="wc-stat"><span class="v" id="wcReading">0 sec</span><span class="k">Reading time</span></div>
+            <div class="wc-stat"><span class="v" id="wcSpeaking">0 sec</span><span class="k">Speaking time</span></div>
+          </div>
+          <p class="mp-note" id="wcHowNote">Reading time is worked out at 200 words per minute and speaking time at 130 words per minute. Words are separated by spaces, so a hyphenated word counts as one word and numbers count as words too.</p>
+
+          <span class="wc-label">Case converter</span>
+          <div class="wc-case-btns" role="group" aria-label="Convert text case">
+            <button type="button" class="wc-case-btn" data-case="upper">UPPERCASE</button>
+            <button type="button" class="wc-case-btn" data-case="lower">lowercase</button>
+            <button type="button" class="wc-case-btn" data-case="title">Title Case</button>
+            <button type="button" class="wc-case-btn" data-case="sentence">Sentence case</button>
+            <button type="button" class="wc-case-btn" data-case="alternating">aLtErNaTiNg CaSe</button>
+          </div>
+
+          <label class="wc-label" for="wcLimit">Character limit helper</label>
+          <div class="wc-limit-row">
+            <input class="wc-limit-input" id="wcLimit" type="number" min="1" step="1" placeholder="e.g. 500" inputmode="numeric" />
+            <span class="wc-limit-status" id="wcLimitStatus" aria-live="polite">Enter your own limit, like an essay or post length, and see how many characters you have left.</span>
+          </div>
+
+          <span class="wc-label">Keyword density — top repeated words</span>
+          <div class="wc-density" id="wcDensity">
+            <p class="wc-density-empty">Your most repeated words will appear here. Words shorter than 3 letters are ignored, so small words do not flood the list.</p>
+          </div>
+
+          <div class="mp-actions">
+            <button class="btn btn-accent" id="wcCopyBtn" type="button">Copy text</button>
+            <button class="btn btn-ghost" id="wcClearBtn" type="button">Clear</button>
+          </div>
+          <p class="mp-status" id="wcStatus" aria-live="polite"></p>
+          <p class="mp-note">Everything runs on this page, on your device. Your text is never uploaded, never stored and never saved for later — closing the tab leaves nothing behind. Urdu and Arabic script text and emoji are counted without breaking.</p>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="wc-how-h">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="wc-how-h">How to use the word counter</h2></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Paste your text</h3><p>Essay, assignment, caption or message — paste it into the box, or type straight in. There is no button to press and no length limit.</p></div>
+          <div class="step"><div class="n">2</div><h3>Read the counts</h3><p>Words, characters with and without spaces, sentences, paragraphs and lines update as you type, along with reading time at 200 words per minute and speaking time at 130.</p></div>
+          <div class="step"><div class="n">3</div><h3>Fix and copy</h3><p>Convert the case with one tap, check the character limit helper and keyword density, then copy the finished text back out.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="wc-examples-h">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="wc-examples-h">Worked examples</h2></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Essay word count</h3>
+            <p>Say your essay must be 500 words. Paste it in and the Words box tells you where you stand. A 400-word draft shows a reading time of <strong>2 min</strong> at 200 words per minute, so you can also judge how long it takes to read aloud in class — speaking time uses 130 words per minute.</p>
+          </div>
+          <div class="card">
+            <h3>Checking a post against a character limit</h3>
+            <p>Enter your limit in the character limit helper, for example 500. If your text is 462 characters, it shows <strong>38 characters remaining</strong>. Go over and the message turns red with exactly how many characters you need to cut. You enter the number yourself — the tool does not guess any platform rule.</p>
+          </div>
+          <div class="card">
+            <h3>Fixing ALL-CAPS text</h3>
+            <p>Pasted text like <strong>HELLO WORLD. THIS IS A TEST</strong> looks like shouting. Tap Sentence case and it becomes <strong>Hello world. This is a test</strong>. Tap Title Case and every word is capitalised instead, which suits headings and titles.</p>
+          </div>
+          <div class="card">
+            <h3>Keyword density at a glance</h3>
+            <p>For the text <strong>cat cat dog</strong>, the density list shows cat twice at <strong>66.7%</strong> of all words and dog once at 33.3%. On a real article it shows which words you repeat most, so you can spot overused words before publishing.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="wc-know-h">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="wc-know-h">How counting works</h2></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>What counts as a word</h3>
+            <p>Words are sequences separated by spaces or line breaks. A hyphenated word like <strong>well-known</strong> counts as one word, and numbers count as words too, so <strong>in 2026 we</strong> is three words. Extra spaces and blank lines never create phantom words.</p>
+          </div>
+          <div class="card">
+            <h3>Sentences and paragraphs</h3>
+            <p>A sentence ends with a full stop, question mark or exclamation mark, and text with words but no ending mark still counts as one sentence. A new paragraph starts after a blank line. Abbreviations like <strong>Dr.</strong> can add an extra sentence, so treat that count as a close guide.</p>
+          </div>
+          <div class="card">
+            <h3>Three tools, one screen</h3>
+            <p>Most sites make you hop between a word counter, a character counter and a case converter. Here the same text box feeds all three, so converting the case updates the counts at the same time.</p>
+          </div>
+          <div class="card">
+            <h3>Private by design</h3>
+            <p>The counting happens on this page, on your device. Your text is not uploaded, not stored and not saved for later. Urdu and Arabic script and emoji are handled safely.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info" id="faq" aria-labelledby="wc-faq-h">
+        <div class="sec-head"><span class="sec-num">04</span><h2 id="wc-faq-h">Word Counter FAQ</h2></div>
+        <details class="faq">
+          <summary>Is the word counter free?</summary>
+          <p>Yes. No signup, no watermark and no daily limit. Count as much text as you like, as often as you like.</p>
+        </details>
+        <details class="faq">
+          <summary>Does it count characters with and without spaces?</summary>
+          <p>Yes, both are shown side by side. Characters counts every character including spaces and line breaks. Characters, no spaces removes all whitespace first, which is the number some forms and assignments ask for.</p>
+        </details>
+        <details class="faq">
+          <summary>How is reading time worked out?</summary>
+          <p>Reading time uses 200 words per minute and speaking time uses 130 words per minute. Both speeds are stated on the page, so a 400-word text shows 2 min reading time. Your own pace may be faster or slower.</p>
+        </details>
+        <details class="faq">
+          <summary>How does the case converter work?</summary>
+          <p>Tap UPPERCASE, lowercase, Title Case, Sentence case or aLtErNaTiNg CaSe and the text in the box changes in place, with the counts updating too. Then use Copy text to take the converted version with you.</p>
+        </details>
+        <details class="faq">
+          <summary>What is keyword density?</summary>
+          <p>It lists your top 10 repeated words with how many times each appears and its percentage of all words. Words shorter than 3 letters are ignored. It helps you spot words you have repeated too often in an article or essay.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I check a character limit?</summary>
+          <p>Yes. Type your limit into the character limit helper and it shows characters remaining, or how many you are over, turning red when you pass the limit. You enter your own number for your essay, post or form.</p>
+        </details>
+        <details class="faq">
+          <summary>Is my text uploaded or saved anywhere?</summary>
+          <p>No. Everything happens on this page, on your device. The text is never uploaded and never saved, so closing the tab leaves nothing behind.</p>
+        </details>
+      </section>
+
+      <nav aria-label="More tools" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
+        <span style="color:var(--muted);font-weight:600">More tools:</span>
+        <a href="/" style="color:var(--ink-soft)">Background Remover</a><a href="/image-compressor/" style="color:var(--ink-soft)">Image Compressor</a><a href="/image-resizer/" style="color:var(--ink-soft)">Image Resizer</a><a href="/image-upscaler/" style="color:var(--ink-soft)">Image Upscaler</a><a href="/photo-editor/" style="color:var(--ink-soft)">Photo Editor</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter</a><a href="/click-test/" style="color:var(--ink-soft)">Click Test</a><a href="/zakat-calculator/" style="color:var(--ink-soft)">Zakat Calculator</a><a href="/merge-pdf/" style="color:var(--ink-soft)">Merge PDF</a><a href="/invoice-generator/" style="color:var(--ink-soft)">Invoice Generator</a><a href="/tip-calculator/" style="color:var(--ink-soft)">Tip Calculator</a><a href="/scientific-calculator/" style="color:var(--ink-soft)">Scientific Calculator</a><a href="/percentage-calculator/" style="color:var(--ink-soft)">Percentage Calculator</a><a href="/word-counter/" style="color:var(--ink-soft)">Word Counter</a>
+      </nav>
+
+      <footer>
+        <div class="foot-brand">
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
+          <span class="fb-name">FreeTool<span class="box">Box</span></span>
+          <span class="fb-sub">freetoolbox.tech</span>
+        </div>
+        <nav aria-label="Blog guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">Blog:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG alternative</a>
+          <a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make logo transparent</a>
+          <a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to make a transparent PNG</a>
+          <a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP</a>
+          <a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove background from product photos</a>
+          <a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove background from photo</a>
+          <a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix rough edges after background removal</a>
+          <a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo editor online</a>
+          <a href="/make-image-transparent/" style="color:var(--ink-soft)">Make image transparent</a>
+          <a href="/image-resizer-free/" style="color:var(--ink-soft)">Image resizer free</a>
+          <a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to fix grainy photos</a>
+          <a href="/erase-background/" style="color:var(--ink-soft)">Erase background</a>
+          <a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI upscale image</a>
+          <a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free photo enhancer</a>
+          <a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent background maker</a>
+          <a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI image enhancer</a>
+          <a href="/image-converter/" style="color:var(--ink-soft)">Image converter</a>
+          <a href="/ai-editor/" style="color:var(--ink-soft)">AI editor</a>
+          <a href="/best-free-editing-software/" style="color:var(--ink-soft)">Best free editing software</a>
+          <a href="/crop-images/" style="color:var(--ink-soft)">Crop images</a>
+          <a href="/unblur-photo/" style="color:var(--ink-soft)">Unblur photo</a>
+          <a href="/youtube-thumbnail-resizer/" style="color:var(--ink-soft)">YouTube thumbnail resizer</a>
+          <a href="/pfp-cropper/" style="color:var(--ink-soft)">PFP cropper</a>
+          <a href="/shrink-image-size/" style="color:var(--ink-soft)">Shrink image size</a>
+          <a href="/remove-background-from-product-photo/" style="color:var(--ink-soft)">Remove background from product photo</a>
+          <a href="/how-to-calculate-zakat/" style="color:var(--ink-soft)">How to calculate Zakat</a>
+        </nav>
+        <div class="foot-row">
+          <p>FreeToolBox makes free tools that run in your browser. No accounts, no uploads, no watermarks — open a tool and use it.</p>
+          <span class="soon">MORE FREE TOOLS COMING — <b>UNIT CONVERTER</b></span>
+        </div>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        /* PURE-LOGIC-START */
+        function normalizeText(text) {
+          return String(text === null || text === undefined ? '' : text)
+            .replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        }
+        function codePoints(s) { return Array.from(s).length; }
+        function splitWords(text) {
+          var t = normalizeText(text).trim();
+          if (t === '') return [];
+          return t.split(/\s+/).filter(function (w) { return w !== ''; });
+        }
+        function countSentences(text, wordCount) {
+          if (!wordCount) return 0;
+          var t = normalizeText(text);
+          var re = /[.!?؟۔…]+["'”’)\]]*(?=\s|$)/g;
+          var m, count = 0, lastEnd = -1;
+          while ((m = re.exec(t)) !== null) {
+            count++;
+            lastEnd = m.index + m[0].length;
+          }
+          if (count === 0) return 1;
+          var rest = t.slice(lastEnd);
+          if (/[\p{L}\p{N}]/u.test(rest)) count++;
+          return count;
+        }
+        function formatDuration(words, wpm) {
+          var totalSeconds = Math.round(words / wpm * 60);
+          if (totalSeconds <= 0) return '0 sec';
+          var mins = Math.floor(totalSeconds / 60);
+          var secs = totalSeconds % 60;
+          if (mins === 0) return secs + ' sec';
+          if (secs === 0) return mins + ' min';
+          return mins + ' min ' + secs + ' sec';
+        }
+        function countText(text) {
+          var t = normalizeText(text);
+          var words = splitWords(t);
+          var chars = codePoints(t);
+          var charsNoSpaces = codePoints(t.replace(/\s/g, ''));
+          var paragraphs = t.split(/\n\s*\n/)
+            .filter(function (p) { return p.trim() !== ''; }).length;
+          var lines = t === '' ? 0 : t.replace(/\n+$/, '').split('\n').length;
+          if (t.trim() === '') lines = 0;
+          return {
+            words: words.length,
+            chars: chars,
+            charsNoSpaces: charsNoSpaces,
+            sentences: countSentences(t, words.length),
+            paragraphs: paragraphs,
+            lines: lines,
+            readingTime: formatDuration(words.length, 200),
+            speakingTime: formatDuration(words.length, 130)
+          };
+        }
+        function keywordDensity(text, limit) {
+          var words = splitWords(text);
+          var total = words.length;
+          var counts = {};
+          words.forEach(function (raw) {
+            var w = raw.toLowerCase()
+              .replace(/^[^\p{L}\p{N}]+/gu, '')
+              .replace(/[^\p{L}\p{N}]+$/gu, '');
+            if (codePoints(w) < 3) return;
+            if (!/\p{L}/u.test(w)) return;
+            counts[w] = (counts[w] || 0) + 1;
+          });
+          var rows = Object.keys(counts).map(function (w) {
+            return {
+              word: w,
+              count: counts[w],
+              pct: total === 0 ? 0 : Math.round(counts[w] / total * 1000) / 10
+            };
+          });
+          rows.sort(function (a, b) {
+            if (b.count !== a.count) return b.count - a.count;
+            return a.word < b.word ? -1 : (a.word > b.word ? 1 : 0);
+          });
+          return rows.slice(0, limit || 10);
+        }
+        function convertCase(text, mode) {
+          var t = String(text === null || text === undefined ? '' : text);
+          if (mode === 'upper') return t.toUpperCase();
+          if (mode === 'lower') return t.toLowerCase();
+          if (mode === 'title') {
+            return t.toLowerCase().replace(
+              /(^|[\s\-–—/(\["“])(\p{L})/gu,
+              function (m, before, letter) { return before + letter.toUpperCase(); }
+            );
+          }
+          if (mode === 'sentence') {
+            return t.toLowerCase().replace(
+              /(^\s*|[.!?؟۔]\s+)(\p{L})/gu,
+              function (m, before, letter) { return before + letter.toUpperCase(); }
+            );
+          }
+          if (mode === 'alternating') {
+            var i = 0;
+            return Array.from(t).map(function (ch) {
+              if (!/\p{L}/u.test(ch)) return ch;
+              var out = (i % 2 === 0) ? ch.toLowerCase() : ch.toUpperCase();
+              i++;
+              return out;
+            }).join('');
+          }
+          return t;
+        }
+        function limitStatus(chars, limitRaw) {
+          var t = String(limitRaw === null || limitRaw === undefined ? '' : limitRaw).trim();
+          if (t === '') return { ok: false };
+          var limit = Number(t);
+          if (!isFinite(limit) || limit <= 0) return { ok: false };
+          limit = Math.floor(limit);
+          var remaining = limit - chars;
+          var state = remaining < 0 ? 'over' : (remaining === 0 ? 'at' : 'under');
+          var message;
+          if (state === 'over') {
+            message = Math.abs(remaining) + ' characters over your ' + limit + ' limit.';
+          } else if (state === 'at') {
+            message = 'Exactly at your ' + limit + ' character limit.';
+          } else {
+            message = remaining + ' characters remaining of your ' + limit + ' limit.';
+          }
+          return { ok: true, limit: limit, remaining: remaining, state: state, message: message };
+        }
+        /* PURE-LOGIC-END */
+
+        var textEl = document.getElementById('wcText');
+        var limitEl = document.getElementById('wcLimit');
+        var limitStatusEl = document.getElementById('wcLimitStatus');
+        var densityEl = document.getElementById('wcDensity');
+        var statusEl = document.getElementById('wcStatus');
+        var copyBtn = document.getElementById('wcCopyBtn');
+        var clearBtn = document.getElementById('wcClearBtn');
+        var els = {
+          words: document.getElementById('wcWords'),
+          chars: document.getElementById('wcChars'),
+          charsNoSpaces: document.getElementById('wcCharsNoSpaces'),
+          sentences: document.getElementById('wcSentences'),
+          paragraphs: document.getElementById('wcParagraphs'),
+          lines: document.getElementById('wcLines'),
+          readingTime: document.getElementById('wcReading'),
+          speakingTime: document.getElementById('wcSpeaking')
+        };
+        var limitPrompt = 'Enter your own limit, like an essay or post length, and see how many characters you have left.';
+
+        function setStatus(msg) { statusEl.textContent = msg || ''; }
+        function fmtNum(n) { return n.toLocaleString('en-US'); }
+
+        function renderDensity(text) {
+          var rows = keywordDensity(text, 10);
+          densityEl.textContent = '';
+          if (rows.length === 0) {
+            var p = document.createElement('p');
+            p.className = 'wc-density-empty';
+            p.textContent = 'Your most repeated words will appear here. Words shorter than 3 letters are ignored, so small words do not flood the list.';
+            densityEl.appendChild(p);
+            return;
+          }
+          var ol = document.createElement('ol');
+          rows.forEach(function (r) {
+            var li = document.createElement('li');
+            var w = document.createElement('span');
+            w.className = 'w';
+            w.textContent = r.word;
+            var c = document.createElement('span');
+            c.className = 'c';
+            c.textContent = r.count + ' × · ' + r.pct.toFixed(1) + '%';
+            li.appendChild(w);
+            li.appendChild(c);
+            ol.appendChild(li);
+          });
+          densityEl.appendChild(ol);
+        }
+
+        function recalc() {
+          var counts = countText(textEl.value);
+          els.words.textContent = fmtNum(counts.words);
+          els.chars.textContent = fmtNum(counts.chars);
+          els.charsNoSpaces.textContent = fmtNum(counts.charsNoSpaces);
+          els.sentences.textContent = fmtNum(counts.sentences);
+          els.paragraphs.textContent = fmtNum(counts.paragraphs);
+          els.lines.textContent = fmtNum(counts.lines);
+          els.readingTime.textContent = counts.readingTime;
+          els.speakingTime.textContent = counts.speakingTime;
+          var ls = limitStatus(counts.chars, limitEl.value);
+          if (ls.ok) {
+            limitStatusEl.textContent = ls.message;
+            limitStatusEl.classList.toggle('over', ls.state === 'over');
+          } else {
+            limitStatusEl.textContent = limitPrompt;
+            limitStatusEl.classList.remove('over');
+          }
+          renderDensity(textEl.value);
+          return counts;
+        }
+
+        textEl.addEventListener('input', function () { setStatus(''); recalc(); });
+        limitEl.addEventListener('input', recalc);
+
+        Array.prototype.slice.call(document.querySelectorAll('.wc-case-btn'))
+          .forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              if (textEl.value === '') {
+                setStatus('Add some text first, then convert its case.');
+                textEl.focus();
+                return;
+              }
+              textEl.value = convertCase(textEl.value, btn.getAttribute('data-case'));
+              recalc();
+              setStatus('Case converted. The counts above match the converted text.');
+              textEl.focus();
+            });
+          });
+
+        copyBtn.addEventListener('click', function () {
+          if (textEl.value === '') {
+            setStatus('Nothing to copy yet — add some text first.');
+            textEl.focus();
+            return;
+          }
+          function done() { setStatus('Copied your text.'); }
+          function fallback() {
+            textEl.select();
+            try { document.execCommand('copy'); done(); }
+            catch (e) { setStatus('Copy did not work here — select the text and copy it manually.'); }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(textEl.value).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+
+        clearBtn.addEventListener('click', function () {
+          textEl.value = '';
+          recalc();
+          setStatus('Cleared. All counts are back to zero.');
+          textEl.focus();
+        });
+
+        recalc();
+      })();
+    </script>
+  </body>
+</html>
