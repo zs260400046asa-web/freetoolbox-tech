@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Favicon Generator — Free, No Signup | FreeToolBox</title>
+    <meta name="description" content="Free favicon generator: turn an image, a letter or an emoji into favicon.ico plus PNG icons in 16, 32, 48, 180, 192 and 512 pixels, with a ready-to-paste HTML snippet. Runs in your browser — your logo is never uploaded. No signup." />
+    <meta name="keywords" content="favicon generator, generate a favicon, favicon maker, create favicon, favicon ico generator, emoji favicon, letter favicon" />
+    <link rel="canonical" href="https://freetoolbox.tech/favicon-generator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeToolBox" />
+    <meta property="og:title" content="Favicon Generator — Free, No Signup | FreeToolBox" />
+    <meta property="og:description" content="Make a favicon from an image, a letter or an emoji. Download favicon.ico and every PNG size browsers ask for, plus the HTML snippet. Nothing is uploaded. Free, no signup." />
+    <meta property="og:url" content="https://freetoolbox.tech/favicon-generator/" />
+    <meta property="og:image" content="https://freetoolbox.tech/assets/freetoolbox-screenshot.png" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Favicon Generator",
+  "url": "https://freetoolbox.tech/favicon-generator/",
+  "description": "A free favicon generator that runs entirely in your browser. Upload a PNG, JPG, WebP or SVG image, type one or two letters, or pick an emoji, then download favicon.ico with 16, 32 and 48 pixel images embedded, PNG icons at 16, 32, 48, 180 (apple-touch-icon), 192 and 512 pixels, individually or as one ZIP, plus a ready-to-paste HTML snippet using the same filenames. A live browser-tab preview shows how the icon reads at 16 pixels. Uploaded images are never sent anywhere. No signup and no daily limit.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "FreeToolBox", "url": "https://freetoolbox.tech" }
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-2: #efede7;
+        --ink: #17140f;
+        --ink-soft: #45403a;
+        --muted: #7a7468;
+        --line: #ddd9cf;
+        --accent: #ff4b1f;
+        --accent-deep: #d93a12;
+        --accent-soft: #ffe9e2;
+        --ok: #1d7a4f;
+        --shadow: 0 18px 44px rgba(23, 20, 15, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1d1b18;
+          --surface-2: #262320;
+          --ink: #f3f0e9;
+          --ink-soft: #cfc9bd;
+          --muted: #9a937f;
+          --line: #35312b;
+          --accent: #ff5a2a;
+          --accent-deep: #ff6c40;
+          --accent-soft: #3a211a;
+          --ok: #4cc084;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- brand header ---------- */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 0 2px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 46px; height: 46px; flex: none; display: block; border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(255, 75, 31, 0.30);
+      }
+      .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+      .brand-name .box { color: var(--accent-deep); }
+      .header-tool {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        background: var(--surface); white-space: nowrap;
+      }
+      .header-tool b { color: var(--accent-deep); font-weight: 600; }
+      @media (max-width: 560px) {
+        .header-tool { display: none; }
+        .brand-mark { width: 40px; height: 40px; }
+        .brand-name { font-size: 19px; }
+      }
+
+      /* ---------- header nav ---------- */
+      .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-nav a {
+        font-size: 14px; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+        padding: 8px 12px; border-radius: 999px;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .site-nav a.nav-blog { background: var(--ink); color: var(--bg); }
+      .site-nav a.nav-blog:hover { background: var(--accent); color: #fff; }
+      @media (max-width: 700px) { .site-nav a:not(.nav-blog) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        background: var(--surface);
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+      h1 {
+        font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 900;
+        letter-spacing: -0.025em; margin: 20px 0 14px; max-width: 12.5em;
+      }
+      h1 .hl {
+        background-image: linear-gradient(var(--accent), var(--accent));
+        background-repeat: no-repeat; background-size: 100% 0.14em;
+        background-position: 0 96%; padding-bottom: 0.04em;
+      }
+      .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 56ch; margin: 0; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(255, 75, 31, 0.32); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+
+      /* ---------- tool panel ---------- */
+      .tool { padding: 26px 0 10px; }
+      .mp-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px;
+      }
+      .mp-panel h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+      .mp-sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
+      .mp-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .mp-status { margin-top: 14px; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); min-height: 22px; }
+      .mp-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+      /* ---------- tip calculator ---------- */
+      .tc-field { margin-bottom: 14px; }
+      .tc-field > label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+      .tc-hint { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+      .tc-input {
+        width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .tc-input:focus { border-color: var(--accent); background: var(--surface); }
+      .tc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+      .tc-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .tc-toggle button {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800;
+        font-size: 14.5px; padding: 9px 20px; background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-toggle button.on { background: var(--ink); color: var(--bg); }
+      .tc-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tc-preset {
+        appearance: none; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px;
+        padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-preset:hover { border-color: var(--ink); color: var(--ink); }
+      .tc-preset.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .tc-custom { display: flex; align-items: center; gap: 8px; }
+      .tc-custom .tc-input { max-width: 130px; }
+      .tc-custom span { font-weight: 700; color: var(--ink-soft); }
+      .tc-totals { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 16px 18px; }
+      .tc-totals .trow { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 4px 0; }
+      .tc-totals .trow span:first-child { color: var(--ink-soft); font-weight: 600; }
+      .tc-totals .trow span:last-child { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .tc-totals .grand { border-top: 1.5px solid var(--line); margin-top: 8px; padding-top: 10px; }
+      .tc-totals .grand span { font-size: 19px; font-weight: 800; color: var(--ink); }
+      .tc-totals .grand span:last-child { font-size: 19px; }
+      .tc-round-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-soft); font-weight: 600; min-height: 20px; }
+      @media (max-width: 640px) {
+        .tc-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- info sections ---------- */
+      section.info { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n {
+        font-size: 40px; font-weight: 900; line-height: 1; color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .card p, .card li { color: var(--ink-soft); font-size: 15px; }
+      .card p { margin: 0 0 10px; }
+      .card ul { margin: 0; padding-left: 20px; }
+      .card li { margin-bottom: 7px; }
+      .card li::marker { color: var(--accent); }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; margin-bottom: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { color: var(--ink-soft); margin: 10px 0 2px; font-size: 15px; }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .foot-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .foot-brand .fb-name { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+      .foot-brand .fb-name .box { color: var(--accent-deep); }
+      .foot-brand .fb-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+      .foot-row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+      .foot-row p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+      .soon { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
+      .soon b { color: var(--accent-deep); }
+
+      @media (max-width: 860px) {
+        .steps, .two-col { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      /* ---------- mobile hamburger menu ---------- */
+      .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+      .nav-burger { display: none; }
+      @media (max-width: 720px) {
+        .site-header { flex-wrap: wrap; position: relative; }
+        .nav-burger {
+          display: inline-flex; align-items: center; justify-content: center; flex: none;
+          margin-left: auto; width: 42px; height: 42px; border-radius: 12px;
+          border: 1px solid var(--line); background: var(--surface-2);
+          color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .site-nav { display: none; }
+        .nav-toggle:checked ~ .site-nav {
+          display: flex; flex-direction: column; align-items: stretch;
+          flex: 0 0 100%; gap: 4px; padding: 12px 0 6px;
+        }
+        .nav-toggle:checked ~ .site-nav a { display: block; }
+        .site-nav details.nav-drop { width: 100%; }
+        .site-nav details.nav-drop .drop-menu {
+          position: static; min-width: 0; box-shadow: none; border: 0;
+          padding: 2px 0 2px 12px; background: transparent;
+        }
+        .header-tool { display: none; }
+      }
+
+
+
+
+
+
+      /* ---------- favicon generator ---------- */
+      .fg-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+      .fg-tab { font:inherit; font-weight:800; font-size:14px; padding:9px 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink-soft); cursor:pointer; }
+      .fg-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+      .fg-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .fg-field { margin:0 0 14px; }
+      .fg-field label { display:block; font-size:13.5px; font-weight:700; margin:0 0 8px; }
+      .fg-input,.fg-select { width:100%; font:inherit; font-size:15px; font-weight:600; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--line); border-radius:12px; padding:11px 13px; outline:none; box-sizing:border-box; }
+      .fg-input:focus,.fg-select:focus { border-color:var(--accent); background:var(--surface); }
+      .fg-row { display:flex; gap:12px; flex-wrap:wrap; }
+      .fg-row > div { flex:1 1 130px; }
+      .fg-color { display:flex; align-items:center; gap:10px; }
+      .fg-color input[type=color] { width:52px; height:42px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface-2); padding:3px; cursor:pointer; }
+      .fg-color input[type=text] { flex:1; }
+      .fg-drop { border:2px dashed var(--line); border-radius:14px; padding:26px 16px; text-align:center; color:var(--ink-soft); font-weight:700; cursor:pointer; background:var(--surface-2); }
+      .fg-drop.over { border-color:var(--accent); color:var(--ink); }
+      .fg-drop small { display:block; margin-top:6px; font-weight:600; color:var(--muted); }
+      .fg-range { width:100%; accent-color:var(--accent); }
+      .fg-check { display:flex; align-items:center; gap:9px; font-weight:700; font-size:14px; cursor:pointer; }
+      .fg-check input { width:18px; height:18px; accent-color:var(--accent); }
+      .fg-emojis { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; }
+      .fg-emoji { font-size:24px; line-height:1; padding:9px 0; border:1.5px solid var(--line); border-radius:10px; background:var(--surface-2); cursor:pointer; }
+      .fg-emoji.active { border-color:var(--accent); background:var(--surface); box-shadow:0 0 0 2px var(--accent); }
+      .fg-preview-box { border:1.5px solid var(--line); border-radius:14px; padding:16px; background:var(--surface-2); }
+      .fg-preview-box h3 { margin:0 0 12px; font-size:15px; font-weight:800; }
+      .fg-tabmock { display:flex; align-items:center; gap:8px; background:var(--surface); border:1.5px solid var(--line); border-bottom:none; border-radius:10px 10px 0 0; padding:9px 14px; max-width:300px; font-size:13px; font-weight:600; color:var(--ink-soft); }
+      .fg-tabmock img { width:16px; height:16px; }
+      .fg-urlmock { background:var(--surface); border:1.5px solid var(--line); border-radius:0 10px 10px 10px; padding:9px 14px; font-size:13px; color:var(--muted); font-family:"IBM Plex Mono",ui-monospace,monospace; }
+      .fg-sizes { display:flex; align-items:flex-end; gap:22px; margin:18px 0 4px; flex-wrap:wrap; }
+      .fg-size { text-align:center; font-size:12px; font-weight:700; color:var(--muted); }
+      .fg-size img { display:block; margin:0 auto 6px; background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/12px 12px; border:1px solid var(--line); border-radius:4px; image-rendering:auto; }
+      .fg-downloads { display:flex; flex-wrap:wrap; gap:9px; margin:16px 0 0; }
+      .fg-downloads .btn { cursor:pointer; font-size:13.5px; padding:9px 15px; }
+      .fg-snippet { width:100%; min-height:150px; resize:vertical; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12.5px; line-height:1.55; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; outline:none; box-sizing:border-box; white-space:pre; overflow:auto; }
+      .fg-error { display:none; margin:14px 0 0; padding:12px 16px; border-radius:12px; font-weight:700; color:var(--ink); border:1.5px solid var(--accent); background:var(--surface-2); }
+      .fg-error.show { display:block; }
+      @media (max-width:760px){ .fg-grid{grid-template-columns:1fr;} .fg-emojis{grid-template-columns:repeat(6,1fr);} .mp-panel{padding:18px;} }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="FreeToolBox — home">
+          <img class="brand-mark" src="/assets/logo.svg" alt="" width="46" height="46" />
+          <span><span class="brand-name">FreeTool<span class="box">Box</span></span></span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu">☰</label>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/blog/" class="nav-blog">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <span class="header-tool">Tool 18 — <b>Favicon Generator</b></span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="kicker"><span class="dot"></span> Free · No sign-up · Runs in your browser</span>
+        <h1>Favicon Generator — <span class="hl">Free, No Signup</span></h1>
+        <p class="sub">Turn an <strong>image, a letter or an emoji</strong> into a complete favicon set: <strong>favicon.ico</strong> plus PNG icons at <strong>16, 32, 48, 180, 192 and 512 pixels</strong>, with the HTML snippet ready to paste into your site. Your logo <strong>never leaves your browser</strong> — nothing is uploaded, so it is safe for client work too.</p>
+      </section>
+
+      <section class="tool" aria-label="Favicon Generator tool">
+        <div class="mp-panel" id="favicon-tool">
+          <h2>Generate your favicon</h2>
+          <p class="mp-sub">Pick a mode, adjust until the 16-pixel preview still reads clearly, then download the files and paste the snippet into the &lt;head&gt; of your pages.</p>
+
+          <div class="fg-tabs" role="tablist" aria-label="Favicon mode">
+            <button class="fg-tab active" id="fgTabImage" type="button">Image</button>
+            <button class="fg-tab" id="fgTabText" type="button">Text / Letter</button>
+            <button class="fg-tab" id="fgTabEmoji" type="button">Emoji</button>
+          </div>
+
+          <div class="fg-grid">
+            <div>
+              <div id="fgModeImage">
+                <div class="fg-field">
+                  <label>Your logo or image</label>
+                  <div class="fg-drop" id="fgDrop" role="button" tabindex="0">Drop an image here, or click to choose<small>PNG, JPG, WebP or SVG — a square image works best. Transparent PNGs keep their transparency.</small></div>
+                  <input type="file" id="fgFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,.png,.jpg,.jpeg,.webp,.svg" hidden />
+                </div>
+                <div class="fg-field"><label for="fgZoom">Zoom</label><input class="fg-range" id="fgZoom" type="range" min="100" max="300" value="100" /></div>
+                <div class="fg-row">
+                  <div class="fg-field"><label for="fgOffsetX">Move left / right</label><input class="fg-range" id="fgOffsetX" type="range" min="-50" max="50" value="0" /></div>
+                  <div class="fg-field"><label for="fgOffsetY">Move up / down</label><input class="fg-range" id="fgOffsetY" type="range" min="-50" max="50" value="0" /></div>
+                </div>
+                <div class="fg-field">
+                  <label class="fg-check"><input type="checkbox" id="fgImgBgOn" /> Add a background colour behind the image</label>
+                </div>
+                <div class="fg-field" id="fgImgBgWrap" hidden>
+                  <label for="fgImgBg">Background colour</label>
+                  <div class="fg-color"><input type="color" id="fgImgBg" value="#ffffff" /><input class="fg-input" type="text" id="fgImgBgHex" value="#ffffff" maxlength="7" spellcheck="false" /></div>
+                </div>
+              </div>
+
+              <div id="fgModeText" hidden>
+                <div class="fg-row">
+                  <div class="fg-field"><label for="fgText">Letter(s) — 1 or 2 characters</label><input class="fg-input" id="fgText" type="text" maxlength="2" value="B" autocomplete="off" /></div>
+                  <div class="fg-field"><label for="fgFont">Font</label>
+                    <select class="fg-select" id="fgFont">
+                      <option value="Archivo, Arial, sans-serif" selected>Archivo (bold sans)</option>
+                      <option value="Arial, Helvetica, sans-serif">Arial</option>
+                      <option value="Georgia, 'Times New Roman', serif">Georgia (serif)</option>
+                      <option value="'Courier New', monospace">Courier (mono)</option>
+                      <option value="'Trebuchet MS', Verdana, sans-serif">Trebuchet</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fg-row">
+                  <div class="fg-field"><label for="fgTextColor">Text colour</label>
+                    <div class="fg-color"><input type="color" id="fgTextColor" value="#f5c518" /><input class="fg-input" type="text" id="fgTextColorHex" value="#f5c518" maxlength="7" spellcheck="false" /></div></div>
+                  <div class="fg-field"><label for="fgBgColor">Background colour</label>
+                    <div class="fg-color"><input type="color" id="fgBgColor" value="#1d4ed8" /><input class="fg-input" type="text" id="fgBgColorHex" value="#1d4ed8" maxlength="7" spellcheck="false" /></div></div>
+                </div>
+                <div class="fg-row">
+                  <div class="fg-field"><label for="fgShape">Shape</label>
+                    <select class="fg-select" id="fgShape"><option value="rounded" selected>Rounded square</option><option value="square">Square</option><option value="circle">Circle</option></select></div>
+                  <div class="fg-field"><label class="fg-check" style="margin-top:30px"><input type="checkbox" id="fgTransparent" /> Transparent background</label></div>
+                </div>
+              </div>
+
+              <div id="fgModeEmoji" hidden>
+                <div class="fg-field"><label>Pick an emoji</label><div class="fg-emojis" id="fgEmojis"></div></div>
+                <div class="fg-row">
+                  <div class="fg-field"><label for="fgEmojiBg">Background colour</label>
+                    <div class="fg-color"><input type="color" id="fgEmojiBg" value="#ffffff" /><input class="fg-input" type="text" id="fgEmojiBgHex" value="#ffffff" maxlength="7" spellcheck="false" /></div></div>
+                  <div class="fg-field"><label for="fgEmojiShape">Shape</label>
+                    <select class="fg-select" id="fgEmojiShape"><option value="rounded" selected>Rounded square</option><option value="square">Square</option><option value="circle">Circle</option></select></div>
+                </div>
+                <div class="fg-field"><label class="fg-check"><input type="checkbox" id="fgEmojiTransparent" checked /> Transparent background</label></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="fg-preview-box">
+                <h3>Live preview — how it looks in a browser tab</h3>
+                <div class="fg-tabmock"><img id="fgTabIcon" alt="" width="16" height="16" /><span>Your Website — Home</span><span aria-hidden="true" style="margin-left:auto">×</span></div>
+                <div class="fg-urlmock">🔒 yourwebsite.com</div>
+                <div class="fg-sizes">
+                  <div class="fg-size"><img id="fgPrev64" alt="Favicon preview at 64 pixels" width="64" height="64" />64 × 64</div>
+                  <div class="fg-size"><img id="fgPrev32" alt="Favicon preview at 32 pixels" width="32" height="32" />32 × 32</div>
+                  <div class="fg-size"><img id="fgPrev16" alt="Favicon preview at 16 pixels" width="16" height="16" />16 × 16</div>
+                </div>
+                <p class="mp-note" style="margin-top:10px">The chequered background means transparency. If the 16 × 16 preview looks muddy, the image has too much detail for a tab icon — a bold letter, a simple shape or an emoji usually reads better at that size.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="fg-error" id="fgError" role="alert"></p>
+          <p class="mp-status" id="fgStatus" aria-live="polite"></p>
+
+          <div class="fg-downloads" id="fgDownloads">
+            <button class="btn btn-accent" id="fgZipBtn" type="button">Download all (.zip)</button>
+            <button class="btn" type="button" data-dl="ico">favicon.ico</button>
+            <button class="btn" type="button" data-dl="16">PNG 16 × 16</button>
+            <button class="btn" type="button" data-dl="32">PNG 32 × 32</button>
+            <button class="btn" type="button" data-dl="48">PNG 48 × 48</button>
+            <button class="btn" type="button" data-dl="180">apple-touch-icon 180 × 180</button>
+            <button class="btn" type="button" data-dl="192">PNG 192 × 192</button>
+            <button class="btn" type="button" data-dl="512">PNG 512 × 512</button>
+          </div>
+
+          <div class="fg-field" style="margin-top:20px">
+            <label for="fgSnippet">HTML snippet — paste into the &lt;head&gt; of your pages, files in your site root</label>
+            <textarea class="fg-snippet" id="fgSnippet" readonly spellcheck="false"></textarea>
+          </div>
+          <div class="fg-downloads" style="margin-top:10px">
+            <button class="btn" id="fgCopyBtn" type="button">Copy HTML snippet</button>
+          </div>
+
+          <p class="mp-note">Privacy: your image is drawn on a canvas on this page, on your device. It is not uploaded, not stored and not sent anywhere. favicon.ico is the file browsers and Google look for; whether and when it appears in search results is up to Google, and browsers can cache an old favicon for a while after you replace it.</p>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="fg-how-h">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="fg-how-h">How to generate a favicon</h2></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Choose image, letter or emoji</h3><p>Upload a logo (PNG, JPG, WebP or SVG), type one or two letters with your brand colours, or pick an emoji. A square, bold, simple design reads best at tab size.</p></div>
+          <div class="step"><div class="n">2</div><h3>Check the 16-pixel preview</h3><p>The tab mock shows the real test: 16 × 16 pixels. Zoom and move an uploaded image until the important part fills the square and still reads clearly.</p></div>
+          <div class="step"><div class="n">3</div><h3>Download and paste the snippet</h3><p>Download the ZIP, put the files in your site root, and paste the HTML snippet into the &lt;head&gt; of your pages. That covers browsers, Apple devices and Android home screens.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="fg-sizes-h">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="fg-sizes-h">Which favicon sizes you actually need</h2></div>
+        <div class="two-col">
+          <div class="card"><h3>favicon.ico (16, 32 and 48 inside)</h3><p>The classic file every browser looks for at your site root. This generator embeds three sizes in one .ico so tabs, bookmarks and shortcuts each get a crisp version.</p></div>
+          <div class="card"><h3>PNG 16 × 16 and 32 × 32</h3><p>The sizes modern browsers show in tabs and bookmark bars. Declaring them in the snippet lets the browser pick the sharpest one for the screen.</p></div>
+          <div class="card"><h3>apple-touch-icon 180 × 180</h3><p>What iPhones and iPads use when someone adds your site to their home screen. Apple ignores transparency here, so a filled background looks best.</p></div>
+          <div class="card"><h3>Android Chrome 192 × 192 and 512 × 512</h3><p>The sizes Android and Chrome use for home-screen shortcuts and install prompts. The 512 also gives search engines and social previews a large, clean icon to work with.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="fg-know-h">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="fg-know-h">Good to know</h2></div>
+        <div class="two-col">
+          <div class="card"><h3>Your logo never leaves the browser</h3><p>Resizing happens on a canvas on this page. There is no upload and no storage, which matters when the logo belongs to a client or a business that has not launched yet.</p></div>
+          <div class="card"><h3>Simple beats detailed at 16 pixels</h3><p>A full photo or a logo with small text turns to mush in a browser tab. One bold letter, a simple shape or an emoji stays recognisable — that is why this page has all three modes.</p></div>
+          <div class="card"><h3>Transparency is preserved</h3><p>Upload a transparent PNG and every PNG size keeps its transparent background, as does the .ico. JPGs have no transparency, so their corners stay filled unless you crop tight.</p></div>
+          <div class="card"><h3>Browsers cache favicons hard</h3><p>After replacing a favicon, your own browser may keep showing the old one for days. Test in a private window or add the new files and wait — visitors usually see the new icon before you do.</p></div>
+        </div>
+      </section>
+
+      <section class="info" id="faq" aria-labelledby="fg-faq-h">
+        <div class="sec-head"><span class="sec-num">04</span><h2 id="fg-faq-h">Favicon Generator FAQ</h2></div>
+        <details class="faq"><summary>Is the favicon generator free?</summary><p>Yes. No signup, no watermark and no daily limit. Generate as many favicon sets as you like, for as many sites as you like.</p></details>
+        <details class="faq"><summary>Is my logo uploaded anywhere?</summary><p>No. The image is drawn and resized on a canvas on this page, on your device. Nothing is uploaded and nothing is stored, so closing the tab leaves nothing behind.</p></details>
+        <details class="faq"><summary>What image should I upload?</summary><p>A square PNG with a transparent background is ideal, ideally at least 512 × 512 so the large sizes stay sharp. JPG, WebP and SVG also work. Non-square images are centre-cropped to a square, and you can zoom and move the crop.</p></details>
+        <details class="faq"><summary>Where do the files go on my website?</summary><p>In the root folder of your site, next to your homepage, with the filenames exactly as downloaded. Then paste the HTML snippet into the &lt;head&gt; of your pages so browsers and phones know where each size is.</p></details>
+        <details class="faq"><summary>Why does Google not show my new favicon yet?</summary><p>Google re-checks favicons on its own schedule, which can take days or longer, and it decides for itself whether to show one. Having a valid favicon.ico and the snippet in place is what you control; the timing is Google's.</p></details>
+        <details class="faq"><summary>Can I make a favicon without a logo?</summary><p>Yes — that is what the letter and emoji modes are for. One or two letters in your brand colours, or a single emoji, makes a clean, recognisable tab icon in under a minute.</p></details>
+      </section>
+
+      <nav aria-label="More tools" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
+        <span style="color:var(--muted);font-weight:600">More tools:</span>
+        <a href="/" style="color:var(--ink-soft)">Background Remover</a><a href="/image-compressor/" style="color:var(--ink-soft)">Image Compressor</a><a href="/image-resizer/" style="color:var(--ink-soft)">Image Resizer</a><a href="/image-upscaler/" style="color:var(--ink-soft)">Image Upscaler</a><a href="/photo-editor/" style="color:var(--ink-soft)">Photo Editor</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter</a><a href="/click-test/" style="color:var(--ink-soft)">Click Test</a><a href="/zakat-calculator/" style="color:var(--ink-soft)">Zakat Calculator</a><a href="/merge-pdf/" style="color:var(--ink-soft)">Merge PDF</a><a href="/invoice-generator/" style="color:var(--ink-soft)">Invoice Generator</a><a href="/tip-calculator/" style="color:var(--ink-soft)">Tip Calculator</a><a href="/scientific-calculator/" style="color:var(--ink-soft)">Scientific Calculator</a><a href="/percentage-calculator/" style="color:var(--ink-soft)">Percentage Calculator</a><a href="/word-counter/" style="color:var(--ink-soft)">Word Counter</a><a href="/unit-converter/" style="color:var(--ink-soft)">Unit Converter</a><a href="/age-calculator/" style="color:var(--ink-soft)">Age Calculator</a><a href="/json-formatter/" style="color:var(--ink-soft)">JSON Formatter</a><a href="/favicon-generator/" style="color:var(--ink-soft)">Favicon Generator</a>
+      </nav>
+
+      <footer>
+        <div class="foot-brand">
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
+          <span class="fb-name">FreeTool<span class="box">Box</span></span>
+          <span class="fb-sub">freetoolbox.tech</span>
+        </div>
+        <nav aria-label="Blog guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">Blog:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG alternative</a>
+          <a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make logo transparent</a>
+          <a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to make a transparent PNG</a>
+          <a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP</a>
+          <a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove background from product photos</a>
+          <a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove background from photo</a>
+          <a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix rough edges after background removal</a>
+          <a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo editor online</a>
+          <a href="/make-image-transparent/" style="color:var(--ink-soft)">Make image transparent</a>
+          <a href="/image-resizer-free/" style="color:var(--ink-soft)">Image resizer free</a>
+          <a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to fix grainy photos</a>
+          <a href="/erase-background/" style="color:var(--ink-soft)">Erase background</a>
+          <a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI upscale image</a>
+          <a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free photo enhancer</a>
+          <a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent background maker</a>
+          <a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI image enhancer</a>
+          <a href="/image-converter/" style="color:var(--ink-soft)">Image converter</a>
+          <a href="/ai-editor/" style="color:var(--ink-soft)">AI editor</a>
+          <a href="/best-free-editing-software/" style="color:var(--ink-soft)">Best free editing software</a>
+          <a href="/crop-images/" style="color:var(--ink-soft)">Crop images</a>
+          <a href="/unblur-photo/" style="color:var(--ink-soft)">Unblur photo</a>
+          <a href="/youtube-thumbnail-resizer/" style="color:var(--ink-soft)">YouTube thumbnail resizer</a>
+          <a href="/pfp-cropper/" style="color:var(--ink-soft)">PFP cropper</a>
+          <a href="/shrink-image-size/" style="color:var(--ink-soft)">Shrink image size</a>
+          <a href="/remove-background-from-product-photo/" style="color:var(--ink-soft)">Remove background from product photo</a>
+          <a href="/how-to-calculate-zakat/" style="color:var(--ink-soft)">How to calculate Zakat</a>
+        </nav>
+        <div class="foot-row">
+          <p>FreeToolBox makes free tools that run in your browser. No accounts, no uploads, no watermarks — open a tool and use it.</p>
+          <span class="soon">MORE FREE TOOLS COMING — <b>TYPING SPEED TEST</b></span>
+        </div>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        /* PURE-LOGIC-START */
+        var PNG_OUTPUTS = [
+          { size: 16, filename: 'favicon-16x16.png' },
+          { size: 32, filename: 'favicon-32x32.png' },
+          { size: 48, filename: 'favicon-48x48.png' },
+          { size: 180, filename: 'apple-touch-icon.png' },
+          { size: 192, filename: 'android-chrome-192x192.png' },
+          { size: 512, filename: 'android-chrome-512x512.png' }
+        ];
+        var ICO_SIZES = [16, 32, 48];
+        var ICO_FILENAME = 'favicon.ico';
+        var EMOJIS = ['🚀','🔥','⭐','💡','🎨','📸','🛒','🏠','💼','📚','🎵','🍔','☕','🌿','❤️','😀','🐶','🐱','⚽','🎮','💻','📱','✈️','🚗','🏋️','🧁','🌙','☀️','⚡','🎯','🔧','🏗️','👑','💎','🎁','📈','🧠','🔒','🌍','🎓','🍕','🌸','🦁','🐝','🍎','🚲','🎧','🏆'];
+        var ALLOWED_TYPES = {
+          'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/svg+xml': 'svg'
+        };
+        function validateImageFile(name, type, sizeBytes) {
+          var ext = '';
+          var dot = String(name || '').lastIndexOf('.');
+          if (dot !== -1) ext = String(name).slice(dot + 1).toLowerCase();
+          var kind = ALLOWED_TYPES[type] || null;
+          if (!kind) {
+            if (ext === 'png') kind = 'png';
+            else if (ext === 'jpg' || ext === 'jpeg') kind = 'jpg';
+            else if (ext === 'webp') kind = 'webp';
+            else if (ext === 'svg') kind = 'svg';
+          }
+          if (!kind) {
+            return { ok: false, kind: null,
+              error: 'That file is not an image we can use. Please choose a PNG, JPG, WebP or SVG image.' };
+          }
+          if (sizeBytes !== undefined && sizeBytes !== null && !(sizeBytes > 0)) {
+            return { ok: false, kind: kind, error: 'That file looks empty. Please choose another image.' };
+          }
+          return { ok: true, kind: kind, error: null };
+        }
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+        /* Square source rect for an image, zoom >= 1, offsets -1..1 of the
+           spare room. Never distorts: width always equals height. */
+        function cropSquare(imgW, imgH, zoom, offsetX, offsetY) {
+          var w = Number(imgW), h = Number(imgH);
+          if (!(w > 0) || !(h > 0)) return null;
+          var z = clamp(Number(zoom) || 1, 1, 4);
+          var side = Math.min(w, h) / z;
+          var maxX = w - side, maxY = h - side;
+          var ox = clamp(Number(offsetX) || 0, -1, 1);
+          var oy = clamp(Number(offsetY) || 0, -1, 1);
+          return {
+            sx: maxX / 2 + ox * (maxX / 2),
+            sy: maxY / 2 + oy * (maxY / 2),
+            side: side
+          };
+        }
+        function normalizeHex(value) {
+          var v = String(value || '').trim().toLowerCase();
+          if (v.charAt(0) !== '#') v = '#' + v;
+          if (/^#[0-9a-f]{3}$/.test(v)) {
+            return '#' + v[1] + v[1] + v[2] + v[2] + v[3] + v[3];
+          }
+          if (/^#[0-9a-f]{6}$/.test(v)) return v;
+          return null;
+        }
+        function validateText(value) {
+          var chars = Array.from(String(value || '').trim());
+          if (chars.length === 0) return { ok: false, text: '', error: 'Type 1 or 2 characters for your letter favicon.' };
+          if (chars.length > 2) return { ok: false, text: chars.slice(0, 2).join(''), error: 'Keep it to 1 or 2 characters — more than that is unreadable at 16 pixels.' };
+          return { ok: true, text: chars.join(''), error: null };
+        }
+        function textFontSize(canvasSize, charCount) {
+          var n = charCount === 2 ? 2 : 1;
+          return Math.round(canvasSize * (n === 1 ? 0.62 : 0.44));
+        }
+        function emojiFontSize(canvasSize) { return Math.round(canvasSize * 0.72); }
+        function shapeRadius(canvasSize, shape) {
+          if (shape === 'circle') return canvasSize / 2;
+          if (shape === 'rounded') return Math.round(canvasSize * 0.22);
+          return 0;
+        }
+        /* Halving steps from a big source down to target, for clean
+           downscaling of e.g. a 4000px image without one huge jump. */
+        function downscaleSteps(fromSize, toSize) {
+          var steps = [], current = fromSize;
+          while (current / 2 >= toSize) { current = Math.round(current / 2); steps.push(current); }
+          if (steps.length === 0 || steps[steps.length - 1] !== toSize) steps.push(toSize);
+          return steps;
+        }
+        function htmlSnippet() {
+          return [
+            '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+            '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">',
+            '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">',
+            '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">',
+            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">',
+            '<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">',
+            '<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">'
+          ].join('\n');
+        }
+        function allFilenames() {
+          return [ICO_FILENAME].concat(PNG_OUTPUTS.map(function (o) { return o.filename; }));
+        }
+        /* ICO container with PNG-compressed images (supported since
+           Windows Vista and every modern browser). entries:
+           [{size, bytes:Uint8Array}] */
+        function buildIco(entries) {
+          var count = entries.length;
+          var headerSize = 6 + count * 16;
+          var total = headerSize;
+          entries.forEach(function (e) { total += e.bytes.length; });
+          var out = new Uint8Array(total);
+          var view = new DataView(out.buffer);
+          view.setUint16(0, 0, true);
+          view.setUint16(2, 1, true);
+          view.setUint16(4, count, true);
+          var offset = headerSize;
+          entries.forEach(function (e, i) {
+            var p = 6 + i * 16;
+            out[p] = e.size >= 256 ? 0 : e.size;
+            out[p + 1] = e.size >= 256 ? 0 : e.size;
+            out[p + 2] = 0;
+            out[p + 3] = 0;
+            view.setUint16(p + 4, 1, true);
+            view.setUint16(p + 6, 32, true);
+            view.setUint32(p + 8, e.bytes.length, true);
+            view.setUint32(p + 12, offset, true);
+            out.set(e.bytes, offset);
+            offset += e.bytes.length;
+          });
+          return out;
+        }
+        var CRC_TABLE = null;
+        function crc32(bytes) {
+          if (!CRC_TABLE) {
+            CRC_TABLE = [];
+            for (var n = 0; n < 256; n++) {
+              var c = n;
+              for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+              CRC_TABLE[n] = c >>> 0;
+            }
+          }
+          var crc = 0xFFFFFFFF;
+          for (var i = 0; i < bytes.length; i++) {
+            crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+          }
+          return (crc ^ 0xFFFFFFFF) >>> 0;
+        }
+        function utf8Bytes(text) {
+          var out = [];
+          for (var i = 0; i < text.length; i++) {
+            var code = text.charCodeAt(i);
+            if (code < 0x80) out.push(code);
+            else if (code < 0x800) { out.push(0xC0 | (code >> 6), 0x80 | (code & 0x3F)); }
+            else { out.push(0xE0 | (code >> 12), 0x80 | ((code >> 6) & 0x3F), 0x80 | (code & 0x3F)); }
+          }
+          return new Uint8Array(out);
+        }
+        /* Store-only ZIP (no compression): favicons are tiny, so no
+           library is needed. files: [{name, bytes:Uint8Array}] */
+        function buildZip(files) {
+          var chunks = [], central = [], offset = 0;
+          files.forEach(function (f) {
+            var nameBytes = utf8Bytes(f.name);
+            var crc = crc32(f.bytes);
+            var local = new Uint8Array(30 + nameBytes.length);
+            var lv = new DataView(local.buffer);
+            lv.setUint32(0, 0x04034b50, true);
+            lv.setUint16(4, 20, true);
+            lv.setUint16(6, 0x0800, true);
+            lv.setUint16(8, 0, true);
+            lv.setUint16(10, 0, true);
+            lv.setUint16(12, 0x21, true);
+            lv.setUint32(14, crc, true);
+            lv.setUint32(18, f.bytes.length, true);
+            lv.setUint32(22, f.bytes.length, true);
+            lv.setUint16(26, nameBytes.length, true);
+            lv.setUint16(28, 0, true);
+            local.set(nameBytes, 30);
+            chunks.push(local, f.bytes);
+            var cen = new Uint8Array(46 + nameBytes.length);
+            var cv = new DataView(cen.buffer);
+            cv.setUint32(0, 0x02014b50, true);
+            cv.setUint16(4, 20, true);
+            cv.setUint16(6, 20, true);
+            cv.setUint16(8, 0x0800, true);
+            cv.setUint16(10, 0, true);
+            cv.setUint16(12, 0, true);
+            cv.setUint16(14, 0x21, true);
+            cv.setUint32(16, crc, true);
+            cv.setUint32(20, f.bytes.length, true);
+            cv.setUint32(24, f.bytes.length, true);
+            cv.setUint16(28, nameBytes.length, true);
+            cv.setUint32(42, offset, true);
+            cen.set(nameBytes, 46);
+            central.push(cen);
+            offset += local.length + f.bytes.length;
+          });
+          var centralSize = central.reduce(function (s, c) { return s + c.length; }, 0);
+          var end = new Uint8Array(22);
+          var ev = new DataView(end.buffer);
+          ev.setUint32(0, 0x06054b50, true);
+          ev.setUint16(8, files.length, true);
+          ev.setUint16(10, files.length, true);
+          ev.setUint32(12, centralSize, true);
+          ev.setUint32(16, offset, true);
+          var total = offset + centralSize + 22;
+          var out = new Uint8Array(total), pos = 0;
+          chunks.concat(central).concat([end]).forEach(function (c) { out.set(c, pos); pos += c.length; });
+          return out;
+        }
+        function escapeHtml(text) {
+          return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        /* PURE-LOGIC-END */
+
+        var MASTER = 512;
+        var mode = 'image';
+        var uploadedImg = null, uploadedName = '';
+        var selectedEmoji = EMOJIS[0];
+        var statusEl = document.getElementById('fgStatus');
+        var errorEl = document.getElementById('fgError');
+        function setStatus(m) { statusEl.textContent = m || ''; }
+        function setError(m) {
+          errorEl.textContent = m || '';
+          errorEl.className = m ? 'fg-error show' : 'fg-error';
+        }
+        function el(id) { return document.getElementById(id); }
+
+        var master = document.createElement('canvas');
+        master.width = MASTER; master.height = MASTER;
+
+        function roundRectPath(ctx, size, radius) {
+          ctx.beginPath();
+          if (radius <= 0) { ctx.rect(0, 0, size, size); return; }
+          var r = Math.min(radius, size / 2);
+          ctx.moveTo(r, 0);
+          ctx.lineTo(size - r, 0); ctx.arcTo(size, 0, size, r, r);
+          ctx.lineTo(size, size - r); ctx.arcTo(size, size, size - r, size, r);
+          ctx.lineTo(r, size); ctx.arcTo(0, size, 0, size - r, r);
+          ctx.lineTo(0, r); ctx.arcTo(0, 0, r, 0, r);
+          ctx.closePath();
+        }
+        function fillShape(ctx, size, shape, color) {
+          ctx.save();
+          roundRectPath(ctx, size, shapeRadius(size, shape));
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.restore();
+        }
+        function drawCentered(ctx, text, fontPx, fontFamily, color) {
+          ctx.save();
+          ctx.font = '800 ' + fontPx + 'px ' + fontFamily;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if (color) ctx.fillStyle = color;
+          ctx.fillText(text, MASTER / 2, MASTER / 2 + fontPx * 0.04);
+          ctx.restore();
+        }
+        function renderMaster() {
+          var ctx = master.getContext('2d');
+          ctx.clearRect(0, 0, MASTER, MASTER);
+          if (mode === 'image') {
+            if (el('fgImgBgOn').checked) {
+              ctx.fillStyle = normalizeHex(el('fgImgBgHex').value) || '#ffffff';
+              ctx.fillRect(0, 0, MASTER, MASTER);
+            }
+            if (uploadedImg) {
+              var crop = cropSquare(uploadedImg.naturalWidth || uploadedImg.width,
+                uploadedImg.naturalHeight || uploadedImg.height,
+                Number(el('fgZoom').value) / 100,
+                Number(el('fgOffsetX').value) / 50,
+                Number(el('fgOffsetY').value) / 50);
+              if (crop) {
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(uploadedImg, crop.sx, crop.sy, crop.side, crop.side, 0, 0, MASTER, MASTER);
+              }
+            } else {
+              fillShape(ctx, MASTER, 'rounded', '#1d4ed8');
+              drawCentered(ctx, 'F', textFontSize(MASTER, 1), 'Archivo, Arial, sans-serif', '#ffffff');
+            }
+          } else if (mode === 'text') {
+            var v = validateText(el('fgText').value);
+            if (!el('fgTransparent').checked) {
+              fillShape(ctx, MASTER, el('fgShape').value, normalizeHex(el('fgBgColorHex').value) || '#1d4ed8');
+            }
+            var text = v.ok ? v.text : (v.text || '?');
+            drawCentered(ctx, text, textFontSize(MASTER, Array.from(text).length),
+              el('fgFont').value, normalizeHex(el('fgTextColorHex').value) || '#ffffff');
+          } else {
+            if (!el('fgEmojiTransparent').checked) {
+              fillShape(ctx, MASTER, el('fgEmojiShape').value, normalizeHex(el('fgEmojiBgHex').value) || '#ffffff');
+            }
+            drawCentered(ctx, selectedEmoji, emojiFontSize(MASTER),
+              '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif', null);
+          }
+          updatePreviews();
+        }
+        function sizedCanvas(size) {
+          var steps = downscaleSteps(MASTER, size);
+          var src = master, srcSize = MASTER;
+          steps.forEach(function (step) {
+            var c = document.createElement('canvas');
+            c.width = step; c.height = step;
+            var ctx = c.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(src, 0, 0, srcSize, srcSize, 0, 0, step, step);
+            src = c; srcSize = step;
+          });
+          return src;
+        }
+        function updatePreviews() {
+          var url64 = sizedCanvas(64).toDataURL('image/png');
+          el('fgPrev64').src = url64;
+          el('fgPrev32').src = sizedCanvas(32).toDataURL('image/png');
+          var url16 = sizedCanvas(16).toDataURL('image/png');
+          el('fgPrev16').src = url16;
+          el('fgTabIcon').src = url16;
+        }
+        function canvasPngBytes(size) {
+          return new Promise(function (resolve, reject) {
+            sizedCanvas(size).toBlob(function (blob) {
+              if (!blob) { reject(new Error('PNG failed')); return; }
+              blob.arrayBuffer().then(function (buf) { resolve(new Uint8Array(buf)); }, reject);
+            }, 'image/png');
+          });
+        }
+        function downloadBytes(bytes, filename, type) {
+          var blob = new Blob([bytes], { type: type });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = filename;
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        }
+        function ready() {
+          if (mode === 'image' && !uploadedImg) {
+            setError('Upload an image first — or switch to the Text / Letter or Emoji mode, which need no upload.');
+            return false;
+          }
+          if (mode === 'text') {
+            var v = validateText(el('fgText').value);
+            if (!v.ok) { setError(v.error); return false; }
+          }
+          setError('');
+          return true;
+        }
+        function buildAllFiles() {
+          var jobs = PNG_OUTPUTS.map(function (o) {
+            return canvasPngBytes(o.size).then(function (bytes) {
+              return { name: o.filename, size: o.size, bytes: bytes };
+            });
+          });
+          return Promise.all(jobs).then(function (pngs) {
+            var icoEntries = ICO_SIZES.map(function (s) {
+              var found = pngs.filter(function (p) { return p.size === s; })[0];
+              return { size: s, bytes: found.bytes };
+            });
+            var ico = { name: ICO_FILENAME, bytes: buildIco(icoEntries) };
+            return [ico].concat(pngs.map(function (p) { return { name: p.name, bytes: p.bytes }; }));
+          });
+        }
+
+        function setMode(next) {
+          mode = next;
+          ['Image', 'Text', 'Emoji'].forEach(function (m) {
+            el('fgTab' + m).className = 'fg-tab' + (m.toLowerCase() === next ? ' active' : '');
+            el('fgMode' + m).hidden = m.toLowerCase() !== next;
+          });
+          setError('');
+          renderMaster();
+        }
+        el('fgTabImage').addEventListener('click', function () { setMode('image'); });
+        el('fgTabText').addEventListener('click', function () { setMode('text'); });
+        el('fgTabEmoji').addEventListener('click', function () { setMode('emoji'); });
+
+        var emojiWrap = el('fgEmojis');
+        EMOJIS.forEach(function (emoji, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'fg-emoji' + (i === 0 ? ' active' : '');
+          b.textContent = emoji;
+          b.setAttribute('aria-label', 'Use emoji ' + emoji);
+          b.addEventListener('click', function () {
+            selectedEmoji = emoji;
+            Array.prototype.forEach.call(emojiWrap.children, function (c) { c.className = 'fg-emoji'; });
+            b.className = 'fg-emoji active';
+            renderMaster();
+          });
+          emojiWrap.appendChild(b);
+        });
+
+        function handleFile(file) {
+          if (!file) return;
+          var v = validateImageFile(file.name, file.type, file.size);
+          if (!v.ok) { setError(v.error); return; }
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            uploadedImg = img; uploadedName = file.name;
+            setError('');
+            var w = img.naturalWidth, h = img.naturalHeight;
+            setStatus('Loaded ' + file.name + ' (' + w + ' × ' + h + '). ' +
+              (w === h ? 'Square — perfect for a favicon.' : 'It will be centre-cropped to a square; use zoom and move to frame it.') +
+              (Math.min(w, h) < 512 ? ' Note: under 512 pixels, so the 512 size will be upscaled and softer.' : ''));
+            renderMaster();
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            setError('That image could not be read. Please try a PNG, JPG, WebP or SVG file.');
+          };
+          img.src = url;
+        }
+        var drop = el('fgDrop'), fileInput = el('fgFile');
+        drop.addEventListener('click', function () { fileInput.click(); });
+        drop.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+        });
+        fileInput.addEventListener('change', function () { handleFile(fileInput.files[0]); });
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          drop.addEventListener(ev, function (e) { e.preventDefault(); drop.className = 'fg-drop over'; });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          drop.addEventListener(ev, function (e) { e.preventDefault(); drop.className = 'fg-drop'; });
+        });
+        drop.addEventListener('drop', function (e) {
+          handleFile(e.dataTransfer && e.dataTransfer.files[0]);
+        });
+
+        function bindColor(pickerId, hexId) {
+          el(pickerId).addEventListener('input', function () {
+            el(hexId).value = el(pickerId).value;
+            renderMaster();
+          });
+          el(hexId).addEventListener('input', function () {
+            var hex = normalizeHex(el(hexId).value);
+            if (hex) el(pickerId).value = hex;
+            renderMaster();
+          });
+        }
+        bindColor('fgImgBg', 'fgImgBgHex');
+        bindColor('fgTextColor', 'fgTextColorHex');
+        bindColor('fgBgColor', 'fgBgColorHex');
+        bindColor('fgEmojiBg', 'fgEmojiBgHex');
+        ['fgZoom', 'fgOffsetX', 'fgOffsetY', 'fgText', 'fgFont', 'fgShape',
+         'fgTransparent', 'fgEmojiShape', 'fgEmojiTransparent'].forEach(function (id) {
+          el(id).addEventListener('input', renderMaster);
+          el(id).addEventListener('change', renderMaster);
+        });
+        el('fgImgBgOn').addEventListener('change', function () {
+          el('fgImgBgWrap').hidden = !el('fgImgBgOn').checked;
+          renderMaster();
+        });
+
+        el('fgDownloads').addEventListener('click', function (e) {
+          var btn = e.target.closest ? e.target.closest('[data-dl]') : null;
+          if (!btn || !ready()) return;
+          var what = btn.getAttribute('data-dl');
+          setStatus('Preparing download…');
+          if (what === 'ico') {
+            Promise.all(ICO_SIZES.map(canvasPngBytes)).then(function (list) {
+              var entries = ICO_SIZES.map(function (s, i) { return { size: s, bytes: list[i] }; });
+              downloadBytes(buildIco(entries), ICO_FILENAME, 'image/x-icon');
+              setStatus('Downloaded favicon.ico with 16, 32 and 48 pixel images inside.');
+            }).catch(function () { setError('Download failed in this browser. Please try again.'); });
+          } else {
+            var size = Number(what);
+            var out = PNG_OUTPUTS.filter(function (o) { return o.size === size; })[0];
+            canvasPngBytes(size).then(function (bytes) {
+              downloadBytes(bytes, out.filename, 'image/png');
+              setStatus('Downloaded ' + out.filename + ' (' + size + ' × ' + size + ').');
+            }).catch(function () { setError('Download failed in this browser. Please try again.'); });
+          }
+        });
+        el('fgZipBtn').addEventListener('click', function () {
+          if (!ready()) return;
+          setStatus('Preparing ZIP…');
+          buildAllFiles().then(function (files) {
+            downloadBytes(buildZip(files), 'favicon.zip', 'application/zip');
+            setStatus('Downloaded favicon.zip with ' + files.length + ' files: ' +
+              files.map(function (f) { return f.name; }).join(', ') + '.');
+          }).catch(function () { setError('ZIP download failed in this browser. Download the files one by one instead.'); });
+        });
+        el('fgSnippet').value = htmlSnippet();
+        el('fgCopyBtn').addEventListener('click', function () {
+          var text = el('fgSnippet').value;
+          function done() { setStatus('HTML snippet copied — paste it into the <head> of your pages.'); }
+          function fallback() {
+            el('fgSnippet').select();
+            try { document.execCommand('copy'); done(); }
+            catch (e) { setStatus('Copy did not work here — select the snippet and copy it manually.'); }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else fallback();
+        });
+
+        renderMaster();
+      })();
+    </script>
+  </body>
+</html>
