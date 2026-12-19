@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Typing Speed Test — Free WPM Test, No Signup | FreeToolBox</title>
+    <meta name="description" content="Free typing speed test: 1-minute, 3-minute and job-test passage modes with live WPM and accuracy. No signup, nothing uploaded — your personal best is saved on this device only." />
+    <meta name="keywords" content="typing speed test, wpm test, typing test, words per minute, typing speed test for job, data entry typing test" />
+    <link rel="canonical" href="https://freetoolbox.tech/typing-speed-test/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeToolBox" />
+    <meta property="og:title" content="Typing Speed Test — Free WPM Test, No Signup | FreeToolBox" />
+    <meta property="og:description" content="Test your typing speed in 1 minute, 3 minutes or a job-test passage. Live WPM, accuracy and a personal best saved on this device only. Free, no signup." />
+    <meta property="og:url" content="https://freetoolbox.tech/typing-speed-test/" />
+    <meta property="og:image" content="https://freetoolbox.tech/assets/freetoolbox-screenshot.png" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Typing Speed Test",
+  "url": "https://freetoolbox.tech/typing-speed-test/",
+  "description": "A free typing speed test that runs entirely in your browser. Take a 1-minute or 3-minute WPM test, or a job-test passage in office style with numbers and punctuation. Gross WPM is characters typed divided by five, divided by minutes; accuracy is correct characters divided by all characters counted; net WPM is gross times accuracy. No signup, nothing uploaded, and your personal best is saved on this device only.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "FreeToolBox", "url": "https://freetoolbox.tech" }
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-2: #efede7;
+        --ink: #17140f;
+        --ink-soft: #45403a;
+        --muted: #7a7468;
+        --line: #ddd9cf;
+        --accent: #ff4b1f;
+        --accent-deep: #d93a12;
+        --accent-soft: #ffe9e2;
+        --ok: #1d7a4f;
+        --shadow: 0 18px 44px rgba(23, 20, 15, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1d1b18;
+          --surface-2: #262320;
+          --ink: #f3f0e9;
+          --ink-soft: #cfc9bd;
+          --muted: #9a937f;
+          --line: #35312b;
+          --accent: #ff5a2a;
+          --accent-deep: #ff6c40;
+          --accent-soft: #3a211a;
+          --ok: #4cc084;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- brand header ---------- */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 0 2px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 46px; height: 46px; flex: none; display: block; border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(255, 75, 31, 0.30);
+      }
+      .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+      .brand-name .box { color: var(--accent-deep); }
+      .header-tool {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        background: var(--surface); white-space: nowrap;
+      }
+      .header-tool b { color: var(--accent-deep); font-weight: 600; }
+      @media (max-width: 560px) {
+        .header-tool { display: none; }
+        .brand-mark { width: 40px; height: 40px; }
+        .brand-name { font-size: 19px; }
+      }
+
+      /* ---------- header nav ---------- */
+      .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-nav a {
+        font-size: 14px; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+        padding: 8px 12px; border-radius: 999px;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .site-nav a.nav-blog { background: var(--ink); color: var(--bg); }
+      .site-nav a.nav-blog:hover { background: var(--accent); color: #fff; }
+      @media (max-width: 700px) { .site-nav a:not(.nav-blog) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        background: var(--surface);
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+      h1 {
+        font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 900;
+        letter-spacing: -0.025em; margin: 20px 0 14px; max-width: 12.5em;
+      }
+      h1 .hl {
+        background-image: linear-gradient(var(--accent), var(--accent));
+        background-repeat: no-repeat; background-size: 100% 0.14em;
+        background-position: 0 96%; padding-bottom: 0.04em;
+      }
+      .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 56ch; margin: 0; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(255, 75, 31, 0.32); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+
+      /* ---------- tool panel ---------- */
+      .tool { padding: 26px 0 10px; }
+      .mp-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px;
+      }
+      .mp-panel h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+      .mp-sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
+      .mp-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .mp-status { margin-top: 14px; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); min-height: 22px; }
+      .mp-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+      /* ---------- tip calculator ---------- */
+      .tc-field { margin-bottom: 14px; }
+      .tc-field > label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+      .tc-hint { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+      .tc-input {
+        width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .tc-input:focus { border-color: var(--accent); background: var(--surface); }
+      .tc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+      .tc-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .tc-toggle button {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800;
+        font-size: 14.5px; padding: 9px 20px; background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-toggle button.on { background: var(--ink); color: var(--bg); }
+      .tc-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tc-preset {
+        appearance: none; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px;
+        padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-preset:hover { border-color: var(--ink); color: var(--ink); }
+      .tc-preset.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .tc-custom { display: flex; align-items: center; gap: 8px; }
+      .tc-custom .tc-input { max-width: 130px; }
+      .tc-custom span { font-weight: 700; color: var(--ink-soft); }
+      .tc-totals { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 16px 18px; }
+      .tc-totals .trow { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 4px 0; }
+      .tc-totals .trow span:first-child { color: var(--ink-soft); font-weight: 600; }
+      .tc-totals .trow span:last-child { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .tc-totals .grand { border-top: 1.5px solid var(--line); margin-top: 8px; padding-top: 10px; }
+      .tc-totals .grand span { font-size: 19px; font-weight: 800; color: var(--ink); }
+      .tc-totals .grand span:last-child { font-size: 19px; }
+      .tc-round-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-soft); font-weight: 600; min-height: 20px; }
+      @media (max-width: 640px) {
+        .tc-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- info sections ---------- */
+      section.info { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n {
+        font-size: 40px; font-weight: 900; line-height: 1; color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .card p, .card li { color: var(--ink-soft); font-size: 15px; }
+      .card p { margin: 0 0 10px; }
+      .card ul { margin: 0; padding-left: 20px; }
+      .card li { margin-bottom: 7px; }
+      .card li::marker { color: var(--accent); }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; margin-bottom: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { color: var(--ink-soft); margin: 10px 0 2px; font-size: 15px; }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .foot-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .foot-brand .fb-name { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+      .foot-brand .fb-name .box { color: var(--accent-deep); }
+      .foot-brand .fb-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+      .foot-row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+      .foot-row p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+      .soon { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
+      .soon b { color: var(--accent-deep); }
+
+      @media (max-width: 860px) {
+        .steps, .two-col { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      /* ---------- mobile hamburger menu ---------- */
+      .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+      .nav-burger { display: none; }
+      @media (max-width: 720px) {
+        .site-header { flex-wrap: wrap; position: relative; }
+        .nav-burger {
+          display: inline-flex; align-items: center; justify-content: center; flex: none;
+          margin-left: auto; width: 42px; height: 42px; border-radius: 12px;
+          border: 1px solid var(--line); background: var(--surface-2);
+          color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .site-nav { display: none; }
+        .nav-toggle:checked ~ .site-nav {
+          display: flex; flex-direction: column; align-items: stretch;
+          flex: 0 0 100%; gap: 4px; padding: 12px 0 6px;
+        }
+        .nav-toggle:checked ~ .site-nav a { display: block; }
+        .site-nav details.nav-drop { width: 100%; }
+        .site-nav details.nav-drop .drop-menu {
+          position: static; min-width: 0; box-shadow: none; border: 0;
+          padding: 2px 0 2px 12px; background: transparent;
+        }
+        .header-tool { display: none; }
+      }
+
+
+
+
+
+
+      /* ---------- typing speed test ---------- */
+      .ts-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+      .ts-tab { font:inherit; font-weight:800; font-size:14px; padding:9px 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink-soft); cursor:pointer; }
+      .ts-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+      .ts-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:0 0 16px; }
+      .ts-stat { border:1.5px solid var(--line); border-radius:14px; background:var(--surface-2); padding:12px 14px; text-align:center; }
+      .ts-stat .v { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:26px; font-weight:600; line-height:1.1; }
+      .ts-stat .l { font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-top:3px; }
+      .ts-passage-wrap { position:relative; }
+      .ts-passage { position:relative; height:168px; overflow:hidden; border:1.5px solid var(--line); border-radius:14px; background:var(--surface-2); padding:20px 22px; font-size:21px; line-height:1.75; letter-spacing:.01em; cursor:text; user-select:none; -webkit-user-select:none; }
+      .ts-passage.focused { border-color:var(--accent); background:var(--surface); }
+      .ts-word { display:inline-block; margin-right:.42em; padding:0 2px; border-radius:5px; color:var(--muted); white-space:nowrap; }
+      .ts-word.current { background:var(--accent-soft); color:var(--ink); }
+      .ts-word .ch.ok { color:var(--ok); }
+      .ts-word .ch.bad { color:#c81e1e; background:rgba(200,30,30,.13); border-radius:3px; }
+      .ts-word .ch.extra { color:#c81e1e; text-decoration:underline; }
+      .ts-word .ch.caret { box-shadow:inset 2px 0 0 var(--accent); }
+      .ts-word.caret-end { box-shadow:inset -2px 0 0 var(--accent); }
+      @media (prefers-color-scheme:dark){ .ts-word .ch.bad{color:#ff8a7a;background:rgba(255,90,60,.18);} .ts-word .ch.extra{color:#ff8a7a;} }
+      .ts-input { position:absolute; left:8px; bottom:8px; width:2px; height:2px; opacity:0; border:0; padding:0; font-size:16px; }
+      .ts-hint { margin:10px 0 0; font-size:13.5px; font-weight:700; color:var(--ink-soft); min-height:20px; }
+      .ts-actions { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+      .ts-result { display:none; margin-top:20px; border:1.5px solid var(--accent); border-radius:14px; background:var(--surface-2); padding:20px 22px; }
+      .ts-result.show { display:block; }
+      .ts-result .big { font-size:52px; font-weight:900; line-height:1; letter-spacing:-.02em; }
+      .ts-result .big small { font-size:18px; font-weight:800; color:var(--ink-soft); }
+      .ts-result-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0 4px; }
+      .ts-result p { color:var(--ink-soft); margin:10px 0 0; font-size:15px; }
+      .ts-best { font-weight:800; color:var(--accent-deep); }
+      @media (max-width:760px){ .ts-stats,.ts-result-grid{grid-template-columns:repeat(2,1fr);} .ts-passage{font-size:18px;height:156px;padding:16px;} .mp-panel{padding:18px;} }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="FreeToolBox — home">
+          <img class="brand-mark" src="/assets/logo.svg" alt="" width="46" height="46" />
+          <span><span class="brand-name">FreeTool<span class="box">Box</span></span></span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu">☰</label>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/blog/" class="nav-blog">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <span class="header-tool">Tool 19 — <b>Typing Speed Test</b></span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="kicker"><span class="dot"></span> Free · No sign-up · Runs in your browser</span>
+        <h1>Typing Speed Test — <span class="hl">Free WPM Test</span></h1>
+        <p class="sub">How fast do you really type? Take the <strong>1-minute test</strong>, stretch to <strong>3 minutes</strong>, or practise with a <strong>job-test passage</strong> in the office style used for clerical and data-entry work. You get your <strong>words per minute (WPM) and accuracy</strong> the moment you finish — <strong>no signup</strong>, and nothing you type is uploaded.</p>
+      </section>
+
+      <section class="tool" aria-label="Typing Speed Test tool">
+        <div class="mp-panel" id="typing-tool">
+          <h2>Test your typing speed</h2>
+          <p class="mp-sub">Pick a mode, click the passage, and start typing. The timer starts on your first keystroke. Press space to move to the next word; backspace fixes the current word, but finished words cannot be rewritten.</p>
+
+          <div class="ts-tabs" role="tablist" aria-label="Test mode">
+            <button class="ts-tab active" id="tsTab60" type="button" data-mode="60">1 minute</button>
+            <button class="ts-tab" id="tsTab180" type="button" data-mode="180">3 minutes</button>
+            <button class="ts-tab" id="tsTabJob" type="button" data-mode="job">Job-test passage</button>
+          </div>
+
+          <div class="ts-stats" aria-label="Live score">
+            <div class="ts-stat"><div class="v" id="tsTime">1:00</div><div class="l" id="tsTimeLabel">Time left</div></div>
+            <div class="ts-stat"><div class="v" id="tsLiveWpm">0.0</div><div class="l">Net WPM</div></div>
+            <div class="ts-stat"><div class="v" id="tsLiveAcc">100%</div><div class="l">Accuracy</div></div>
+            <div class="ts-stat"><div class="v" id="tsBest">—</div><div class="l">Personal best</div></div>
+          </div>
+
+          <div class="ts-passage-wrap">
+            <div class="ts-passage" id="tsPassage" role="textbox" aria-label="Typing passage. Click here and type the words shown."></div>
+            <input class="ts-input" id="tsInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the passage here" />
+          </div>
+          <p class="ts-hint" id="tsHint">Click the passage and start typing — the timer starts on your first key.</p>
+
+          <div class="ts-actions">
+            <button class="btn btn-ghost" id="tsRestart" type="button">Restart</button>
+            <button class="btn btn-ghost" id="tsNew" type="button">New passage</button>
+          </div>
+
+          <div class="ts-result" id="tsResult" aria-live="polite">
+            <div class="big"><span id="tsNet">0.0</span> <small>net WPM</small></div>
+            <div class="ts-result-grid">
+              <div class="ts-stat"><div class="v" id="tsGross">0.0</div><div class="l">Gross WPM</div></div>
+              <div class="ts-stat"><div class="v" id="tsAcc">0%</div><div class="l">Accuracy</div></div>
+              <div class="ts-stat"><div class="v" id="tsCorrect">0</div><div class="l">Correct chars</div></div>
+              <div class="ts-stat"><div class="v" id="tsWrong">0</div><div class="l">Wrong chars</div></div>
+            </div>
+            <p id="tsCompare"></p>
+            <p class="ts-best" id="tsBestNote"></p>
+            <div class="ts-actions">
+              <button class="btn btn-accent" id="tsAgain" type="button">Try again</button>
+              <button class="btn btn-ghost" id="tsCopy" type="button">Copy my result</button>
+            </div>
+            <p class="mp-status" id="tsCopyStatus" aria-live="polite"></p>
+          </div>
+
+          <p class="mp-note">Privacy: everything runs on this page, on your device. Your typing is not uploaded or stored, and there is no account and no leaderboard. Your personal best for each mode is kept in your browser, saved on this device only. On a phone the test works with the on-screen keyboard, but a physical keyboard gives a fairer result.</p>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="ts-how-h">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="ts-how-h">How the score is worked out</h2></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Gross WPM</h3><p>Gross WPM = (all characters you typed ÷ 5) ÷ minutes. Five characters count as one standard word, and spaces count as characters. This is your raw speed, mistakes included.</p></div>
+          <div class="step"><div class="n">2</div><h3>Accuracy</h3><p>Accuracy = correct characters ÷ all characters counted. A wrong letter, an extra letter, and a letter you skipped by pressing space early all count as wrong, so rushing past words does not help.</p></div>
+          <div class="step"><div class="n">3</div><h3>Net WPM</h3><p>Net WPM = gross WPM × accuracy. Example: 250 characters in 60 seconds at 95% accuracy gives a gross of 50.0 WPM and a net of 47.5 WPM. Net WPM is the headline number because it rewards speed you can actually use.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="ts-job-h">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="ts-job-h">Practising for a typing job test</h2></div>
+        <div class="two-col">
+          <div class="card"><h3>Job-test passage mode</h3><p>Many clerical, data-entry and computer-operator tests ask you to type a fixed passage with capital letters, numbers and punctuation, instead of easy words against a clock. The job-test mode here copies that style: an office-style passage, finished when the passage is done, with your time measured from your first keystroke.</p><p>As general guidance only — not an official standard for any specific post — 30 WPM is a common minimum target for data-entry work, and 40 WPM or more is strong. Always check the exact requirement in the advertisement for the post you are applying for.</p></div>
+          <div class="card"><h3>Accuracy first, then speed</h3><p>Because net WPM multiplies speed by accuracy, a slower but clean run often beats a fast, messy one. If your accuracy is under 95%, slow down a little until the mistakes drop, then build speed back up. Short daily practice beats one long session: two or three 1-minute tests a day is enough to see your personal best move.</p><p>Want to test your mouse hand too? Try our <a href="/click-test/">Click Test</a> for clicks per second.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="ts-know-h">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="ts-know-h">Good to know</h2></div>
+        <div class="two-col">
+          <div class="card"><h3>Why 1 minute is the standard</h3><p>One minute is long enough to smooth out a lucky burst and short enough to repeat. Use the 3-minute mode when you want to check whether your speed holds up, because most people slow down as the minutes pass — and that drop is exactly what a longer job test would show.</p></div>
+          <div class="card"><h3>Your best stays on this device</h3><p>There is no account and no global ranking to compare against, so there are no fake leaderboards here. Your personal best for each mode is saved in your browser on this device only, and it updates only when you beat it. Clearing your browser data clears it.</p></div>
+          <div class="card"><h3>Keyboard matters</h3><p>A physical keyboard gives a fairer result than a phone screen, where thumbs and autocorrect get in the way. Autocorrect is switched off for this test, but a phone score will still usually read lower than your real typing speed.</p></div>
+          <div class="card"><h3>Finished words are locked</h3><p>Backspace works inside the word you are typing, but once you press space the word is finished and cannot be rewritten. That matches how most typing tests work, and it keeps the score honest about first-pass accuracy.</p></div>
+        </div>
+      </section>
+
+      <section class="info" id="faq" aria-labelledby="ts-faq-h">
+        <div class="sec-head"><span class="sec-num">04</span><h2 id="ts-faq-h">Typing Speed Test FAQ</h2></div>
+        <details class="faq"><summary>Is the typing speed test free?</summary><p>Yes. No signup, no download and no limit on tries. It runs entirely in your browser.</p></details>
+        <details class="faq"><summary>What is a good typing speed?</summary><p>As general guidance, around 30 WPM is a common minimum target for data-entry work and 40 WPM or more is strong. What counts as good depends on the job or course you need it for, so check their stated requirement rather than treating any number here as an official standard.</p></details>
+        <details class="faq"><summary>How is WPM calculated?</summary><p>Gross WPM = (characters typed ÷ 5) ÷ minutes. Accuracy = correct characters ÷ all characters counted, with skipped letters counting as wrong. Net WPM = gross WPM × accuracy. For example, 250 characters in 60 seconds at 95% accuracy is 50.0 gross and 47.5 net WPM.</p></details>
+        <details class="faq"><summary>Does the timer start when the page loads?</summary><p>No. The timer starts on your first keystroke, so you can read the first words and get your hands ready before the clock runs.</p></details>
+        <details class="faq"><summary>Is my typing uploaded or stored?</summary><p>No. The test runs on this page, on your device. Nothing you type is uploaded. Only your personal best for each mode is kept, in your browser, saved on this device only.</p></details>
+        <details class="faq"><summary>Can I take the test on my phone?</summary><p>Yes, it works with the on-screen keyboard — tap the passage and type. A physical keyboard gives a fairer result, so treat a phone score as a rough guide.</p></details>
+      </section>
+
+      <nav aria-label="More tools" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
+        <span style="color:var(--muted);font-weight:600">More tools:</span>
+        <a href="/" style="color:var(--ink-soft)">Background Remover</a><a href="/image-compressor/" style="color:var(--ink-soft)">Image Compressor</a><a href="/image-resizer/" style="color:var(--ink-soft)">Image Resizer</a><a href="/image-upscaler/" style="color:var(--ink-soft)">Image Upscaler</a><a href="/photo-editor/" style="color:var(--ink-soft)">Photo Editor</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter</a><a href="/click-test/" style="color:var(--ink-soft)">Click Test</a><a href="/zakat-calculator/" style="color:var(--ink-soft)">Zakat Calculator</a><a href="/merge-pdf/" style="color:var(--ink-soft)">Merge PDF</a><a href="/invoice-generator/" style="color:var(--ink-soft)">Invoice Generator</a><a href="/tip-calculator/" style="color:var(--ink-soft)">Tip Calculator</a><a href="/scientific-calculator/" style="color:var(--ink-soft)">Scientific Calculator</a><a href="/percentage-calculator/" style="color:var(--ink-soft)">Percentage Calculator</a><a href="/word-counter/" style="color:var(--ink-soft)">Word Counter</a><a href="/unit-converter/" style="color:var(--ink-soft)">Unit Converter</a><a href="/age-calculator/" style="color:var(--ink-soft)">Age Calculator</a><a href="/json-formatter/" style="color:var(--ink-soft)">JSON Formatter</a><a href="/favicon-generator/" style="color:var(--ink-soft)">Favicon Generator</a><a href="/typing-speed-test/" style="color:var(--ink-soft)">Typing Speed Test</a>
+      </nav>
+
+      <footer>
+        <div class="foot-brand">
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
+          <span class="fb-name">FreeTool<span class="box">Box</span></span>
+          <span class="fb-sub">freetoolbox.tech</span>
+        </div>
+        <nav aria-label="Blog guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">Blog:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG alternative</a>
+          <a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make logo transparent</a>
+          <a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to make a transparent PNG</a>
+          <a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP</a>
+          <a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove background from product photos</a>
+          <a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove background from photo</a>
+          <a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix rough edges after background removal</a>
+          <a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo editor online</a>
+          <a href="/make-image-transparent/" style="color:var(--ink-soft)">Make image transparent</a>
+          <a href="/image-resizer-free/" style="color:var(--ink-soft)">Image resizer free</a>
+          <a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to fix grainy photos</a>
+          <a href="/erase-background/" style="color:var(--ink-soft)">Erase background</a>
+          <a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI upscale image</a>
+          <a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free photo enhancer</a>
+          <a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent background maker</a>
+          <a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI image enhancer</a>
+          <a href="/image-converter/" style="color:var(--ink-soft)">Image converter</a>
+          <a href="/ai-editor/" style="color:var(--ink-soft)">AI editor</a>
+          <a href="/best-free-editing-software/" style="color:var(--ink-soft)">Best free editing software</a>
+          <a href="/crop-images/" style="color:var(--ink-soft)">Crop images</a>
+          <a href="/unblur-photo/" style="color:var(--ink-soft)">Unblur photo</a>
+          <a href="/youtube-thumbnail-resizer/" style="color:var(--ink-soft)">YouTube thumbnail resizer</a>
+          <a href="/pfp-cropper/" style="color:var(--ink-soft)">PFP cropper</a>
+          <a href="/shrink-image-size/" style="color:var(--ink-soft)">Shrink image size</a>
+          <a href="/remove-background-from-product-photo/" style="color:var(--ink-soft)">Remove background from product photo</a>
+          <a href="/how-to-calculate-zakat/" style="color:var(--ink-soft)">How to calculate Zakat</a>
+        </nav>
+        <div class="foot-row">
+          <p>FreeToolBox makes free tools that run in your browser. No accounts, no uploads, no watermarks — open a tool and use it.</p>
+          <span class="soon">MORE FREE TOOLS COMING — <b>PASSWORD GENERATOR</b></span>
+        </div>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        /* PURE-LOGIC-START */
+        var EASY = [
+          "the sun is warm and the sky is blue we go to the park to play with our friends and run on the soft green grass near the big old tree",
+          "i like to read a good book at night with a cup of hot tea the words are calm and slow and my mind feels light and free",
+          "she has a red bag and a blue hat we walk to school in the morning and talk about our day and the games we will play",
+          "the cat sat on the mat and the dog ran past the gate we laugh and clap our hands as they play in the yard all day long"
+        ];
+        var STANDARD = [
+          "Good typing is mostly about rhythm. When your fingers know where the keys are, you stop hunting for letters and start thinking in whole words. That shift feels slow at first, but within a few weeks of short daily practice most people notice their speed climbing while their mistakes quietly fall away.",
+          "A tidy desk makes for faster work. Keep your screen at eye level, your wrists relaxed, and your feet flat on the floor. Small comforts like these matter more than an expensive keyboard, because pain and strain are what usually slow a typist down over a long working day.",
+          "The office received the new computers on Monday morning, and by Friday every desk had been set up with a monitor, a keyboard and a mouse. The manager asked each team to test their machines and report any fault before the end of the week so repairs could be booked in time.",
+          "Learning a skill in small pieces works better than one long session. Ten focused minutes a day will teach your hands more than two tired hours once a week, because your brain keeps practising between sessions and the movement becomes automatic without you forcing it."
+        ];
+        var JOB = [
+          "The office will remain open from 9:00 in the morning to 5:00 in the evening, Monday to Friday. All applications must reach this office before 15 January, along with a copy of the CNIC, two recent photographs, and the original educational certificates. Late or incomplete applications will not be considered.",
+          "Reference No. 4521: The meeting of the selection committee will be held on 22 March at 10:30 a.m. in the main hall. Candidates are advised to bring their roll number slips and original documents. The typing test will carry 25 marks, and the interview will carry 15 marks.",
+          "Dear Sir, With reference to your letter dated 3 February, I am directed to inform you that the required record has been forwarded to the district office. You are requested to collect your documents within seven working days and to sign the register at the front desk.",
+          "Applications are invited for the post of Junior Clerk (BPS-11). The candidate must have passed Intermediate with at least 45% marks and should have a typing speed of 30 words per minute. The last date for submission of applications is 28 February, and no TA or DA will be paid."
+        ];
+        var MODES = { "60": 60, "180": 180, "job": 0 };
+        function poolFor(mode) {
+          if (mode === "job") return JOB.slice();
+          if (mode === "180") return STANDARD.slice();
+          return EASY.concat(STANDARD);
+        }
+        function pickIndex(len, exclude, rand) {
+          if (len <= 1) return 0;
+          var r = (typeof rand === "function") ? rand() : Math.random();
+          var i = Math.floor(r * len);
+          if (i >= len) i = len - 1;
+          if (i < 0) i = 0;
+          if (i === exclude) i = (i + 1) % len;
+          return i;
+        }
+        function buildText(mode, first, rand) {
+          var pool = poolFor(mode);
+          if (mode === "job") {
+            var ji = first ? 0 : pickIndex(pool.length, -1, rand);
+            return { text: pool[ji], index: ji };
+          }
+          var need = (mode === "180") ? 1700 : 750;
+          var start = first ? 0 : pickIndex(pool.length, -1, rand);
+          var parts = [], len = 0, i = start;
+          while (len < need) {
+            parts.push(pool[i]); len += pool[i].length + 1;
+            i = (i + 1) % pool.length;
+          }
+          return { text: parts.join(" "), index: start };
+        }
+        function newState(mode, text) {
+          return { mode: mode, duration: MODES[mode] || 60,
+            words: text.split(/\s+/).filter(Boolean),
+            wordIndex: 0, current: "", finished: [], started: false, done: false, completed: false };
+        }
+        function handleKey(st, key) {
+          if (st.done) return st;
+          if (key === "Backspace") {
+            if (st.current.length) { st.current = st.current.slice(0, -1); }
+            return st;
+          }
+          if (key === " " || key === "Spacebar") {
+            if (!st.current.length) return st;
+            st.started = true;
+            st.finished.push({ target: st.words[st.wordIndex], typed: st.current });
+            st.current = "";
+            if (st.wordIndex >= st.words.length - 1) { st.done = true; st.completed = true; }
+            else { st.wordIndex++; }
+            return st;
+          }
+          if (typeof key === "string" && key.length === 1) {
+            var target = st.words[st.wordIndex] || "";
+            if (st.current.length >= target.length + 10) return st;
+            st.started = true;
+            st.current += key;
+            if (st.wordIndex >= st.words.length - 1 && st.current.length >= target.length) {
+              st.finished.push({ target: target, typed: st.current });
+              st.current = ""; st.done = true; st.completed = true;
+            }
+            return st;
+          }
+          return st;
+        }
+        function countWord(target, typed, finishedWord) {
+          var counted = Math.max(target.length, typed.length);
+          var correct = 0, n = Math.min(target.length, typed.length);
+          for (var i = 0; i < n; i++) { if (typed[i] === target[i]) correct++; }
+          if (finishedWord) {
+            counted += 1;
+            if (typed === target) correct += 1;
+          }
+          return { counted: counted, correct: correct };
+        }
+        function counts(st) {
+          var counted = 0, correct = 0, i, c;
+          for (i = 0; i < st.finished.length; i++) {
+            var last = st.completed && i === st.finished.length - 1;
+            c = countWord(st.finished[i].target, st.finished[i].typed, !last);
+            counted += c.counted; correct += c.correct;
+          }
+          if (st.current.length) {
+            var t = st.words[st.wordIndex] || "";
+            var n = Math.min(t.length, st.current.length), cc = 0;
+            for (i = 0; i < n; i++) { if (st.current[i] === t[i]) cc++; }
+            counted += st.current.length; correct += cc;
+          }
+          return { counted: counted, correct: correct, wrong: counted - correct };
+        }
+        function score(counted, correct, seconds) {
+          if (!counted || !seconds || seconds <= 0) {
+            return { gross: 0, accuracy: counted ? correct / counted : 1, net: 0 };
+          }
+          var gross = (counted / 5) / (seconds / 60);
+          var accuracy = correct / counted;
+          return { gross: gross, accuracy: accuracy, net: gross * accuracy };
+        }
+        function scoreState(st, seconds) {
+          var c = counts(st), s = score(c.counted, c.correct, seconds);
+          s.counted = c.counted; s.correct = c.correct; s.wrong = c.wrong;
+          return s;
+        }
+        function round1(x) { return Math.round(x * 10) / 10; }
+        function fmt1(x) { return round1(x).toFixed(1); }
+        function fmtTime(sec) {
+          sec = Math.max(0, Math.ceil(sec));
+          var m = Math.floor(sec / 60), s = sec % 60;
+          return m + ":" + (s < 10 ? "0" : "") + s;
+        }
+        function compareLine(net) {
+          var base = "As general guidance, 30 WPM is a common minimum target for data-entry work and 40 WPM or more is strong. This is not an official standard for any specific post.";
+          if (net >= 40) return "Strong typing. " + base;
+          if (net >= 30) return "At the common data-entry target. " + base;
+          if (net > 0) return "Keep practising — accuracy first, then speed. " + base;
+          return base;
+        }
+        function isNewBest(net, best) {
+          return net > 0 && (best === null || best === undefined || isNaN(best) || net > best);
+        }
+        function bestKey(mode) { return "freetoolbox-typing-best-" + mode; }
+        function resultText(mode, s, seconds) {
+          var label = mode === "job" ? "job-test passage" : (mode === "180" ? "3-minute" : "1-minute");
+          return "I typed " + fmt1(s.net) + " net WPM (" + fmt1(s.gross) + " gross, " +
+            Math.round(s.accuracy * 100) + "% accuracy) on the FreeToolBox " + label +
+            " typing speed test: https://freetoolbox.tech/typing-speed-test/";
+        }
+        /* PURE-LOGIC-END */
+
+        var $ = function (id) { return document.getElementById(id); };
+        var mode = "60", state = null, passageIndex = -1, firstLoad = true;
+        var startAt = 0, timer = null, lastSeconds = 0;
+        var passageEl = $("tsPassage"), inputEl = $("tsInput");
+
+        function loadBest() {
+          try {
+            var v = localStorage.getItem(bestKey(mode));
+            var n = v === null ? null : parseFloat(v);
+            return (n === null || isNaN(n)) ? null : n;
+          } catch (e) { return null; }
+        }
+        function saveBest(net) {
+          try { localStorage.setItem(bestKey(mode), String(round1(net))); } catch (e) {}
+        }
+        function renderBest() {
+          var b = loadBest();
+          $("tsBest").textContent = b === null ? "—" : fmt1(b);
+        }
+        function wordEl(i) { return passageEl.children[i]; }
+        function paintWord(i) {
+          var el = wordEl(i); if (!el) return;
+          var target = state.words[i];
+          var typed = i < state.finished.length ? state.finished[i].typed
+            : (i === state.wordIndex ? state.current : "");
+          var html = "", j;
+          for (j = 0; j < target.length; j++) {
+            var cls = "ch";
+            if (j < typed.length) cls += typed[j] === target[j] ? " ok" : " bad";
+            if (i === state.wordIndex && !state.done && j === typed.length) cls += " caret";
+            html += '<span class="' + cls + '">' + target[j].replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>";
+          }
+          for (j = target.length; j < typed.length; j++) {
+            html += '<span class="ch extra">' + typed[j].replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>";
+          }
+          el.innerHTML = html;
+          el.className = "ts-word" + (i === state.wordIndex && !state.done ? " current" : "") +
+            (i === state.wordIndex && !state.done && typed.length >= target.length ? " caret-end" : "");
+        }
+        function renderAll() {
+          passageEl.innerHTML = state.words.map(function () {
+            return '<span class="ts-word"></span>';
+          }).join("");
+          for (var i = 0; i < state.words.length; i++) paintWord(i);
+          passageEl.scrollTop = 0;
+        }
+        function follow() {
+          var el = wordEl(state.wordIndex); if (!el) return;
+          var top = el.offsetTop, view = passageEl.clientHeight;
+          if (top < passageEl.scrollTop + 8 || top > passageEl.scrollTop + view - 56) {
+            passageEl.scrollTop = Math.max(0, top - 24);
+          }
+        }
+        function elapsed() {
+          if (!startAt) return 0;
+          return (Date.now() - startAt) / 1000;
+        }
+        function updateStats() {
+          var sec = state.done ? lastSeconds : elapsed();
+          if (mode === "job") {
+            $("tsTime").textContent = fmtTime(sec);
+            $("tsTimeLabel").textContent = "Time taken";
+          } else {
+            $("tsTime").textContent = fmtTime(Math.max(0, state.duration - sec));
+            $("tsTimeLabel").textContent = "Time left";
+          }
+          var s = scoreState(state, Math.max(sec, 0.001));
+          $("tsLiveWpm").textContent = state.started ? fmt1(s.net) : "0.0";
+          $("tsLiveAcc").textContent = Math.round(s.accuracy * 100) + "%";
+        }
+        function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+        function finish(seconds) {
+          if (state.done && lastSeconds) return;
+          state.done = true; lastSeconds = seconds; stopTimer();
+          for (var i = 0; i < state.words.length; i++) paintWord(i);
+          var s = scoreState(state, seconds);
+          $("tsNet").textContent = fmt1(s.net);
+          $("tsGross").textContent = fmt1(s.gross);
+          $("tsAcc").textContent = Math.round(s.accuracy * 100) + "%";
+          $("tsCorrect").textContent = s.correct;
+          $("tsWrong").textContent = s.wrong;
+          $("tsCompare").textContent = compareLine(s.net);
+          var best = loadBest();
+          if (isNewBest(s.net, best)) {
+            saveBest(s.net);
+            $("tsBestNote").textContent = best === null
+              ? "First personal best for this mode — saved on this device only."
+              : "New personal best for this mode (was " + fmt1(best) + " WPM) — saved on this device only.";
+          } else {
+            $("tsBestNote").textContent = "Your personal best for this mode is " + fmt1(best) +
+              " WPM, saved on this device only.";
+          }
+          renderBest(); updateStats();
+          $("tsResult").className = "ts-result show";
+          $("tsHint").textContent = "Test finished. Press Try again, or pick a new passage.";
+          $("tsResult").setAttribute("data-result-text", resultText(mode, s, seconds));
+        }
+        function tick() {
+          var sec = elapsed();
+          if (mode !== "job" && sec >= state.duration) { finish(state.duration); return; }
+          updateStats();
+        }
+        function reset(newPassage) {
+          stopTimer(); startAt = 0; lastSeconds = 0;
+          var built;
+          if (newPassage || !state) {
+            built = buildText(mode, firstLoad);
+            if (!firstLoad && built.index === passageIndex && mode === "job") {
+              built = buildText(mode, false);
+            }
+            passageIndex = built.index;
+            state = newState(mode, built.text);
+          } else {
+            state = newState(mode, state.words.join(" "));
+          }
+          firstLoad = false;
+          $("tsResult").className = "ts-result";
+          $("tsCopyStatus").textContent = "";
+          $("tsHint").textContent = "Click the passage and start typing — the timer starts on your first key.";
+          inputEl.value = "";
+          renderAll(); renderBest(); updateStats();
+        }
+        function feed(key) {
+          if (state.done) return;
+          var before = state.wordIndex;
+          var wasStarted = state.started;
+          handleKey(state, key);
+          if (!wasStarted && state.started && !startAt) {
+            startAt = Date.now();
+            timer = setInterval(tick, 100);
+            $("tsHint").textContent = mode === "job"
+              ? "Type the whole passage. Space moves to the next word."
+              : "Keep going — space moves to the next word.";
+          }
+          paintWord(before);
+          if (state.wordIndex !== before) paintWord(state.wordIndex);
+          follow(); updateStats();
+          inputEl.value = state.current;
+          if (state.done) {
+            var sec = mode === "job" ? Math.max(elapsed(), 0.001) : Math.min(elapsed(), state.duration);
+            finish(sec);
+          }
+        }
+        passageEl.addEventListener("click", function () { inputEl.focus(); });
+        inputEl.addEventListener("focus", function () { passageEl.className = "ts-passage focused"; });
+        inputEl.addEventListener("blur", function () { passageEl.className = "ts-passage"; });
+        inputEl.addEventListener("keydown", function (e) {
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          if (e.key === "Backspace" || e.key === " " || (e.key && e.key.length === 1)) {
+            e.preventDefault(); feed(e.key);
+          } else if (e.key === "Enter" || e.key === "Tab") { e.preventDefault(); }
+        });
+        inputEl.addEventListener("input", function () {
+          var v = inputEl.value;
+          if (v === state.current) return;
+          if (v.length < state.current.length) { feed("Backspace"); return; }
+          var added = v.slice(state.current.length);
+          for (var i = 0; i < added.length; i++) feed(added[i]);
+          inputEl.value = state.current;
+        });
+        inputEl.addEventListener("paste", function (e) { e.preventDefault(); });
+        ["60", "180", "job"].forEach(function (m) {
+          $("tsTab" + (m === "job" ? "Job" : m)).addEventListener("click", function () {
+            mode = m;
+            ["60", "180", "job"].forEach(function (x) {
+              $("tsTab" + (x === "job" ? "Job" : x)).className =
+                "ts-tab" + (x === mode ? " active" : "");
+            });
+            reset(true); inputEl.focus();
+          });
+        });
+        $("tsRestart").addEventListener("click", function () { reset(false); inputEl.focus(); });
+        $("tsNew").addEventListener("click", function () { reset(true); inputEl.focus(); });
+        $("tsAgain").addEventListener("click", function () { reset(true); inputEl.focus(); });
+        $("tsCopy").addEventListener("click", function () {
+          var text = $("tsResult").getAttribute("data-result-text") || "";
+          function done() { $("tsCopyStatus").textContent = "Result copied — paste it anywhere to share."; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              $("tsCopyStatus").textContent = text;
+            });
+          } else { $("tsCopyStatus").textContent = text; }
+        });
+        reset(true);
+      })();
+    </script>
+  </body>
+</html>
