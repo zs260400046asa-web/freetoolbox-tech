@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Color Palette Generator — Free, No Signup | FreeToolBox</title>
+    <meta name="description" content="Free color palette generator: harmonious 5-color palettes, colours from a photo, HEX/RGB/HSL copy, CSS variables and a contrast checker. Runs in your browser, no signup." />
+    <meta name="keywords" content="color palette generator, colour palette generator, color palette from image, palette generator, hex color palette" />
+    <link rel="canonical" href="https://freetoolbox.tech/color-palette-generator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeToolBox" />
+    <meta property="og:title" content="Color Palette Generator — Free, No Signup | FreeToolBox" />
+    <meta property="og:description" content="Generate a 5-color palette, extract colours from a photo, copy HEX, RGB or HSL, export CSS variables and check text contrast. Free, no signup, photos never leave your browser." />
+    <meta property="og:url" content="https://freetoolbox.tech/color-palette-generator/" />
+    <meta property="og:image" content="https://freetoolbox.tech/assets/freetoolbox-screenshot.png" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Color Palette Generator",
+  "url": "https://freetoolbox.tech/color-palette-generator/",
+  "description": "A free color palette generator that runs entirely in your browser. Generate harmonious 5-color palettes (analogous, complementary, triadic, monochromatic), extract dominant colours from a photo without uploading it, copy HEX, RGB or HSL, export CSS variables, download a PNG strip and check text contrast. No signup needed.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "FreeToolBox", "url": "https://freetoolbox.tech" }
+}
+    </script>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolbox.tech/" },
+    { "@type": "ListItem", "position": 2, "name": "Color Palette Generator", "item": "https://freetoolbox.tech/color-palette-generator/" }
+  ]
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-2: #efede7;
+        --ink: #17140f;
+        --ink-soft: #45403a;
+        --muted: #7a7468;
+        --line: #ddd9cf;
+        --accent: #ff4b1f;
+        --accent-deep: #d93a12;
+        --accent-soft: #ffe9e2;
+        --ok: #1d7a4f;
+        --shadow: 0 18px 44px rgba(23, 20, 15, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1d1b18;
+          --surface-2: #262320;
+          --ink: #f3f0e9;
+          --ink-soft: #cfc9bd;
+          --muted: #9a937f;
+          --line: #35312b;
+          --accent: #ff5a2a;
+          --accent-deep: #ff6c40;
+          --accent-soft: #3a211a;
+          --ok: #4cc084;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- brand header ---------- */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 0 2px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 46px; height: 46px; flex: none; display: block; border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(255, 75, 31, 0.30);
+      }
+      .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+      .brand-name .box { color: var(--accent-deep); }
+      .header-tool {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        background: var(--surface); white-space: nowrap;
+      }
+      .header-tool b { color: var(--accent-deep); font-weight: 600; }
+      @media (max-width: 560px) {
+        .header-tool { display: none; }
+        .brand-mark { width: 40px; height: 40px; }
+        .brand-name { font-size: 19px; }
+      }
+
+      /* ---------- header nav ---------- */
+      .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .site-nav a {
+        font-size: 14px; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+        padding: 8px 12px; border-radius: 999px;
+      }
+      .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .site-nav a.nav-blog { background: var(--ink); color: var(--bg); }
+      .site-nav a.nav-blog:hover { background: var(--accent); color: #fff; }
+      @media (max-width: 700px) { .site-nav a:not(.nav-blog) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 30px 0 8px; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+        background: var(--surface);
+      }
+      .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+      h1 {
+        font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 900;
+        letter-spacing: -0.025em; margin: 20px 0 14px; max-width: 12.5em;
+      }
+      h1 .hl {
+        background-image: linear-gradient(var(--accent), var(--accent));
+        background-repeat: no-repeat; background-size: 100% 0.14em;
+        background-position: 0 96%; padding-bottom: 0.04em;
+      }
+      .sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); max-width: 56ch; margin: 0; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 999px; padding: 13px 26px; display: inline-flex; align-items: center; gap: 9px;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(255, 75, 31, 0.32); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+
+      /* ---------- tool panel ---------- */
+      .tool { padding: 26px 0 10px; }
+      .mp-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px;
+      }
+      .mp-panel h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+      .mp-sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
+      .mp-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .mp-status { margin-top: 14px; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); min-height: 22px; }
+      .mp-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+      /* ---------- tip calculator ---------- */
+      .tc-field { margin-bottom: 14px; }
+      .tc-field > label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+      .tc-hint { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+      .tc-input {
+        width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 11px 14px; outline: none;
+      }
+      .tc-input:focus { border-color: var(--accent); background: var(--surface); }
+      .tc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+      .tc-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .tc-toggle button {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800;
+        font-size: 14.5px; padding: 9px 20px; background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-toggle button.on { background: var(--ink); color: var(--bg); }
+      .tc-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tc-preset {
+        appearance: none; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px;
+        padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .tc-preset:hover { border-color: var(--ink); color: var(--ink); }
+      .tc-preset.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .tc-custom { display: flex; align-items: center; gap: 8px; }
+      .tc-custom .tc-input { max-width: 130px; }
+      .tc-custom span { font-weight: 700; color: var(--ink-soft); }
+      .tc-totals { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 16px 18px; }
+      .tc-totals .trow { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 4px 0; }
+      .tc-totals .trow span:first-child { color: var(--ink-soft); font-weight: 600; }
+      .tc-totals .trow span:last-child { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .tc-totals .grand { border-top: 1.5px solid var(--line); margin-top: 8px; padding-top: 10px; }
+      .tc-totals .grand span { font-size: 19px; font-weight: 800; color: var(--ink); }
+      .tc-totals .grand span:last-child { font-size: 19px; }
+      .tc-round-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-soft); font-weight: 600; min-height: 20px; }
+      @media (max-width: 640px) {
+        .tc-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- info sections ---------- */
+      section.info { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+      .sec-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .n {
+        font-size: 40px; font-weight: 900; line-height: 1; color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .card p, .card li { color: var(--ink-soft); font-size: 15px; }
+      .card p { margin: 0 0 10px; }
+      .card ul { margin: 0; padding-left: 20px; }
+      .card li { margin-bottom: 7px; }
+      .card li::marker { color: var(--accent); }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; margin-bottom: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 20px; line-height: 1; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq p { color: var(--ink-soft); margin: 10px 0 2px; font-size: 15px; }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      .foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .foot-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .foot-brand .fb-name { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+      .foot-brand .fb-name .box { color: var(--accent-deep); }
+      .foot-brand .fb-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+      .foot-row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between; }
+      .foot-row p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+      .soon { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); }
+      .soon b { color: var(--accent-deep); }
+
+      @media (max-width: 860px) {
+        .steps, .two-col { grid-template-columns: 1fr; }
+        .hero { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      /* ---------- mobile hamburger menu ---------- */
+      .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+      .nav-burger { display: none; }
+      @media (max-width: 720px) {
+        .site-header { flex-wrap: wrap; position: relative; }
+        .nav-burger {
+          display: inline-flex; align-items: center; justify-content: center; flex: none;
+          margin-left: auto; width: 42px; height: 42px; border-radius: 12px;
+          border: 1px solid var(--line); background: var(--surface-2);
+          color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer;
+        }
+        .site-nav { display: none; }
+        .nav-toggle:checked ~ .site-nav {
+          display: flex; flex-direction: column; align-items: stretch;
+          flex: 0 0 100%; gap: 4px; padding: 12px 0 6px;
+        }
+        .nav-toggle:checked ~ .site-nav a { display: block; }
+        .site-nav details.nav-drop { width: 100%; }
+        .site-nav details.nav-drop .drop-menu {
+          position: static; min-width: 0; box-shadow: none; border: 0;
+          padding: 2px 0 2px 12px; background: transparent;
+        }
+        .header-tool { display: none; }
+      }
+
+
+
+
+
+
+      /* ---------- color palette generator ---------- */
+      .cp-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+      .cp-tab { font:inherit; font-weight:800; font-size:14px; padding:9px 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink-soft); cursor:pointer; min-height:44px; }
+      .cp-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+      .cp-controls { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:end; margin-bottom:16px; }
+      .cp-field > label, .cp-field > .cp-legend { display:block; font-size:13.5px; font-weight:800; margin-bottom:8px; }
+      .cp-select, .cp-hex-input { font:inherit; font-weight:700; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; min-height:44px; }
+      .cp-hex-input { width:130px; font-family:"IBM Plex Mono",ui-monospace,monospace; text-transform:uppercase; }
+      .cp-color-input { width:64px; height:44px; padding:2px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface-2); cursor:pointer; }
+      .cp-base-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+      .cp-hidden-panel { display:none; }
+      .cp-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+      .cp-card { border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface); min-width:0; }
+      .cp-swatch { height:120px; position:relative; }
+      .cp-lock { position:absolute; top:8px; right:8px; font:inherit; font-size:12px; font-weight:800; padding:7px 12px; min-height:36px; border-radius:999px; border:1.5px solid rgba(0,0,0,.25); background:rgba(255,255,255,.92); color:#17140f; cursor:pointer; }
+      .cp-lock[aria-pressed="true"] { background:#17140f; color:#fff; border-color:#17140f; }
+      .cp-codes { padding:10px; display:grid; gap:6px; }
+      .cp-code { font:inherit; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12.5px; font-weight:600; text-align:left; padding:8px 9px; min-height:38px; border-radius:8px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer; overflow-wrap:anywhere; }
+      .cp-code:hover { border-color:var(--ink); }
+      .cp-code b { font-family:inherit; }
+      .cp-actions { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+      .cp-msg { margin-top:12px; font-size:14.5px; font-weight:800; color:var(--accent-deep); min-height:22px; }
+      .cp-error { display:none; margin-top:12px; border:1.5px solid #c81e1e; border-radius:12px; padding:12px 14px; font-weight:700; font-size:14.5px; }
+      .cp-error.show { display:block; }
+      @media (prefers-color-scheme:dark){ .cp-error{border-color:#ff8a7a;} }
+      .cp-contrast { margin-top:20px; border:1.5px solid var(--line); border-radius:14px; background:var(--surface-2); padding:16px; }
+      .cp-contrast h3 { margin:0 0 10px; }
+      .cp-contrast-row { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:end; }
+      .cp-ratio { font-size:26px; font-weight:900; letter-spacing:-.02em; }
+      .cp-verdict { font-weight:800; font-size:14.5px; }
+      .cp-preview { margin-top:12px; border-radius:10px; padding:14px 16px; font-weight:700; border:1px solid var(--line); }
+      .cp-preview small { display:block; font-weight:600; margin-top:4px; }
+      .cp-recent { margin-top:20px; }
+      .cp-recent h3 { margin:0 0 4px; }
+      .cp-recent-list { display:grid; gap:8px; margin-top:10px; }
+      .cp-recent-row { display:flex; gap:0; border:1.5px solid var(--line); border-radius:10px; overflow:hidden; cursor:pointer; padding:0; background:none; width:100%; min-height:44px; }
+      .cp-recent-row span { flex:1; height:44px; }
+      @media (max-width:700px){
+        .cp-grid{grid-template-columns:repeat(2,1fr);}
+        .cp-card:last-child{grid-column:span 2;}
+        .cp-swatch{height:90px;}
+        .mp-panel{padding:18px;}
+        .cp-actions .btn{flex:1 1 auto; justify-content:center;}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="FreeToolBox — home">
+          <img class="brand-mark" src="/assets/logo.svg" alt="" width="46" height="46" />
+          <span><span class="brand-name">FreeTool<span class="box">Box</span></span></span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu">☰</label>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/blog/" class="nav-blog">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <span class="header-tool">Tool 21 — <b>Color Palette Generator</b></span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="kicker"><span class="dot"></span> Free · No sign-up · Runs in your browser</span>
+        <h1>Color Palette Generator — <span class="hl">Free &amp; Instant</span></h1>
+        <p class="sub">Generate a <strong>harmonious 5-color palette</strong> with one tap, pull the <strong>main colours out of a photo</strong>, or build a palette from <strong>one base colour</strong>. Every colour shows <strong>HEX, RGB and HSL</strong> with one-tap copy, plus <strong>CSS variables</strong> export and a built-in <strong>contrast checker</strong> so your text stays readable. <strong>No signup</strong> — and if you prefer the spelling “colour palette generator”, you are in the right place too.</p>
+      </section>
+
+      <section class="tool" aria-label="Color Palette Generator tool">
+        <div class="mp-panel" id="color-palette-tool">
+          <h2>Make a palette</h2>
+          <p class="mp-sub">Everything runs in your browser. Uploaded photos never leave your device — they are read on this page only, never uploaded. Press the spacebar for a new palette, and lock any colour you want to keep.</p>
+
+          <div class="cp-tabs" role="tablist" aria-label="Palette source">
+            <button class="cp-tab active" id="cpTabGenerate" type="button">Generate</button>
+            <button class="cp-tab" id="cpTabPhoto" type="button">From photo</button>
+            <button class="cp-tab" id="cpTabBase" type="button">From one colour</button>
+          </div>
+
+          <div class="cp-controls" id="cpGenerateControls">
+            <div class="cp-field">
+              <label for="cpHarmony">Harmony</label>
+              <select class="cp-select" id="cpHarmony">
+                <option value="analogous" selected>Analogous (neighbours)</option>
+                <option value="complementary">Complementary (opposites)</option>
+                <option value="triadic">Triadic (three-way)</option>
+                <option value="monochromatic">Monochromatic (one hue)</option>
+              </select>
+            </div>
+            <button class="btn btn-accent" id="cpGenerate" type="button">Generate new palette</button>
+          </div>
+
+          <div class="cp-controls cp-hidden-panel" id="cpPhotoControls">
+            <div class="cp-field">
+              <label for="cpPhoto">Photo (product, room, logo — any image)</label>
+              <input class="cp-select" id="cpPhoto" type="file" accept="image/*" />
+            </div>
+            <p class="mp-note" style="margin:0">The 5 dominant colours are extracted on your device. Big photos are shrunk first, so even a 4000×4000 photo will not freeze the page.</p>
+          </div>
+
+          <div class="cp-controls cp-hidden-panel" id="cpBaseControls">
+            <div class="cp-field">
+              <label for="cpBaseHex">Base colour (HEX)</label>
+              <div class="cp-base-row">
+                <input class="cp-color-input" id="cpBasePicker" type="color" value="#1e50a2" aria-label="Pick a base colour" />
+                <input class="cp-hex-input" id="cpBaseHex" type="text" value="#1E50A2" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+                <button class="btn btn-accent" id="cpApplyBase" type="button">Build palette</button>
+              </div>
+            </div>
+            <div class="cp-field">
+              <label for="cpBaseHarmony">Harmony</label>
+              <select class="cp-select" id="cpBaseHarmony">
+                <option value="analogous" selected>Analogous (neighbours)</option>
+                <option value="complementary">Complementary (opposites)</option>
+                <option value="triadic">Triadic (three-way)</option>
+                <option value="monochromatic">Monochromatic (one hue)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cp-error" id="cpError" role="alert"></div>
+
+          <div class="cp-grid" id="cpGrid" aria-label="Your 5-colour palette"></div>
+
+          <p class="cp-msg" id="cpMsg" aria-live="polite"></p>
+
+          <div class="cp-actions">
+            <button class="btn btn-ghost" id="cpCopyCss" type="button">Copy CSS variables</button>
+            <button class="btn btn-ghost" id="cpCopyHexList" type="button">Copy HEX list</button>
+            <button class="btn btn-ghost" id="cpDownloadPng" type="button">Download PNG strip</button>
+          </div>
+
+          <div class="cp-contrast">
+            <h3>Contrast checker — is text readable on this colour?</h3>
+            <div class="cp-contrast-row">
+              <div class="cp-field">
+                <label for="cpTextColor">Text colour</label>
+                <select class="cp-select" id="cpTextColor"></select>
+              </div>
+              <div class="cp-field">
+                <label for="cpBgColor">Background colour</label>
+                <select class="cp-select" id="cpBgColor"></select>
+              </div>
+              <span class="cp-ratio" id="cpRatio">—</span>
+              <span class="cp-verdict" id="cpVerdict"></span>
+            </div>
+            <div class="cp-preview" id="cpPreview">The quick brown fox jumps over the lazy dog.<small>Small text preview — normal text needs at least 4.5:1, large text at least 3:1.</small></div>
+          </div>
+
+          <div class="cp-recent" id="cpRecentWrap">
+            <h3>Recent palettes</h3>
+            <p class="mp-note" style="margin:0">Saved on this device only (browser storage) — never sent anywhere. Tap one to bring it back.</p>
+            <div class="cp-recent-list" id="cpRecent"></div>
+            <div class="cp-actions"><button class="btn btn-ghost" id="cpClearRecent" type="button">Clear recent palettes</button></div>
+          </div>
+
+          <p class="mp-note">Privacy: no account, no uploads, no server. Palettes are made on this page; recent palettes live only in this browser’s local storage, and clearing them above removes them.</p>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="cp-how-h">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="cp-how-h">How the harmonies work</h2></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Analogous</h3><p>Five neighbouring hues on the colour wheel (40° apart, edge to edge). Calm and natural — a safe choice for a shop, room or brand that should feel like one family.</p></div>
+          <div class="step"><div class="n">2</div><h3>Complementary &amp; triadic</h3><p>Complementary pairs a colour with its opposite (180° away) for strong contrast, plus lighter and softer versions. Triadic uses three hues 120° apart — lively, so let one colour lead and use the others as accents.</p></div>
+          <div class="step"><div class="n">3</div><h3>Monochromatic</h3><p>One hue at five lightness levels, from deep to pale. The easiest palette to keep looking tidy: dark shade for headings, mid tone for buttons, pale tint for backgrounds.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="cp-formats-h">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="cp-formats-h">HEX, RGB and HSL — which one do you need?</h2></div>
+        <div class="two-col">
+          <div class="card"><h3>For websites and apps</h3><p>HEX (like #1E50A2) is the usual choice in CSS and design tools. RGB (rgb(30, 80, 162)) says the same colour as red, green and blue amounts. The “Copy CSS variables” button gives you ready-to-paste variables — <code>--color-1</code> to <code>--color-5</code> — so the whole palette drops into a stylesheet in one go.</p><p>HSL (hsl(217, 69%, 38%)) describes hue, saturation and lightness, which makes it the easiest format for making a colour a bit lighter or softer by hand.</p></div>
+          <div class="card"><h3>From a photo to a palette</h3><p>Upload a product photo, a room, or a logo and the tool reads the dominant colours straight from the image — handy for matching a brand colour or picking paint that sits well with furniture you already own.</p><p>The photo is shrunk and sampled inside your browser; it is never uploaded. If the result looks muddy, try a tighter crop of the photo so the colours you care about fill more of the frame.</p></div>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="cp-contrast-h">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="cp-contrast-h">Readable text: the 4.5:1 rule</h2></div>
+        <div class="two-col">
+          <div class="card"><h3>What the ratio means</h3><p>Contrast ratio compares how bright the text colour is against the background, from 1:1 (invisible) to 21:1 (black on white). The widely used WCAG guideline asks for at least <strong>4.5:1 for normal text</strong> and <strong>3:1 for large text</strong> such as headings.</p><p>For example, white text on #1E50A2 gives 7.71:1, which passes both. The checker above does this maths for any two colours in your palette, plus plain white and black.</p></div>
+          <div class="card"><h3>Quick fixes when it fails</h3><ul>
+            <li>Darken the background or lighten the text — small steps change the ratio a lot.</li>
+            <li>Use the darkest palette colour for text on the palest one.</li>
+            <li>Keep bright accent colours for buttons and borders, not body text.</li>
+            <li>Check again after every change; “looks fine to me” is not the same as readable for everyone.</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="info" id="faq" aria-labelledby="cp-faq-h">
+        <div class="sec-head"><span class="sec-num">04</span><h2 id="cp-faq-h">Questions</h2></div>
+        <details class="faq"><summary>Is this colour palette generator really free?</summary><p>Yes — every mode is free, with no signup and no watermark. Generate as many palettes as you like, copy the codes, or download the PNG strip.</p></details>
+        <details class="faq"><summary>Are my photos uploaded anywhere?</summary><p>No. The photo is read and sampled inside your browser only. Nothing is sent to a server, and closing the page discards it.</p></details>
+        <details class="faq"><summary>How do I keep one colour and change the rest?</summary><p>Tap “Lock” on the colours you like, then press Generate (or the spacebar). Locked colours stay exactly as they are; the rest are regenerated.</p></details>
+        <details class="faq"><summary>Can I start from my brand colour?</summary><p>Yes — open “From one colour”, paste your HEX code (for example #1E50A2) or use the colour picker, choose a harmony, and the palette is built around it. An invalid code such as “zzzzzz” simply shows an error and leaves your palette untouched.</p></details>
+        <details class="faq"><summary>Where are recent palettes saved?</summary><p>Only in this browser’s local storage, on this device, labelled “saved on this device only”. They are never sent anywhere, and the clear button removes them.</p></details>
+        <details class="faq"><summary>What does the PNG strip download contain?</summary><p>A single image with your five colours side by side, each labelled with its HEX code — easy to share with a client, a painter, or your team.</p></details>
+      </section>
+
+      <nav aria-label="More tools" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 16px;font-size:14px;font-weight:700">
+        <span style="color:var(--muted);font-weight:600">More tools:</span>
+        <a href="/" style="color:var(--ink-soft)">Background Remover</a><a href="/image-compressor/" style="color:var(--ink-soft)">Image Compressor</a><a href="/image-resizer/" style="color:var(--ink-soft)">Image Resizer</a><a href="/image-upscaler/" style="color:var(--ink-soft)">Image Upscaler</a><a href="/photo-editor/" style="color:var(--ink-soft)">Photo Editor</a><a href="/image-converter/" style="color:var(--ink-soft)">Image Converter</a><a href="/click-test/" style="color:var(--ink-soft)">Click Test</a><a href="/zakat-calculator/" style="color:var(--ink-soft)">Zakat Calculator</a><a href="/merge-pdf/" style="color:var(--ink-soft)">Merge PDF</a><a href="/invoice-generator/" style="color:var(--ink-soft)">Invoice Generator</a><a href="/tip-calculator/" style="color:var(--ink-soft)">Tip Calculator</a><a href="/scientific-calculator/" style="color:var(--ink-soft)">Scientific Calculator</a><a href="/percentage-calculator/" style="color:var(--ink-soft)">Percentage Calculator</a><a href="/word-counter/" style="color:var(--ink-soft)">Word Counter</a><a href="/unit-converter/" style="color:var(--ink-soft)">Unit Converter</a><a href="/age-calculator/" style="color:var(--ink-soft)">Age Calculator</a><a href="/json-formatter/" style="color:var(--ink-soft)">JSON Formatter</a><a href="/favicon-generator/" style="color:var(--ink-soft)">Favicon Generator</a><a href="/typing-speed-test/" style="color:var(--ink-soft)">Typing Speed Test</a><a href="/password-generator/" style="color:var(--ink-soft)">Password Generator</a><a href="/color-palette-generator/" style="color:var(--ink-soft)">Color Palette Generator</a>
+      </nav>
+
+      <footer>
+        <div class="foot-brand">
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
+          <span class="fb-name">FreeTool<span class="box">Box</span></span>
+          <span class="fb-sub">freetoolbox.tech</span>
+        </div>
+        <nav aria-label="Blog guides" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px;font-size:14px;font-weight:700">
+          <span style="color:var(--muted);font-weight:600">Blog:</span>
+          <a href="/remove-bg-alternative/" style="color:var(--ink-soft)">Remove BG alternative</a>
+          <a href="/make-logo-transparent/" style="color:var(--ink-soft)">Make logo transparent</a>
+          <a href="/how-to-make-a-transparent-png/" style="color:var(--ink-soft)">How to make a transparent PNG</a>
+          <a href="/transparent-png-vs-jpg-vs-webp/" style="color:var(--ink-soft)">Transparent PNG vs JPG vs WebP</a>
+          <a href="/remove-background-from-product-photos/" style="color:var(--ink-soft)">Remove background from product photos</a>
+          <a href="/remove-background-from-photo/" style="color:var(--ink-soft)">Remove background from photo</a>
+          <a href="/fix-rough-edges-after-background-removal/" style="color:var(--ink-soft)">Fix rough edges after background removal</a>
+          <a href="/photo-editor-online/" style="color:var(--ink-soft)">Photo editor online</a>
+          <a href="/make-image-transparent/" style="color:var(--ink-soft)">Make image transparent</a>
+          <a href="/image-resizer-free/" style="color:var(--ink-soft)">Image resizer free</a>
+          <a href="/how-to-fix-grainy-photos/" style="color:var(--ink-soft)">How to fix grainy photos</a>
+          <a href="/erase-background/" style="color:var(--ink-soft)">Erase background</a>
+          <a href="/ai-upscale-image/" style="color:var(--ink-soft)">AI upscale image</a>
+          <a href="/free-photo-enhancer/" style="color:var(--ink-soft)">Free photo enhancer</a>
+          <a href="/transparent-background-maker/" style="color:var(--ink-soft)">Transparent background maker</a>
+          <a href="/ai-image-enhancer/" style="color:var(--ink-soft)">AI image enhancer</a>
+          <a href="/image-converter/" style="color:var(--ink-soft)">Image converter</a>
+          <a href="/ai-editor/" style="color:var(--ink-soft)">AI editor</a>
+          <a href="/best-free-editing-software/" style="color:var(--ink-soft)">Best free editing software</a>
+          <a href="/crop-images/" style="color:var(--ink-soft)">Crop images</a>
+          <a href="/unblur-photo/" style="color:var(--ink-soft)">Unblur photo</a>
+          <a href="/youtube-thumbnail-resizer/" style="color:var(--ink-soft)">YouTube thumbnail resizer</a>
+          <a href="/pfp-cropper/" style="color:var(--ink-soft)">PFP cropper</a>
+          <a href="/shrink-image-size/" style="color:var(--ink-soft)">Shrink image size</a>
+          <a href="/remove-background-from-product-photo/" style="color:var(--ink-soft)">Remove background from product photo</a>
+          <a href="/how-to-calculate-zakat/" style="color:var(--ink-soft)">How to calculate Zakat</a>
+        </nav>
+        <div class="foot-row">
+          <p>FreeToolBox makes free tools that run in your browser. No accounts, no uploads, no watermarks — open a tool and use it.</p>
+          <span class="soon">MORE FREE TOOLS COMING SOON</span>
+        </div>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        "use strict";
+        /* PURE-LOGIC-START */
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+        function parseHex(str) {
+          if (typeof str !== "string") return null;
+          var s = str.trim();
+          if (s.charAt(0) === "#") s = s.slice(1);
+          if (/^[0-9a-fA-F]{3}$/.test(s)) {
+            s = s.charAt(0) + s.charAt(0) + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2);
+          }
+          if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+          return { r: parseInt(s.slice(0, 2), 16), g: parseInt(s.slice(2, 4), 16), b: parseInt(s.slice(4, 6), 16) };
+        }
+        function isValidHex(str) { return parseHex(str) !== null; }
+        function rgbToHex(r, g, b) {
+          function part(v) { var h = clamp(Math.round(v), 0, 255).toString(16).toUpperCase(); return h.length === 1 ? "0" + h : h; }
+          return "#" + part(r) + part(g) + part(b);
+        }
+        function hexToRgb(hex) { return parseHex(hex); }
+        function rgbToHsl(r, g, b) {
+          r /= 255; g /= 255; b /= 255;
+          var max = Math.max(r, g, b), min = Math.min(r, g, b);
+          var l = (max + min) / 2, h = 0, s = 0;
+          if (max !== min) {
+            var d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+            else if (max === g) h = (b - r) / d + 2;
+            else h = (r - g) / d + 4;
+            h *= 60;
+          }
+          return { h: Math.round(h) % 360, s: Math.round(s * 100), l: Math.round(l * 100) };
+        }
+        function hslToRgb(h, s, l) {
+          h = ((h % 360) + 360) % 360; s = clamp(s, 0, 100) / 100; l = clamp(l, 0, 100) / 100;
+          var c = (1 - Math.abs(2 * l - 1)) * s;
+          var x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+          var m = l - c / 2, r = 0, g = 0, b = 0;
+          if (h < 60) { r = c; g = x; }
+          else if (h < 120) { r = x; g = c; }
+          else if (h < 180) { g = c; b = x; }
+          else if (h < 240) { g = x; b = c; }
+          else if (h < 300) { r = x; b = c; }
+          else { r = c; b = x; }
+          return { r: Math.round((r + m) * 255), g: Math.round((g + m) * 255), b: Math.round((b + m) * 255) };
+        }
+        function hslToHex(h, s, l) { var c = hslToRgb(h, s, l); return rgbToHex(c.r, c.g, c.b); }
+        function hexToHsl(hex) { var c = parseHex(hex); return c ? rgbToHsl(c.r, c.g, c.b) : null; }
+        function formatHex(hex) { var c = parseHex(hex); return c ? rgbToHex(c.r, c.g, c.b) : null; }
+        function formatRgb(hex) { var c = parseHex(hex); return c ? "rgb(" + c.r + ", " + c.g + ", " + c.b + ")" : null; }
+        function formatHsl(hex) { var c = hexToHsl(hex); return c ? "hsl(" + c.h + ", " + c.s + "%, " + c.l + "%)" : null; }
+        function harmonyPalette(baseHex, type) {
+          var base = hexToHsl(baseHex);
+          if (!base) return null;
+          var h = base.h, s = base.s, l = base.l;
+          var sRich = Math.max(s, 45);
+          function cl(v) { return clamp(v, 15, 85); }
+          if (type === "complementary") {
+            return [hslToHex(h, sRich, cl(l)), hslToHex(h + 180, sRich, cl(l)),
+                    hslToHex(h, sRich, cl(l + 22)), hslToHex(h + 180, sRich, cl(l - 18)),
+                    hslToHex(h, Math.round(sRich * 0.35), cl(l + 8))];
+          }
+          if (type === "triadic") {
+            return [hslToHex(h, sRich, cl(l)), hslToHex(h + 120, sRich, cl(l)),
+                    hslToHex(h + 240, sRich, cl(l)), hslToHex(h, sRich, cl(l + 22)),
+                    hslToHex(h + 120, sRich, cl(l - 18))];
+          }
+          if (type === "monochromatic") {
+            return [20, 35, 50, 65, 80].map(function (lv) { return hslToHex(h, s, lv); });
+          }
+          return [0, -20, 20, -40, 40].map(function (off) { return hslToHex(h + off, sRich, cl(l)); });
+        }
+        function randomPalette(type, rng) {
+          rng = rng || Math.random;
+          var base = hslToHex(Math.floor(rng() * 360), 55 + Math.floor(rng() * 31), 42 + Math.floor(rng() * 17));
+          return harmonyPalette(base, type);
+        }
+        function regeneratePalette(current, locked, type, rng) {
+          var fresh = randomPalette(type, rng);
+          return current.map(function (hex, i) { return locked[i] ? hex : fresh[i]; });
+        }
+        function relativeLuminance(hex) {
+          var c = parseHex(hex);
+          if (!c) return 0;
+          function lin(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+          return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+        }
+        function contrastRatio(hex1, hex2) {
+          var a = relativeLuminance(hex1), b = relativeLuminance(hex2);
+          var hi = Math.max(a, b), lo = Math.min(a, b);
+          return (hi + 0.05) / (lo + 0.05);
+        }
+        function contrastVerdict(ratio) {
+          return { normal: ratio >= 4.5, large: ratio >= 3 };
+        }
+        function cssVariables(palette) {
+          var lines = palette.map(function (hex, i) { return "  --color-" + (i + 1) + ": " + formatHex(hex) + ";"; });
+          return ":root {\n" + lines.join("\n") + "\n}";
+        }
+        function hexList(palette) {
+          return palette.map(function (hex) { return formatHex(hex); }).join("\n");
+        }
+        function downscaleDims(w, h, maxDim) {
+          maxDim = maxDim || 200;
+          if (w <= maxDim && h <= maxDim) return { w: w, h: h };
+          var scale = maxDim / Math.max(w, h);
+          return { w: Math.max(1, Math.round(w * scale)), h: Math.max(1, Math.round(h * scale)) };
+        }
+        function colorDistance(a, b) {
+          var dr = a.r - b.r, dg = a.g - b.g, db = a.b - b.b;
+          return Math.sqrt(dr * dr + dg * dg + db * db);
+        }
+        function extractDominantColors(pixels, count) {
+          count = count || 5;
+          var buckets = {};
+          for (var i = 0; i + 3 < pixels.length; i += 4) {
+            if (pixels[i + 3] < 128) continue;
+            var key = (pixels[i] >> 5) + "," + (pixels[i + 1] >> 5) + "," + (pixels[i + 2] >> 5);
+            var bk = buckets[key] || (buckets[key] = { r: 0, g: 0, b: 0, n: 0 });
+            bk.r += pixels[i]; bk.g += pixels[i + 1]; bk.b += pixels[i + 2]; bk.n++;
+          }
+          var list = Object.keys(buckets).map(function (k) {
+            var bk = buckets[k];
+            return { r: Math.round(bk.r / bk.n), g: Math.round(bk.g / bk.n), b: Math.round(bk.b / bk.n), n: bk.n };
+          }).sort(function (a, b) { return b.n - a.n; });
+          if (!list.length) return [];
+          var picked = [];
+          [48, 32, 16, 0].forEach(function (minDist) {
+            for (var j = 0; j < list.length && picked.length < count; j++) {
+              var cand = list[j];
+              var tooClose = picked.some(function (p) { return colorDistance(p, cand) <= minDist; });
+              if (!tooClose && picked.indexOf(cand) === -1) picked.push(cand);
+            }
+          });
+          var out = picked.map(function (c) { return rgbToHex(c.r, c.g, c.b); });
+          var baseHsl = hexToHsl(out[0]);
+          var shadeLevels = [22, 38, 62, 78];
+          var si = 0;
+          while (out.length < count && si < shadeLevels.length) {
+            var shade = hslToHex(baseHsl.h, baseHsl.s, shadeLevels[si++]);
+            if (out.indexOf(shade) === -1) out.push(shade);
+          }
+          while (out.length < count) out.push(out[0]);
+          return out.slice(0, count);
+        }
+        /* PURE-LOGIC-END */
+
+        var $ = function (id) { return document.getElementById(id); };
+        var palette = harmonyPalette("#1E50A2", "analogous");
+        var locked = [false, false, false, false, false];
+        var RECENT_KEY = "ftb-recent-palettes";
+
+        function showError(msg) {
+          var el = $("cpError");
+          el.textContent = msg || "";
+          el.className = "cp-error" + (msg ? " show" : "");
+        }
+        function copyText(text, doneMsg) {
+          function done() { $("cpMsg").textContent = doneMsg; }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus(); ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            $("cpMsg").textContent = ok ? doneMsg : "Copy did not work here — the code is shown on the card, copy it manually.";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else { fallback(); }
+        }
+        function render() {
+          var grid = $("cpGrid");
+          grid.innerHTML = "";
+          palette.forEach(function (hex, i) {
+            var card = document.createElement("div");
+            card.className = "cp-card";
+            var sw = document.createElement("div");
+            sw.className = "cp-swatch";
+            sw.style.background = hex;
+            var lockBtn = document.createElement("button");
+            lockBtn.type = "button";
+            lockBtn.className = "cp-lock";
+            lockBtn.textContent = locked[i] ? "Locked" : "Lock";
+            lockBtn.setAttribute("aria-pressed", locked[i] ? "true" : "false");
+            lockBtn.setAttribute("aria-label", (locked[i] ? "Unlock colour " : "Lock colour ") + (i + 1) + " " + hex);
+            lockBtn.addEventListener("click", function () {
+              locked[i] = !locked[i];
+              render();
+              $("cpMsg").textContent = locked[i]
+                ? hex + " locked — it will stay when you generate again."
+                : hex + " unlocked.";
+            });
+            sw.appendChild(lockBtn);
+            card.appendChild(sw);
+            var codes = document.createElement("div");
+            codes.className = "cp-codes";
+            [[formatHex(hex), "HEX"], [formatRgb(hex), "RGB"], [formatHsl(hex), "HSL"]].forEach(function (pair) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "cp-code";
+              btn.textContent = pair[0];
+              btn.setAttribute("aria-label", "Copy " + pair[1] + " " + pair[0]);
+              btn.addEventListener("click", function () {
+                copyText(pair[0], pair[1] + " copied: " + pair[0]);
+              });
+              codes.appendChild(btn);
+            });
+            card.appendChild(codes);
+            grid.appendChild(card);
+          });
+          renderContrastOptions();
+        }
+        function contrastOptions() {
+          var opts = [{ label: "White #FFFFFF", hex: "#FFFFFF" }, { label: "Black #000000", hex: "#000000" }];
+          palette.forEach(function (hex, i) { opts.push({ label: "Colour " + (i + 1) + " " + hex, hex: hex }); });
+          return opts;
+        }
+        function renderContrastOptions() {
+          var textSel = $("cpTextColor"), bgSel = $("cpBgColor");
+          var prevText = textSel.selectedIndex, prevBg = bgSel.selectedIndex;
+          var opts = contrastOptions();
+          [textSel, bgSel].forEach(function (sel) {
+            sel.innerHTML = "";
+            opts.forEach(function (o) {
+              var el = document.createElement("option");
+              el.value = o.hex; el.textContent = o.label;
+              sel.appendChild(el);
+            });
+          });
+          textSel.selectedIndex = prevText >= 0 ? prevText : 0;
+          bgSel.selectedIndex = prevBg >= 0 ? prevBg : 2;
+          renderContrast();
+        }
+        function renderContrast() {
+          var textHex = $("cpTextColor").value, bgHex = $("cpBgColor").value;
+          var ratio = contrastRatio(textHex, bgHex);
+          var v = contrastVerdict(ratio);
+          $("cpRatio").textContent = ratio.toFixed(2) + ":1";
+          $("cpVerdict").textContent =
+            "Normal text: " + (v.normal ? "PASS (needs 4.5:1)" : "FAIL (needs 4.5:1)") +
+            " · Large text: " + (v.large ? "PASS (needs 3:1)" : "FAIL (needs 3:1)");
+          var preview = $("cpPreview");
+          preview.style.background = bgHex;
+          preview.style.color = textHex;
+        }
+        function loadRecent() {
+          try {
+            var raw = localStorage.getItem(RECENT_KEY);
+            var list = raw ? JSON.parse(raw) : [];
+            return Array.isArray(list) ? list.filter(function (p) {
+              return Array.isArray(p) && p.length === 5 && p.every(isValidHex);
+            }) : [];
+          } catch (e) { return []; }
+        }
+        function saveRecent() {
+          try {
+            var list = loadRecent().filter(function (p) { return p.join(",") !== palette.join(","); });
+            list.unshift(palette.slice());
+            localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 8)));
+          } catch (e) { /* storage unavailable — palette still works */ }
+          renderRecent();
+        }
+        function renderRecent() {
+          var box = $("cpRecent");
+          var list = loadRecent();
+          box.innerHTML = "";
+          if (!list.length) {
+            var p = document.createElement("p");
+            p.className = "mp-note";
+            p.textContent = "No recent palettes yet — generate one and it will appear here.";
+            box.appendChild(p);
+            return;
+          }
+          list.forEach(function (pal) {
+            var row = document.createElement("button");
+            row.type = "button";
+            row.className = "cp-recent-row";
+            row.setAttribute("aria-label", "Restore palette " + pal.join(", "));
+            pal.forEach(function (hex) {
+              var span = document.createElement("span");
+              span.style.background = hex;
+              row.appendChild(span);
+            });
+            row.addEventListener("click", function () {
+              palette = pal.slice();
+              locked = [false, false, false, false, false];
+              showError("");
+              render();
+              $("cpMsg").textContent = "Palette restored: " + pal.join(", ");
+            });
+            box.appendChild(row);
+          });
+        }
+        function setPalette(next, msg) {
+          palette = next;
+          showError("");
+          render();
+          saveRecent();
+          if (msg) $("cpMsg").textContent = msg;
+        }
+        function generate() {
+          var type = $("cpHarmony").value;
+          setPalette(regeneratePalette(palette, locked, type),
+            locked.some(Boolean)
+              ? "New palette generated — locked colours kept."
+              : "New palette generated. Lock any colour to keep it next time.");
+        }
+        function setTab(which) {
+          [["cpTabGenerate", "cpGenerateControls", "generate"],
+           ["cpTabPhoto", "cpPhotoControls", "photo"],
+           ["cpTabBase", "cpBaseControls", "base"]].forEach(function (row) {
+            $(row[0]).className = "cp-tab" + (which === row[2] ? " active" : "");
+            $(row[1]).className = "cp-controls" + (which === row[2] ? "" : " cp-hidden-panel");
+          });
+          showError("");
+        }
+
+        $("cpTabGenerate").addEventListener("click", function () { setTab("generate"); });
+        $("cpTabPhoto").addEventListener("click", function () { setTab("photo"); });
+        $("cpTabBase").addEventListener("click", function () { setTab("base"); });
+        $("cpGenerate").addEventListener("click", generate);
+        $("cpHarmony").addEventListener("change", generate);
+        document.addEventListener("keydown", function (e) {
+          if (e.code !== "Space" && e.key !== " ") return;
+          var t = e.target;
+          var tag = t && t.tagName;
+          if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON" || (t && t.isContentEditable)) return;
+          e.preventDefault();
+          setTab("generate");
+          generate();
+        });
+        $("cpBasePicker").addEventListener("input", function () {
+          $("cpBaseHex").value = $("cpBasePicker").value.toUpperCase();
+        });
+        $("cpApplyBase").addEventListener("click", function () {
+          var raw = $("cpBaseHex").value;
+          if (!isValidHex(raw)) {
+            showError("That HEX code does not look right: “" + raw + "”. Use 3 or 6 hex digits, like #1E50A2. Your palette has not changed.");
+            return;
+          }
+          var base = formatHex(raw);
+          $("cpBaseHex").value = base;
+          $("cpBasePicker").value = base.toLowerCase();
+          locked = [false, false, false, false, false];
+          setPalette(harmonyPalette(base, $("cpBaseHarmony").value),
+            "Palette built around " + base + ".");
+        });
+        $("cpPhoto").addEventListener("change", function () {
+          var file = $("cpPhoto").files && $("cpPhoto").files[0];
+          if (!file) return;
+          if (file.type && file.type.indexOf("image/") !== 0) {
+            showError("That file is not an image. Choose a photo (JPG, PNG, WebP…) and try again.");
+            return;
+          }
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var dims = downscaleDims(img.naturalWidth, img.naturalHeight, 200);
+              var canvas = document.createElement("canvas");
+              canvas.width = dims.w; canvas.height = dims.h;
+              var ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, dims.w, dims.h);
+              var data = ctx.getImageData(0, 0, dims.w, dims.h).data;
+              var colors = extractDominantColors(data, 5);
+              URL.revokeObjectURL(url);
+              if (!colors.length) {
+                showError("No colours could be read from that photo — it may be fully transparent. Try another image.");
+                return;
+              }
+              locked = [false, false, false, false, false];
+              setPalette(colors, "Palette extracted from your photo — it never left this device.");
+            } catch (err) {
+              URL.revokeObjectURL(url);
+              showError("That photo could not be read here. Try a JPG or PNG instead.");
+            }
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            showError("That photo could not be opened. Try a JPG or PNG instead.");
+          };
+          img.src = url;
+        });
+        $("cpCopyCss").addEventListener("click", function () {
+          copyText(cssVariables(palette), "CSS variables copied — paste them into your stylesheet.");
+        });
+        $("cpCopyHexList").addEventListener("click", function () {
+          copyText(hexList(palette), "HEX list copied: " + palette.join(", "));
+        });
+        $("cpDownloadPng").addEventListener("click", function () {
+          var canvas = document.createElement("canvas");
+          canvas.width = 1000; canvas.height = 300;
+          var ctx = canvas.getContext("2d");
+          palette.forEach(function (hex, i) {
+            ctx.fillStyle = hex;
+            ctx.fillRect(i * 200, 0, 200, 300);
+            ctx.fillStyle = contrastRatio("#FFFFFF", hex) >= contrastRatio("#000000", hex) ? "#FFFFFF" : "#000000";
+            ctx.font = "bold 28px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText(hex, i * 200 + 100, 270);
+          });
+          function save(href) {
+            var a = document.createElement("a");
+            a.href = href;
+            a.download = "color-palette.png";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            $("cpMsg").textContent = "PNG strip downloaded — five swatches with HEX codes.";
+          }
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              if (blob) { save(URL.createObjectURL(blob)); }
+              else { save(canvas.toDataURL("image/png")); }
+            }, "image/png");
+          } else {
+            save(canvas.toDataURL("image/png"));
+          }
+        });
+        $("cpTextColor").addEventListener("change", renderContrast);
+        $("cpBgColor").addEventListener("change", renderContrast);
+        $("cpClearRecent").addEventListener("click", function () {
+          try { localStorage.removeItem(RECENT_KEY); } catch (e) { /* ignore */ }
+          renderRecent();
+          $("cpMsg").textContent = "Recent palettes cleared from this device.";
+        });
+
+        render();
+        renderRecent();
+      })();
+    </script>
+  </body>
+</html>
